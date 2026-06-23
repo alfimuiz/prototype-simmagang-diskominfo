@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Lecturer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#7e2b16",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#666460",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#0e1f13",
+                      "surface": "#fff8f5",
+                      "secondary-fixed": "#e6e2dc",
+                      "primary": "#9a4028",
+                      "tertiary-container": "#667969",
+                      "surface-container": "#f5ece7",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#9d422b",
+                      "inverse-surface": "#34302c",
+                      "tertiary-fixed-dim": "#b7ccb9",
+                      "surface-variant": "#e9e1dc",
+                      "on-background": "#1e1b18",
+                      "secondary-container": "#e6e2dc",
+                      "on-surface-variant": "#56423d",
+                      "on-surface": "#1e1b18",
+                      "secondary": "#605e5a",
+                      "on-secondary-fixed-variant": "#484743",
+                      "outline": "#89726c",
+                      "on-primary": "#ffffff",
+                      "background": "#fff8f5",
+                      "on-primary-fixed": "#3c0800",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#ffb4a2",
+                      "surface-container-low": "#fbf2ed",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#c9c6c1",
+                      "primary-container": "#b9573e",
+                      "on-tertiary-fixed-variant": "#394b3d",
+                      "tertiary-fixed": "#d3e8d5",
+                      "outline-variant": "#dcc0ba",
+                      "surface-dim": "#e1d8d4",
+                      "surface-container-high": "#efe6e2",
+                      "tertiary": "#4d6151",
+                      "primary-fixed-dim": "#ffb4a2",
+                      "on-secondary-fixed": "#1c1c18",
+                      "inverse-on-surface": "#f8efea",
+                      "primary-fixed": "#ffdbd2",
+                      "surface-bright": "#fff8f5",
+                      "on-primary-container": "#fffbff",
+                      "on-tertiary-container": "#f6fff4",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "8px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .soft-shadow {
+            box-shadow: 0 4px 12px rgba(154, 64, 40, 0.05);
+        }
+
+        .interactive-shadow:hover {
+            box-shadow: 0 8px 24px rgba(154, 64, 40, 0.1);
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface-container-low shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base w-full max-w-[1280px] mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-display text-display text-primary tracking-tight">SIMMAGANG</span>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md cursor-pointer transition-transform duration-200 active:scale-95 hover:text-primary-container transition-colors" href="#">Dashboard</a>
+<a class="text-secondary font-label-md text-label-md cursor-pointer transition-transform duration-200 active:scale-95 hover:text-primary-container transition-colors" href="#">Internships</a>
+<a class="text-secondary font-label-md text-label-md cursor-pointer transition-transform duration-200 active:scale-95 hover:text-primary-container transition-colors" href="#">Reports</a>
+<a class="text-secondary font-label-md text-label-md cursor-pointer transition-transform duration-200 active:scale-95 hover:text-primary-container transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm md:gap-md">
+<button class="text-primary hover:text-primary-container transition-colors p-sm rounded-full hover:bg-surface-container-high hidden md:block">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-primary hover:text-primary-container transition-colors p-sm rounded-full hover:bg-surface-container-high relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-primary hover:text-primary-container transition-colors p-sm rounded-full hover:bg-surface-container-high hidden md:block">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-sm hidden md:block"></div>
+<div class="flex items-center gap-sm">
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small, professional profile portrait of an academic lecturer. The lecturer appears approachable and dignified, with a warm smile. Lighting is soft and bright, consistent with a clean, modern institutional aesthetic. Warm cream and terracotta undertones are present in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdWiLkoBvAguYGjP8lsQ0rRSTcBHLPbwkgZJmDRXmaLGw4BMvY3Er3o_opWwxw5KBVfhfdGJF7hmkshMgkGeKxQ0jLOdcfSJNXtRbXIKwrGGRADBnhjawDwNXxbjn9hYDtpG-w7MznRjXox6MAfPF9auH_R0hroilomqrpchhWTBc_GwSI-LfO_B7i-HWs1hCx4w4gYZFZ1WlSWMo50N2eKhoSsax_C7y5GcLCKgkFbtOwVT8aOTzq79_Lw3zQEPXooMS3LhUkT2k">
+<button class="hidden md:flex items-center px-md py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors">
+                        Sign Out
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl">
+<!-- Welcome Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg md:font-display md:text-display text-on-surface mb-xs">Welcome back, Dr. Purnomo</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Here is an overview of your supervised students for the current semester.</p>
+</div>
+<button class="flex items-center gap-sm px-md py-sm bg-surface-container-high text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors border border-outline-variant self-start md:self-auto">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                Export Summary
+            </button>
+</section>
+<!-- Bento Grid Stats -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md md:gap-gutter">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-lg">
+<div class="p-sm bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill">group</span>
+</div>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span> +2 this term
+                    </span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-xs">Total Students Supervised</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">24</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-primary rounded-xl p-md shadow-sm flex flex-col justify-between relative overflow-hidden text-on-primary">
+<!-- Abstract background pattern for primary card -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container rounded-full opacity-50 blur-xl"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div class="p-sm bg-primary-container rounded-lg text-on-primary">
+<span class="material-symbols-outlined" data-icon="description" data-weight="fill">description</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-label-md text-label-md text-primary-fixed mb-xs">Pending Reports</h3>
+<div class="flex items-baseline gap-sm">
+<p class="font-headline-lg text-headline-lg">12</p>
+<p class="font-body-md text-body-md text-primary-fixed">require review</p>
+</div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-lg">
+<div class="p-sm bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="chat" data-weight="fill">chat</span>
+</div>
+<span class="w-2 h-2 bg-error rounded-full mt-2 mr-2"></span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-xs">Recent Messages</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">5 <span class="font-body-md text-body-md text-on-surface-variant">unread</span></p>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column (Larger): Active Students -->
+<div class="lg:col-span-2 space-y-md">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Students</h2>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-xs" href="#">
+                        View All <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden soft-shadow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-sm px-md font-label-sm text-label-sm text-on-surface-variant font-semibold">Student Name</th>
+<th class="py-sm px-md font-label-sm text-label-sm text-on-surface-variant font-semibold">Placement</th>
+<th class="py-sm px-md font-label-sm text-label-sm text-on-surface-variant font-semibold">Progress</th>
+<th class="py-sm px-md font-label-sm text-label-sm text-on-surface-variant font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer">
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-label-sm text-label-sm">
+                                                AW
+                                            </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Ahmad Wijaya</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">NIM: 19028374</p>
+</div>
+</div>
+</td>
+<td class="py-md px-md font-body-md text-body-md text-on-surface">Diskominfo Kota Bandung</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-full bg-surface-variant rounded-full h-2 max-w-[100px]">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Week 6/8</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                                            On Track
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer">
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm">
+                                                SN
+                                            </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Siti Nurhaliza</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">NIM: 19028375</p>
+</div>
+</div>
+</td>
+<td class="py-md px-md font-body-md text-body-md text-on-surface">Bappeda Prov. Jabar</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-full bg-surface-variant rounded-full h-2 max-w-[100px]">
+<div class="bg-primary h-2 rounded-full" style="width: 40%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Week 3/8</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+                                            Needs Review
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer">
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small professional portrait of a young male student. Clean, bright lighting, soft terracotta background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8uY-NwkJnJWp_38Z3hEnHJzdV2bWDwuwCgGynM8JJPqducZW43Vm-LBPJinYFEUIUQvDAaWz0odjEI3wMHTklaV62JcEPxhTkVcWom83BrDjK6ol0QJwtjEUNHNJduZ1hLArHd8-QZsfDkSS2fg9dsc-IYzwuwRK1zY164o6HSTVz94d7GBN0cfzlN8Z_3jA64O7so7HxSEEUdFbKqqOLZ4kEOv6veaudQfhrQ94CFc3o7SaJlz-exjG_TS0t9qHwjXAd-k5bVmo">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Budi Santoso</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">NIM: 19028376</p>
+</div>
+</div>
+</td>
+<td class="py-md px-md font-body-md text-body-md text-on-surface">Dinas Pendidikan</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-full bg-surface-variant rounded-full h-2 max-w-[100px]">
+<div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Complete</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+                                            Final Grading
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (Smaller): Pending Report Queue -->
+<div class="space-y-md">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Pending Report Queue</h2>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Queue Item 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant interactive-shadow cursor-pointer flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Weekly Logbook</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 hours ago</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Week 4 Progress Report</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Siti Nurhaliza (Bappeda)</p>
+</div>
+<div class="mt-xs pt-xs border-t border-outline-variant/50 flex justify-end">
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">Review Now</button>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant interactive-shadow cursor-pointer flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined text-[18px]" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Mid-Term Eval</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Draft Initial Report</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Ahmad Wijaya (Diskominfo)</p>
+</div>
+<div class="mt-xs pt-xs border-t border-outline-variant/50 flex justify-end">
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">Review Now</button>
+</div>
+</div>
+<button class="w-full py-sm border-2 border-outline-variant text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors mt-sm">
+                         View All Pending (12)
+                     </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-base pb-safe bg-surface shadow-[0_-4px_12px_rgba(154,64,40,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform duration-100 font-label-sm text-label-sm-mobile" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="home" data-weight="fill">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-2 py-1 transition-colors duration-100 font-label-sm text-label-sm-mobile" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="history_edu">history_edu</span>
+            Logbook
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-2 py-1 transition-colors duration-100 font-label-sm text-label-sm-mobile" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="query_stats">query_stats</span>
+            Status
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-2 py-1 transition-colors duration-100 font-label-sm text-label-sm-mobile" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="person">person</span>
+            Account
+        </a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-highest md:mb-0 mb-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop space-y-md md:space-y-0 max-w-[1280px] mx-auto">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md text-primary mb-xs">SIMMAGANG</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Diskominfo. SIMMAGANG - Sistem Informasi Magang.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">User Guide</a>
+</nav>
+</div>
+</footer>
+</body></html>

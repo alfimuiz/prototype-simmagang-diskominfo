@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Alumni Directory &amp; Digital Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "surface-container": "#eeedf2",
+                    "outline-variant": "#c4c6d1",
+                    "inverse-on-surface": "#f1f0f5",
+                    "primary-container": "#002d62",
+                    "surface-dim": "#dad9df",
+                    "primary-fixed": "#d7e2ff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-tint": "#3e5e95",
+                    "on-surface-variant": "#43474f",
+                    "surface-variant": "#e3e2e7",
+                    "background": "#faf9fe",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-surface": "#1a1b1f",
+                    "tertiary-container": "#262e42",
+                    "inverse-surface": "#2f3034",
+                    "tertiary-fixed": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#d3e4fe",
+                    "surface-container-high": "#e8e7ed",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-primary-fixed-variant": "#24467c",
+                    "on-error": "#ffffff",
+                    "outline": "#747781",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#11192c",
+                    "primary-fixed-dim": "#abc7ff",
+                    "error": "#ba1a1a",
+                    "on-background": "#1a1b1f",
+                    "secondary": "#505f76",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary": "#00193c",
+                    "secondary-container": "#d0e1fb",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001b3f",
+                    "inverse-primary": "#abc7ff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface": "#faf9fe",
+                    "surface-container-low": "#f4f3f8",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-tertiary-container": "#8e95ae",
+                    "on-secondary-container": "#54647a",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "surface-bright": "#faf9fe",
+                    "on-primary-container": "#7796d1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-desktop": "32px",
+                    "sm": "8px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "max-content-width": "1440px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Public Sans"
+                    ],
+                    "label-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "headline-xl": [
+                            "Public Sans"
+                    ],
+                    "headline-lg": [
+                            "Public Sans"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "code": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "code": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC; /* Level 0 Background */
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased flex flex-col md:flex-row h-screen overflow-hidden">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden w-full top-0 sticky bg-surface-container-lowest border-b border-outline-variant shadow-sm z-50">
+<div class="flex justify-between items-center px-margin-mobile py-md w-full">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary tracking-tight">SIMMAGANG</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-sm text-secondary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-sm text-secondary">settings</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex h-screen w-[280px] fixed left-0 top-0 flex-col py-xl bg-surface-container-low shadow-md z-40">
+<div class="px-lg pb-xl border-b border-outline-variant/30">
+<div class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Admin Portal</div>
+</div>
+<div class="flex-1 overflow-y-auto mt-lg">
+<ul class="flex flex-col gap-sm px-sm">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span class="font-label-lg text-label-lg">Interns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span class="font-label-lg text-label-lg">Applications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">assignment_turned_in</span>
+<span class="font-label-lg text-label-lg">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span class="font-label-lg text-label-lg">Alumni Directory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">analytics</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-lg mt-auto">
+<button class="w-full bg-primary-container text-on-primary font-label-lg text-label-lg py-md rounded text-center mb-lg hover:bg-primary-container/90 transition-colors">Post Internship</button>
+<ul class="flex flex-col gap-sm border-t border-outline-variant/30 pt-md">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] h-screen overflow-y-auto w-full">
+<!-- Top App Bar Content Area (Desktop) -->
+<header class="hidden md:flex sticky top-0 bg-[#F8FAFC]/90 backdrop-blur-sm z-30 px-margin-desktop py-md justify-between items-center border-b border-outline-variant/20">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Alumni Directory</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Digital Portfolio &amp; Career Tracking</p>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-sm text-secondary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-sm text-secondary">settings</span>
+</div>
+<div class="flex items-center gap-md pl-lg border-l border-outline-variant/30 cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Admin Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot of an administrative professional in a bright, modern office setting. The person is smiling slightly, wearing formal business attire. The lighting is soft and natural, contributing to a clean, institutional aesthetic. The color palette is neutral with soft blues and grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi6NznW66PeRkFZjLe1dqBbZcyBxvNjVtdbRzgBJK7danAZwjDV0Zk04nvjHUUwJmrOtsnwi-jjF-YHWNbVn3R6HSvCt-7AdJTZUdefC-OU0CyoEjEq6Rv6_82vUzdt5UZL3posMrK0BZVi0TVhOjSKj25DLtf6Acxj630_QRlb2Ud16LzDLBq6Y3BBOdkLh-50e_Cz5tFlmj3_WV5EUHR3YKweeWERaW6OAQV0d8-pjxaCZMvKbasXKh9ThFSqPbqqTDQaF9T8Qw"/>
+<div class="hidden lg:block">
+<div class="font-label-md text-label-md text-on-surface">Admin User</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">System Administrator</div>
+</div>
+</div>
+</div>
+</header>
+<div class="p-margin-mobile md:p-margin-desktop max-w-max-content-width mx-auto flex flex-col gap-2xl">
+<!-- Search & Filter Controls -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row gap-lg items-end">
+<div class="w-full md:w-1/3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-sm">Search Alumni</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm border border-outline-variant rounded bg-surface-container-lowest focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body-sm text-body-sm" placeholder="Search by name, skills..." type="text"/>
+</div>
+</div>
+<div class="w-full md:w-1/4">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-sm">Batch Year</label>
+<select class="w-full px-md py-sm border border-outline-variant rounded bg-surface-container-lowest focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body-sm text-body-sm appearance-none cursor-pointer">
+<option>All Years</option>
+<option>2023</option>
+<option>2022</option>
+<option>2021</option>
+</select>
+</div>
+<div class="w-full md:w-1/4">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-sm">Placement Unit</label>
+<select class="w-full px-md py-sm border border-outline-variant rounded bg-surface-container-lowest focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body-sm text-body-sm appearance-none cursor-pointer">
+<option>All Units</option>
+<option>Data Analytics</option>
+<option>Software Engineering</option>
+<option>Public Relations</option>
+</select>
+</div>
+<div class="w-full md:w-auto mt-md md:mt-0 flex gap-md">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-lg py-sm rounded hover:bg-primary-container/90 transition-colors flex items-center gap-sm h-[38px]">
+                        Filter
+                    </button>
+<button class="bg-surface-container-lowest text-secondary border border-outline-variant font-label-md text-label-md px-lg py-sm rounded hover:bg-surface-container-low transition-colors flex items-center gap-sm h-[38px]">
+                        Export
+                    </button>
+</div>
+</section>
+<!-- Alumni Grid (Bento/Card Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Profile Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col">
+<div class="h-24 bg-surface-container-low relative">
+<div class="absolute -bottom-8 left-md">
+<img alt="Alumni Photo" class="w-16 h-16 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="A professional headshot portrait of a young Southeast Asian man, smiling confidently. He is wearing a neat, light blue button-down shirt. The background is a soft, blurred office environment with natural light. The overall tone is bright, modern, and highly professional, fitting a corporate or institutional directory. The color palette features soft blues and warm skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB1LIp25SKXVo5pUOgiZeIQOof56UIUI5ZmgRKnrEzwrcZajmcv5yjyza365MJGO2GxUM5G6nSKXxJyCfK8QQrYqxmibC4AEUwITk0RKJDR7x4gTsqGoBj0jEMoV4t3O7-BA1FPiKig21WXDxL-PRHwdLxW9DAxMu4lONy5ZL0GMq9k1GWj-nMh2WG2b5L0vD2uYnhwy6nsMOLk0Hp3AZvYd6F3VRxJD2tEOcgQGeb-Er0lg36xB6Z8tOKDqitPh2YE6OYdtcra90"/>
+</div>
+<div class="absolute top-md right-md">
+<span class="inline-flex items-center px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px]">Batch 2023</span>
+</div>
+</div>
+<div class="pt-10 px-md pb-md flex-1 flex flex-col">
+<h3 class="font-headline-sm text-[18px] text-on-surface">Budi Santoso</h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md">Software Engineering Intern</p>
+<div class="flex flex-col gap-sm mb-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">domain</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Diskominfo - eGovernment Div.</span>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">school</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Universitas Indonesia</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg mt-auto">
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">React</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Node.js</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">PostgreSQL</span>
+</div>
+<button class="w-full bg-surface-container-lowest text-secondary border border-outline-variant font-label-md text-label-md py-sm rounded hover:bg-surface-container-low transition-colors flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- Profile Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col">
+<div class="h-24 bg-surface-container-low relative">
+<div class="absolute -bottom-8 left-md">
+<img alt="Alumni Photo" class="w-16 h-16 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="A professional headshot portrait of a young Southeast Asian woman wearing a hijab. She is smiling warmly and wearing a smart casual blazer over a light blouse. The setting is a bright, modern workplace with subtle green plants blurred in the background. The aesthetic is clean, institutional, and highly professional. The color palette includes soft grays, whites, and subtle greens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9lHynhTd4Q5RLxMsi35AKlMkBdY5yuYTCe7ZN0ZU9ctTgSyHz0m5BpQ31qsQyAgaMDhfGwaKuMtcbD-Lx9stddTLbD3_RamgwkRVvzy7mKL2LIWDJOBLNeG9X7D2Fbvzz7HVegHfW6DvOU84geaI6JhXx9D6ttqeVtKYzHhhVR6xCXrvQ2C1GaUdABe5sv9jgTrSI-_42rQ6rI89nNPUPVqfms52_G3FjFZVMtTMApE2L94TbVo6T7CDVA_SZaDPV4ExZDVcxYSA"/>
+</div>
+<div class="absolute top-md right-md">
+<span class="inline-flex items-center px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px]">Batch 2022</span>
+</div>
+</div>
+<div class="pt-10 px-md pb-md flex-1 flex flex-col">
+<h3 class="font-headline-sm text-[18px] text-on-surface">Siti Rahmawati</h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md">Data Analytics Intern</p>
+<div class="flex flex-col gap-sm mb-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">domain</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Bappeda - Data Center</span>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">school</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Institut Teknologi Bandung</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg mt-auto">
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Python</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Tableau</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">SQL</span>
+</div>
+<button class="w-full bg-surface-container-lowest text-secondary border border-outline-variant font-label-md text-label-md py-sm rounded hover:bg-surface-container-low transition-colors flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- Profile Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col">
+<div class="h-24 bg-surface-container-low relative">
+<div class="absolute -bottom-8 left-md">
+<img alt="Alumni Photo" class="w-16 h-16 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="A professional headshot of a young man with short dark hair and glasses. He has a neutral, focused expression and is wearing a dark navy polo shirt. The background is a clean, uniform light grey, typical of official ID photos but well-lit and modern. The overall tone is serious, efficient, and institutional. The color palette is dominated by navy blue and light grey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHlSm9TeL2HakWFiFFekJELuRn6BSoVfIB0EnsxQk7a1lvVK54fB1Ddv5Y9TjW7fS-3h0eId52-shRSDPVvxUJaDFD10Vn1Uib_Sg64epBpYf6uhOquOU0IyRkYeTok9pM6JoIqAOOUVjS7vzKavF9-q_revfUsSuEJ1pIsga5J_8FDEXpCRlD_e2N09Sd1m2XYGTjMHf9RrhKAGpitBWLDsNrvuH_diG2aSAuS9qGoBkUHvcuMY_xPsaBJ6Tp4NGH0BJX15VaJv4"/>
+</div>
+<div class="absolute top-md right-md">
+<span class="inline-flex items-center px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px]">Batch 2023</span>
+</div>
+</div>
+<div class="pt-10 px-md pb-md flex-1 flex flex-col">
+<h3 class="font-headline-sm text-[18px] text-on-surface">Andi Setiawan</h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md">Cybersecurity Intern</p>
+<div class="flex flex-col gap-sm mb-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">domain</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Diskominfo - Security Ops</span>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">school</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Universitas Gadjah Mada</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg mt-auto">
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Network Sec</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Linux</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Bash</span>
+</div>
+<button class="w-full bg-surface-container-lowest text-secondary border border-outline-variant font-label-md text-label-md py-sm rounded hover:bg-surface-container-low transition-colors flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- Profile Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col">
+<div class="h-24 bg-surface-container-low relative">
+<div class="absolute -bottom-8 left-md">
+<img alt="Alumni Photo" class="w-16 h-16 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="A professional headshot of a young Southeast Asian woman with long dark hair. She is smiling subtly and looking directly at the camera. She wears a formal white blouse. The setting is a bright, contemporary office space with subtle geometric patterns on the wall behind her. The aesthetic is modern corporate, clean, and highly professional. The color palette is bright with crisp whites and soft skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0ec6eJLutv7KLXBG2swd6rqPJD4YgyQw04FnLXUWiSlWih0m9MPV2pkONftM5kzxRW6JqsfLrSk4CrBZtYuS6aKj_NCZ81IZ2KG7BVRdAavXdUD228zP0Tt7utQi8sTUnc5W10gmMsz4QrynuGpnfp99u-2obOzsBYqaBj2OHtnPytlr5SNc4Eh6lML-E0QTnKB8amB7yFVXTKhyiPKOEiMdgxQfGoZvG3wvAslfmH1Xh2euJTgXpvaLxpbVLBd-EnmF0lWqBIeM"/>
+</div>
+<div class="absolute top-md right-md">
+<span class="inline-flex items-center px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px]">Batch 2021</span>
+</div>
+</div>
+<div class="pt-10 px-md pb-md flex-1 flex flex-col">
+<h3 class="font-headline-sm text-[18px] text-on-surface">Dewi Lestari</h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md">Public Relations Intern</p>
+<div class="flex flex-col gap-sm mb-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">domain</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Sekretariat Daerah - Humas</span>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[16px] text-outline mt-xs">school</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Universitas Padjadjaran</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg mt-auto">
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Copywriting</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Media Relations</span>
+<span class="px-sm py-[2px] border border-outline-variant rounded text-[11px] font-body-sm text-secondary bg-surface-container-lowest">Event Mgmt</span>
+</div>
+<button class="w-full bg-surface-container-lowest text-secondary border border-outline-variant font-label-md text-label-md py-sm rounded hover:bg-surface-container-low transition-colors flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                            View Portfolio
+                        </button>
+</div>
+</div>
+</section>
+<!-- Pagination (Simple) -->
+<div class="flex justify-center items-center gap-sm mt-lg pb-2xl">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center border border-primary-container bg-primary-container text-on-primary rounded font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md">12</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

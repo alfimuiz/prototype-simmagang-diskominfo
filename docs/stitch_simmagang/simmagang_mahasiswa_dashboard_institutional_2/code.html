@@ -1,0 +1,458 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Intern Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#002d62",
+                      "secondary-container": "#d0e1fb",
+                      "surface-dim": "#dad9df",
+                      "surface": "#faf9fe",
+                      "primary-fixed": "#d7e2ff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#747781",
+                      "primary": "#00193c",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "outline-variant": "#c4c6d1",
+                      "on-primary-fixed": "#001b3f",
+                      "surface-container-low": "#f4f3f8",
+                      "secondary": "#505f76",
+                      "tertiary-fixed": "#dae2fd",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-primary-container": "#7796d1",
+                      "on-surface-variant": "#43474f",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#54647a",
+                      "on-tertiary-fixed": "#131b2e",
+                      "inverse-surface": "#2f3034",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e7ed",
+                      "surface-container-highest": "#e3e2e7",
+                      "surface-container": "#eeedf2",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-container": "#8e95ae",
+                      "tertiary": "#11192c",
+                      "inverse-on-surface": "#f1f0f5",
+                      "tertiary-container": "#262e42",
+                      "on-background": "#1a1b1f",
+                      "on-surface": "#1a1b1f",
+                      "surface-variant": "#e3e2e7",
+                      "primary-fixed-dim": "#abc7ff",
+                      "surface-tint": "#3e5e95",
+                      "on-primary-fixed-variant": "#24467c",
+                      "background": "#faf9fe",
+                      "inverse-primary": "#abc7ff",
+                      "surface-bright": "#faf9fe",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "max-content-width": "1440px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Public Sans"
+                      ],
+                      "headline-xl": [
+                              "Public Sans"
+                      ],
+                      "label-lg": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "headline-lg": [
+                              "Public Sans"
+                      ],
+                      "code": [
+                              "JetBrains Mono"
+                      ],
+                      "label-md": [
+                              "Public Sans"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ],
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md text-body-md min-h-screen flex antialiased">
+<!-- SideNavBar (Desktop Pivot) -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant hidden md:flex">
+<!-- Header -->
+<div class="p-margin-desktop border-b border-outline-variant">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Administrative Portal</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto py-md">
+<ul class="flex flex-col gap-xs px-sm">
+<!-- Active Tab: Dashboard -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">Intern Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-lg text-label-lg">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-lg text-label-lg">Institutions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-lg text-label-lg">Evaluation Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="font-label-lg text-label-lg">Security Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-label-lg text-label-lg">System Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- CTA & Footer Tabs -->
+<div class="p-md border-t border-outline-variant">
+<button class="w-full bg-surface-container border border-outline-variant text-primary font-label-lg text-label-lg py-sm px-md rounded-DEFAULT hover:bg-surface-container-high transition-colors mb-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Export System Logs
+            </button>
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-lg text-label-lg">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg text-label-lg">Sign Out</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 w-full min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Icon (Visible only on mobile) -->
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container p-xs rounded-DEFAULT transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand Logo (Mobile specific context, otherwise informative title) -->
+<h2 class="font-headline-md text-headline-md font-bold text-primary block md:hidden">SIMMAGANG</h2>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface hidden md:block">Intern Workspace</h2>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-primary hover:bg-surface-container transition-colors p-sm rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-primary hover:bg-surface-container transition-colors p-sm rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-xs">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young government intern in a brightly lit, modern office setting. The intern is smiling subtly, wearing a crisp white collared shirt. The background features slightly blurred corporate elements, emphasizing a clean, light-mode institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WjqAb-8VcosV1INIyw8jKWkXxKS_43RdCoH64pM5szK3WGx0Iy4-wVaasQe-TmXgkQiQrePB2q2kJTlVc7Y9I5RUZCwVtypoP3m14Woye7g_C5KVcJxjInvpi91iU_LNQCqpQdpcI7aWjvucy6gnsRf8e-0ekZ4_HxRmgYj6GjEe7ZVk-dyicZAxD4-pNjucjMZf9Rv362JHJEJodFPPzLFmTyRHj-imt-Te9gYvRcCTClLBVQxSPh7Pv1cNPxpkxf16DMYe1ek">
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop w-full max-w-max-content-width mx-auto flex flex-col gap-lg md:gap-xl">
+<!-- Welcome Header & Progress -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary mb-xs">Welcome back, Adrian.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your internship at Diskominfo is currently <span class="text-primary font-semibold">Active</span>.</p>
+</div>
+<div class="w-full md:w-auto bg-surface border border-outline-variant rounded-lg p-sm px-md flex items-center gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Progress</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Week 4 of 12</span>
+</div>
+<div class="w-32 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/3 rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- GPS Attendance Check-in (Hero Card) -->
+<article class="col-span-1 md:col-span-8 bg-surface border border-outline-variant rounded-xl overflow-hidden relative min-h-[320px] flex flex-col">
+<div class="absolute inset-0 z-0">
+<div class="bg-cover bg-center w-full h-full opacity-60" data-alt="A clean, high-contrast, light-mode digital map interface centered on a dense urban district. The map uses a sophisticated palette of soft slates, light blues, and pristine whites, typical of enterprise software. Minimalist geographic details focus on major thoroughfares and institutional buildings. A subtle pulsing location marker adds a technological feel." data-location="Jakarta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJkr4GY4bAcJlNurcE9yRoYRbjYcTDpbAslpcpFuSsLYBRIEFWTGQT5GqO3892rrj0ig3AmL8CyKoMltMsOBW3XMGURXU973BOEtcfXGKqyP8Z1SSZtO0oKEWxo2GPsSFA4szcrvqbN35Z62cpw1qjMhEcxQj-_Hw8-5M11--A9nQHIt5mJ1zvH9QKqYoIZSCpdJCQvCCPqBNOYf_aLKx9OYX7U5jRt68nS45Fh7V1STpsl3nrao-85W18T7_83jl3Ny2tK6-MhUA')"></div>
+</div>
+<div class="relative z-10 p-md flex justify-between items-start">
+<div class="bg-surface/90 backdrop-blur-md px-sm py-xs rounded-DEFAULT border border-outline-variant flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-error text-[18px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Gedung Sate, Diskominfo</span>
+</div>
+<div class="bg-surface/90 backdrop-blur-md px-sm py-xs rounded-DEFAULT border border-outline-variant flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">schedule</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">08:42 AM</span>
+</div>
+</div>
+<div class="mt-auto relative z-10 p-md md:p-lg bg-gradient-to-t from-surface via-surface/90 to-transparent">
+<h3 class="font-headline-md text-headline-md font-bold text-primary mb-xs">Daily Check-in</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mb-md">You are within the designated geofence. Please log your attendance for today's session.</p>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg py-sm px-lg rounded-DEFAULT hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+                            Record Attendance
+                        </button>
+</div>
+</article>
+<!-- Placement Details Snapshot -->
+<article class="col-span-1 md:col-span-4 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-center gap-sm pb-sm border-b border-outline-variant">
+<span class="material-symbols-outlined text-primary">domain</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold">Placement Details</h3>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block mb-xs">Institution</span>
+<p class="font-body-md text-body-md text-on-surface font-medium">Dinas Komunikasi dan Informatika (Diskominfo) Jawa Barat</p>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block mb-xs">Division</span>
+<p class="font-body-md text-body-md text-on-surface">Software Engineering &amp; Data Integration</p>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block mb-xs">Mentor</span>
+<div class="flex items-center gap-sm mt-xs">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant m-1">person</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Bpk. Hendra Saputra</p>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg py-sm rounded-DEFAULT hover:bg-surface-container transition-colors">
+                        View Full Profile
+                    </button>
+</article>
+<!-- Daily Logbook Quick Add -->
+<article class="col-span-1 md:col-span-7 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-center justify-between pb-sm border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold">Daily Logbook</h3>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-sm py-xs rounded-full">Today, Oct 24</span>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="log-entry">What did you work on today?</label>
+<textarea class="w-full bg-inverse-on-surface border border-outline-variant rounded-DEFAULT p-sm font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none placeholder:text-on-surface-variant/50" id="log-entry" placeholder="Summarize your tasks, meetings, and key learnings..." rows="4"></textarea>
+<div class="flex gap-sm mt-xs">
+<button class="border border-outline-variant text-on-surface font-label-md text-label-md py-xs px-sm rounded-DEFAULT hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">attach_file</span>
+                                Attach File
+                            </button>
+<button class="border border-outline-variant text-on-surface font-label-md text-label-md py-xs px-sm rounded-DEFAULT hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">link</span>
+                                Link Asset
+                            </button>
+</div>
+</div>
+<div class="flex justify-end pt-sm">
+<button class="bg-primary text-on-primary font-label-lg text-label-lg py-sm px-lg rounded-DEFAULT hover:bg-primary-container transition-colors">
+                            Submit Entry
+                        </button>
+</div>
+</article>
+<!-- Notification Center / Action Items -->
+<article class="col-span-1 md:col-span-5 bg-surface border border-outline-variant rounded-xl flex flex-col">
+<div class="p-md md:p-lg border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">inbox</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold">Action Items</h3>
+</div>
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-xs rounded-full">2 New</span>
+</div>
+<div class="flex flex-col flex-1 divide-y divide-outline-variant overflow-y-auto max-h-[300px]">
+<!-- Item 1 -->
+<div class="p-md hover:bg-surface-container-low transition-colors flex gap-md items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-error shrink-0"></div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-xs">Weekly Report Due</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Please submit your consolidated weekly report for Week 3 before Friday 17:00.</p>
+<span class="font-label-md text-label-md text-error mt-sm block">Due in 2 days</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-md hover:bg-surface-container-low transition-colors flex gap-md items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-xs">Mentor Meeting Rescheduled</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Your 1-on-1 with Bpk. Hendra has been moved to Thursday at 10:00 AM.</p>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm block">1 hr ago</span>
+</div>
+</div>
+<!-- Item 3 (Read) -->
+<div class="p-md hover:bg-surface-container-low transition-colors flex gap-md items-start opacity-70">
+<div class="mt-1 w-2 h-2 rounded-full bg-transparent shrink-0"></div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-xs">Document Approved</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Your proposal for the new data dashboard component has been approved by the lead engineer.</p>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm block">Yesterday</span>
+</div>
+</div>
+</div>
+<div class="p-sm text-center border-t border-outline-variant">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View all notifications</a>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body></html>

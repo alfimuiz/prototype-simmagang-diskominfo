@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface-container-lowest" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbca",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0d1c2e",
+                        "on-surface-variant": "#444651",
+                        "inverse-surface": "#233144",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#5c5f61",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#90a8ff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#ff8e49",
+                        "secondary-container": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb68e",
+                        "on-secondary-fixed-variant": "#444749",
+                        "on-secondary-fixed": "#191c1e",
+                        "surface-dim": "#ccdbf3",
+                        "on-secondary-container": "#626567",
+                        "surface-tint": "#4059aa",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "secondary-fixed": "#e0e3e5",
+                        "on-tertiary-fixed": "#331200",
+                        "surface-container-highest": "#d5e3fc",
+                        "tertiary": "#4a1d00",
+                        "surface-container-high": "#dce9ff",
+                        "on-background": "#0d1c2e",
+                        "surface-container": "#e6eeff",
+                        "on-primary-fixed-variant": "#264191",
+                        "surface": "#f8f9ff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#dce1ff",
+                        "on-primary-fixed": "#00164e",
+                        "on-tertiary-fixed-variant": "#763300",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d5e3fc",
+                        "primary": "#00236f",
+                        "outline": "#757682",
+                        "tertiary-container": "#6c2e00",
+                        "outline-variant": "#c5c5d3",
+                        "primary-container": "#1e3a8a",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "caption": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface h-full flex flex-col md:flex-row antialiased">
+<!-- Mobile Top Navigation -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile h-20 bg-surface border-b border-outline-variant z-50 sticky top-0">
+<div class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 pt-20 pb-stack-lg w-64 bg-surface-container-low border-r border-outline-variant z-40">
+<div class="px-6 mb-8 flex flex-col items-start gap-4">
+<img class="w-16 h-16 rounded-full border border-outline-variant object-cover shadow-sm bg-surface-container-lowest" data-alt="A dignified, classical government seal featuring an eagle and shield, rendered in a refined, minimalist vector style using regal blue and gold colors on a pristine white background. The design exudes authority, historical legacy, and institutional prestige, suitable for a high-level administrative portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC--9RVeOAQHnltR8un8UEs8uIGrG49f37VprtY_VTJfxepyZyol4NbkyaA6brGskQzZPVtRCmyia8KfqdFso4fCJhaDyHg_UOtUpW0-1rtT2s7L8HiU1OysNf6CeJwyiZV-1pL9zoIP77nhHTRNOFsCQ7Y-LTJTnXdu7_saxUug7C-olTdCPafWIr2CgjzNa3OIEJ1x5B2Dh9RVSHuFZiTaGCus6dgvjPaeT6GfN-dvIZt_DOyk3_-LIbgO_LSutixM9swOx7o5hg"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">SIMMAGANG</h1>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Administrative Portal</p>
+</div>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined fill" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-secondary-container transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-secondary-container transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-secondary-container transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-label-md text-label-md">Institutions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-secondary-container transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 rounded font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm">
+                New Internship
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- Desktop Top Header (Hidden on Mobile) -->
+<header class="hidden md:flex justify-between items-center w-full px-margin-desktop h-20 bg-surface border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Administrative Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md w-64 placeholder:text-on-surface-variant" placeholder="Search records..." type="text"/>
+</div>
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a mature government administrator in a tailored navy blue suit and crisp white shirt, exuding competence and authority. Soft, bright, institutional lighting emphasizes a clean, trustworthy aesthetic appropriate for an administrative portal header." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7amJFzymZPQnLVO8QvZEdCvCdO4kSpwHPmGhoLa3u4G0HkF0qZZRmdbmK44BVkopO6yShwA-ux_axsL4Pu7M30BgRtFiyBqdErAPbqlXrqmIMT6XFigUFizvNW98677ZEXBpCC-Bu9Aayq3efO71f2TLM-LhfbnsGd9LKkty1Aqrn0U80vpcecmQr8IBhXZZDvM5fUsJtF_aOJx1ybChgf4s37J7o6SCovanUNWQAyY__B9Yi3LtiVnLgO7geQSSloGv8tiuzkqE"/>
+<div class="hidden lg:block">
+<p class="font-label-md text-label-md text-on-surface">Director Reynolds</p>
+<p class="font-caption text-caption text-on-surface-variant">Central Administration</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop max-w-[container-max] w-full mx-auto space-y-gutter">
+<!-- Hero Metric Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-widest mb-1">Active Internships</p>
+<h3 class="font-display-lg text-display-lg text-on-surface">1,248</h3>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="work">work</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up" style="color: #10b981;">trending_up</span>
+<span class="font-label-md text-label-md" style="color: #10b981;">+12%</span>
+<span class="font-caption text-caption">vs last quarter</span>
+</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-widest mb-1">Pending Approvals</p>
+<h3 class="font-display-lg text-display-lg text-on-surface">84</h3>
+</div>
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="pending_actions">pending_actions</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-on-surface-variant">
+<span class="font-caption text-caption">Requires immediate attention</span>
+</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-primary border border-primary rounded p-6 shadow-sm relative overflow-hidden text-on-primary">
+<div class="absolute inset-0 opacity-10 bg-[url('placeholder')] bg-cover bg-center" data-alt="A subtle, elegant abstract background pattern consisting of fine geometric lines and architectural blueprints, representing institutional structure and planning. The pattern is monochromatic and highly transparent, serving as a sophisticated texture behind text." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhJcAkTATJor95pOvUc7ewdt0Hr0e740JHIakZXZiYKlkefN6FKL-lySZaRLKffVvWDbSxfhr1Tf3wyDvB37ceJuaSBXmPaEgXbmQd8CkJ_P-seUnBu33_hG_5U3RSjjLukQOWcZV0dkP112qIrD9TUYGlh3ufB6yNzh9AjbxjU5HZzSv4xL4-wJB7lxXJQhpJAnvGB5plnmXSKPlrbknHajMTQWcqrWnLECJocb71yaN-e3E1M-1d1Y_jcqER8wj1KWN9h8q3Ym0')"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-caption text-caption text-on-primary-container uppercase tracking-widest mb-1">Partner Institutions</p>
+<h3 class="font-display-lg text-display-lg">312</h3>
+</div>
+<span class="material-symbols-outlined text-3xl text-on-primary-container" data-icon="account_balance">account_balance</span>
+</div>
+<button class="flex items-center justify-between w-full mt-4 py-2 border-t border-on-primary/20 hover:bg-white/5 transition-colors">
+<span class="font-label-md text-label-md">View Directory</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Formal Approval Queue -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm flex flex-col h-full">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-bright flex justify-between items-center rounded-t">
+<h3 class="font-headline-md text-headline-md text-on-surface">Formal Approval Queue</h3>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex-1 divide-y divide-outline-variant/50">
+<!-- Queue Item 1 -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 bg-secondary-container rounded flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="gavel">gavel</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-body-md text-body-md font-bold text-on-surface truncate">Department of Energy Intership Initiative</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary-fixed-dim">High Priority</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate">Submitted by: Dr. Aris Thorne • ID: REF-8842-A</p>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-4 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant rounded text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors">Review</button>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 bg-secondary-container rounded flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="policy">policy</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-body-md text-body-md font-bold text-on-surface truncate">National Archives Fellowship Program</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-container-highest text-on-surface border border-outline-variant">Standard</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate">Submitted by: Sec. Maria Lin • ID: REF-9102-B</p>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-4 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant rounded text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors">Review</button>
+</div>
+</div>
+<!-- Queue Item 3 -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 bg-secondary-container rounded flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-body-md text-body-md font-bold text-on-surface truncate">Treasury Analyst Cohort Q3</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-container-highest text-on-surface border border-outline-variant">Standard</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate">Submitted by: Dir. James Vance • ID: REF-7731-C</p>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-4 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant rounded text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors">Review</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Progress & Insights -->
+<div class="space-y-6">
+<!-- Progress Summary Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">Placement Progress</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-on-surface">Federal Agencies</span>
+<span class="font-body-md text-body-md font-bold text-on-surface">85%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-on-surface">State Departments</span>
+<span class="font-body-md text-body-md font-bold text-on-surface">62%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 62%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-on-surface">Judicial Branch</span>
+<span class="font-body-md text-body-md font-bold text-on-surface">40%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-tertiary h-2 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Institutional Spotlight -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden">
+<div class="h-32 bg-surface-variant relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A distinguished neoclassical government building with grand marble columns and steps, bathed in golden hour light. The architectural photography style emphasizes stability, tradition, and the gravitas of a powerful institution." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoAWO74R23SjShaQ0JJ6cgahhx1YGu1Cs03qY9FxEHb9Lo7EnJt8LVFrQ61oBdFu6zyqc2JW_oevq-LOK4S159BAybPo6BFkaPVr0VaG_CiZ_KhL52HIlwOEDAha5vwykmIq6tbvV3AuPjdUm3jojezKXeihdUuM4HVchfIXZ3YqOxZJQFGXSEi19ZAEQ1ZpKGI2huNaPHDd8pMUc1oIh_3Lxc1Cv1HNRrHqY1d2111tDQTPbJ7OZbS3kWXOw3tlpMy9SFxQGe_c4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<h4 class="font-headline-md text-headline-md font-bold text-white">Institution Spotlight</h4>
+</div>
+</div>
+<div class="p-6">
+<h5 class="font-body-md text-body-md font-bold text-on-surface mb-2">Department of State</h5>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Leading partner in international relations internships, achieving highest placement satisfaction rating for Q2.</p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md text-label-md hover:underline" href="#">
+                                View Partnership Details
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-outline-variant bg-surface-container-lowest py-stack-md px-margin-desktop z-30">
+<div class="max-w-[container-max] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md font-bold text-primary">SIMMAGANG</span>
+<span class="font-caption text-caption text-on-surface-variant">© 2024 SIMMAGANG Government Internship Portal. All Rights Reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="font-caption text-caption text-secondary hover:text-primary transition-opacity duration-200" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-secondary hover:text-primary transition-opacity duration-200" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-secondary hover:text-primary transition-opacity duration-200" href="#">Accessibility</a>
+<a class="font-caption text-caption text-secondary hover:text-primary transition-opacity duration-200" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

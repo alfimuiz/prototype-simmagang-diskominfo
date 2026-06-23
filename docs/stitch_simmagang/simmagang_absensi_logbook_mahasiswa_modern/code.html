@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Absensi &amp; Logbook Mahasiswa - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-primary-container": "#7c839b",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#89f5e7",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#07006c",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005049",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00201d",
+                        "on-secondary-container": "#006f66",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-tertiary-container": "#7073ff",
+                        "outline": "#76777d",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#86f2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "base": "8px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "title-lg": ["Public Sans"],
+                        "code": ["monospace"],
+                        "title-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-screen flex overflow-hidden">
+<!-- Sidebar Navigation -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest shadow-md h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-xl z-20">
+<div class="px-lg pb-md">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-xs">Admin Portal</p>
+</div>
+<div class="flex-grow mt-lg space-y-xs px-sm">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80 rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-on-secondary-fixed-variant border-l-4 border-secondary rounded-r-lg hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80 group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined filled" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80 rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80 rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80 rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</div>
+<div class="px-lg mt-auto">
+<button class="w-full bg-[#0D9488] text-white font-label-md text-label-md py-sm rounded hover:bg-[#0f766e] transition-colors mb-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Post Internship
+            </button>
+<div class="space-y-xs">
+<a class="flex items-center gap-md py-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md py-sm text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 overflow-y-auto bg-background">
+<!-- Top App Bar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant dark:border-outline shadow-sm w-full top-0 sticky z-10">
+<div class="flex justify-between items-center px-margin-desktop py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-md flex-1">
+<h2 class="font-headline-lg text-headline-lg font-black text-secondary dark:text-secondary-fixed tracking-tight hidden md:block">Absensi &amp; Logbook</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary dark:text-secondary-fixed tracking-tight md:hidden">Absensi</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-sm">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-10 w-10 rounded-full bg-surface-dim overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young male software engineering intern, smiling slightly, wearing a neat button-down shirt. The background is a bright, modern office space with soft lighting, reflecting a clean, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQc4hV0qQMfGBiMoquePLY27Z5R0Bx5iXsaceerdxN4p5MpEsoJNosyrIDZbttl4irucI3Ez3wk4Jz2FEOt9ztUfs4BSfpLQUezk2Fze_AIzdup3c8K4oqSEnpSeMCak2cB2wAE_cb6inGTUflD_3q59CO2Kwtg8aoT_eyqZjVLfWVL-vQBB5km2KxAe7a6BY_OiHSb-MJPKsPljxhPVpOVVwjSCdgPso5gPq85GQpmt1KtIS4F5OIYlg1auAOdXI3aE1cNoSLR58"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop max-w-7xl mx-auto space-y-lg">
+<!-- Grid Layout for Top Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- GPS Clock In/Out Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)] lg:col-span-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-lg text-title-lg text-on-background">Live Attendance</h3>
+<span class="bg-[#dcfce7] text-[#166534] px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>
+                                Online
+                            </span>
+</div>
+<div class="bg-surface-container-low rounded p-md text-center mb-lg">
+<div class="font-display-lg text-display-lg text-secondary mb-xs" id="current-time">08:45 AM</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Monday, 24 Oct 2023</div>
+</div>
+<div class="space-y-sm mb-lg">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span class="font-body-sm text-body-sm truncate">Office HQ, South Jakarta (Accuracy: 12m)</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-[#0D9488] text-white font-label-md text-label-md py-sm rounded hover:bg-[#0f766e] transition-colors flex items-center justify-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">login</span>
+                            Clock In
+                        </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant font-label-md text-label-md py-sm rounded hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs cursor-not-allowed opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                            Clock Out
+                        </button>
+</div>
+</section>
+<!-- Daily Logbook Entry Form -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)] lg:col-span-2">
+<div class="flex justify-between items-center mb-md border-b border-surface-variant pb-sm">
+<h3 class="font-title-lg text-title-lg text-on-background">Daily Logbook Entry</h3>
+<button class="text-secondary font-label-md text-label-md hover:underline">View History</button>
+</div>
+<form class="space-y-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Activity Title</label>
+<input class="w-full bg-surface-container-lowest border border-[#CBD5E1] rounded px-sm py-xs font-body-sm text-body-sm focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/20 transition-all text-on-background" placeholder="e.g. Completed API Integration" type="text"/>
+</div>
+<div>
+<div class="flex justify-between items-end mb-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant">Description (Markdown Supported)</label>
+<div class="flex gap-xs">
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant" title="Bold" type="button"><span class="material-symbols-outlined text-[16px]">format_bold</span></button>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant" title="Italic" type="button"><span class="material-symbols-outlined text-[16px]">format_italic</span></button>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant" title="List" type="button"><span class="material-symbols-outlined text-[16px]">format_list_bulleted</span></button>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant" title="Code" type="button"><span class="material-symbols-outlined text-[16px]">code</span></button>
+</div>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-[#CBD5E1] rounded px-sm py-xs font-body-sm text-body-sm focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/20 transition-all text-on-background font-code" placeholder="Detail your tasks, challenges, and learnings today..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Project/Module</label>
+<select class="w-full bg-surface-container-lowest border border-[#CBD5E1] rounded px-sm py-xs font-body-sm text-body-sm focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/20 transition-all text-on-background appearance-none">
+<option>SIMMAGANG Core Portal</option>
+<option>Mobile App API</option>
+<option>Database Migration</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Attachments</label>
+<div class="flex items-center gap-sm">
+<button class="bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md py-xs px-sm rounded hover:bg-surface-container-high transition-colors flex items-center justify-center gap-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">attach_file</span>
+                                        Browse Files
+                                    </button>
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">No file chosen</span>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-surface-variant">
+<button class="bg-transparent text-[#0b1c30] font-label-md text-label-md py-sm px-md rounded hover:bg-surface-container-low transition-colors mr-sm" type="button">
+                                Save Draft
+                            </button>
+<button class="bg-[#0D9488] text-white font-label-md text-label-md py-sm px-md rounded hover:bg-[#0f766e] transition-colors shadow-sm" type="submit">
+                                Submit Logbook
+                            </button>
+</div>
+</form>
+</section>
+</div>
+<!-- Attendance History Calendar View -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)]">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-lg text-title-lg text-on-background">Attendance History</h3>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="font-title-md text-title-md text-on-background min-w-[120px] text-center">October 2023</span>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-xs mb-sm">
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Sun</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Mon</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Tue</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Wed</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Thu</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Fri</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center py-xs bg-[#F1F5F9] rounded-t">Sat</div>
+</div>
+<!-- Pseudo Calendar Grid -->
+<div class="grid grid-cols-7 gap-xs font-body-sm text-body-sm">
+<!-- Empty slots for alignment -->
+<div class="min-h-[80px] p-xs border border-surface-variant rounded bg-surface opacity-50"></div>
+<div class="min-h-[80px] p-xs border border-surface-variant rounded bg-surface opacity-50"></div>
+<!-- Days -->
+<div class="min-h-[80px] p-xs border border-surface-variant rounded flex flex-col gap-1 hover:border-secondary transition-colors cursor-pointer">
+<span class="text-right text-on-surface-variant">1</span>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">In: 08:00</div>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">Out: 17:05</div>
+<div class="w-full h-1 bg-[#16a34a] rounded-full mt-auto" title="Logbook Submitted"></div>
+</div>
+<div class="min-h-[80px] p-xs border border-surface-variant rounded flex flex-col gap-1 hover:border-secondary transition-colors cursor-pointer">
+<span class="text-right text-on-surface-variant">2</span>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">In: 08:15</div>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">Out: 17:30</div>
+<div class="w-full h-1 bg-[#16a34a] rounded-full mt-auto" title="Logbook Submitted"></div>
+</div>
+<div class="min-h-[80px] p-xs border border-surface-variant rounded flex flex-col gap-1 hover:border-secondary transition-colors cursor-pointer bg-surface-container-low">
+<span class="text-right text-on-surface-variant font-bold text-secondary">3</span>
+<div class="bg-[#ffedd5] text-[#9a3412] text-[10px] px-1 rounded truncate">In: 09:10 (Late)</div>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">Out: 18:00</div>
+<div class="w-full h-1 bg-[#eab308] rounded-full mt-auto" title="Logbook Draft"></div>
+</div>
+<div class="min-h-[80px] p-xs border border-[#0D9488] rounded flex flex-col gap-1 shadow-sm relative">
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-[#0D9488] rounded-full border-2 border-white"></div>
+<span class="text-right font-bold text-[#0D9488]">4</span>
+<div class="bg-[#dcfce7] text-[#166534] text-[10px] px-1 rounded truncate">In: 08:45</div>
+<div class="text-[10px] px-1 text-on-surface-variant italic truncate mt-1">Pending Out</div>
+</div>
+<!-- Fill remaining week -->
+<div class="min-h-[80px] p-xs border border-surface-variant rounded bg-surface">
+<span class="text-right text-on-surface-variant opacity-50">5</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Simple clock update for prototype
+        function updateTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            const strTime = hours + ':' + minutes + ' ' + ampm;
+            document.getElementById('current-time').innerText = strTime;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body></html>

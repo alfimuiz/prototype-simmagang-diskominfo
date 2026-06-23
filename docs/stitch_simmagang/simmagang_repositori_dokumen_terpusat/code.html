@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Evaluation Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#434652",
+                    "tertiary": "#252d41",
+                    "surface-container": "#eceef0",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed": "#d4e3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#d4e3ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-bright": "#f7f9fb",
+                    "on-tertiary-container": "#a8b0c9",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary-fixed": "#0c1c30",
+                    "tertiary-container": "#3b4358",
+                    "tertiary-fixed": "#dae2fc",
+                    "error-critical": "#ba1a1a",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-secondary-container": "#56657c",
+                    "on-primary-fixed": "#001848",
+                    "secondary": "#505f76",
+                    "on-primary-container": "#91afff",
+                    "on-background": "#191c1e",
+                    "outline-variant": "#c4c6d4",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#b2c5ff",
+                    "on-tertiary-fixed-variant": "#3e465c",
+                    "on-primary-fixed-variant": "#08409e",
+                    "success-nominal": "#16a34a",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-tint": "#2f59b7",
+                    "primary-container": "#003d9b",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-primary": "#ffffff",
+                    "outline": "#747783",
+                    "surface": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "primary": "#00296d",
+                    "secondary-fixed-dim": "#b8c7e2",
+                    "error-container": "#ffdad6",
+                    "warning-pending": "#d97706",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#39485e",
+                    "primary-fixed": "#dae2ff",
+                    "inverse-on-surface": "#eff1f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-xs-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "label-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "display-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-xs-mono": [
+                            "10px",
+                            {
+                                    "lineHeight": "12px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-mono": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface flex min-h-screen">
+<!-- SideNavBar (Mobile Hidden, Desktop Fixed) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-64 flex-col z-50 bg-surface-container-low border-r border-outline-variant">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<img class="w-10 h-10 object-contain" data-alt="A clean, authoritative vector logo depicting a stylized government building or crest, using deep navy blue and crisp white lines. The design is modern, conveying stability and trust, suitable for a secure administrative system portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqtuvZUQ82_-Nd7wb8sv0FTh2eUSv6H0JSzP_1LjbQz1VtZOoCauhghd8dZR54fdz9IWPK_uq3mI6lZ-DNfRZk8U7QV2CQwtoqHkhE4vyHiBxbLsvNxRCq70i5x6hLPuR7HWEtzFKJ1mD4uaMWuvPDDx7iejME9ZAI_1eRxD4xWJDSznt-qpQVuI1J2AVzfJpCC_ZtPCVTiv1fXltxHjuHZnJbfpDHBpJW-mPUJKGG-IhYN77apSQJc9peY6JrQqR4fDfGXv47kP8"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<span class="font-label-xs-mono text-label-xs-mono text-on-surface-variant uppercase tracking-wider">Administrative Portal</span>
+</div>
+</div>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">group</span>Intern Management</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">assignment_turned_in</span>Placements</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">domain</span>Institutions</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform rounded" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>Evaluation Reports</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">shield_lock</span>Security Logs</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#"><span class="material-symbols-outlined">settings_suggest</span>System Settings</a></li>
+</ul>
+</div>
+<div class="mt-auto p-6 border-t border-outline-variant">
+<button class="w-full mb-4 px-4 py-2 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded hover:bg-surface-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Export System Logs
+            </button>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded text-sm" href="#"><span class="material-symbols-outlined text-lg">help</span>Support</a></li>
+<li><a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded text-sm" href="#"><span class="material-symbols-outlined text-lg">logout</span>Sign Out</a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center h-16 px-4 w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="material-symbols-outlined text-primary">settings</span>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-6 md:p-8 max-w-[1440px] mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-1">Document Repository</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage, verify, and action evaluation reports and certificates across all institutions.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container text-primary font-label-mono text-label-mono uppercase rounded border border-outline-variant hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Advanced Filters
+                    </button>
+<button class="px-4 py-2 bg-primary-container text-white font-label-mono text-label-mono uppercase rounded hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">signature</span> Bulk TTE Request
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+<!-- Integrity Status Widget (Spans 4) -->
+<div class="md:col-span-4 bg-white border border-surface-variant rounded p-6">
+<h3 class="font-label-mono text-label-mono text-secondary uppercase mb-4 tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified_user</span> System Integrity
+                    </h3>
+<div class="flex items-end gap-4 mb-4">
+<span class="font-display-lg text-display-lg text-success-nominal">99.8%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Validated Docs</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-2">
+<div class="bg-success-nominal h-1.5 rounded-full" style="width: 99.8%"></div>
+</div>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant mt-4">LAST SCAN: 10 MINS AGO</p>
+</div>
+<!-- Pending Actions Widget (Spans 4) -->
+<div class="md:col-span-4 bg-white border border-surface-variant rounded p-6">
+<h3 class="font-label-mono text-label-mono text-secondary uppercase mb-4 tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">pending_actions</span> Pending Signatures
+                    </h3>
+<div class="flex items-end gap-4 mb-4">
+<span class="font-display-lg text-display-lg text-warning-pending">142</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Documents</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-2">
+<div class="bg-warning-pending h-1.5 rounded-full" style="width: 35%"></div>
+</div>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant mt-4">REQUIRES TTE PROCESSING</p>
+</div>
+<!-- Anomalies Widget (Spans 4) -->
+<div class="md:col-span-4 bg-white border border-surface-variant rounded p-6">
+<h3 class="font-label-mono text-label-mono text-secondary uppercase mb-4 tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">warning</span> Flagged Items
+                    </h3>
+<div class="flex items-end gap-4 mb-4">
+<span class="font-display-lg text-display-lg text-error-critical">03</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Anomalies</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-2">
+<div class="bg-error-critical h-1.5 rounded-full" style="width: 5%"></div>
+</div>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant mt-4">IMMEDIATE REVIEW REQUIRED</p>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-white border border-surface-variant rounded overflow-hidden">
+<!-- Toolbar -->
+<div class="p-4 border-b border-surface-variant flex flex-wrap gap-4 items-center justify-between bg-surface-bright">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+<input class="pl-9 pr-4 py-2 w-64 bg-white border border-outline-variant rounded font-body-sm text-body-sm focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Search by ID or Institution..." type="text"/>
+</div>
+<select class="px-3 py-2 bg-white border border-outline-variant rounded font-body-sm text-body-sm text-on-surface-variant">
+<option>Period: Fall 2023</option>
+<option>Period: Spring 2024</option>
+</select>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 selected</span>
+<button class="text-error-critical hover:bg-error-container p-2 rounded transition-colors" title="Archive Selected">
+<span class="material-symbols-outlined text-sm">archive</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant bg-surface-bright">
+<th class="p-4 w-12"><input class="rounded border-outline-variant text-primary" type="checkbox"/></th>
+<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Doc ID</th>
+<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Institution</th>
+<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Type</th>
+<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Status</th>
+<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Integrity</th>
+<th class="p-4 w-20"></th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-surface-variant">
+<tr class="hover:bg-surface transition-colors bg-surface-container-low">
+<td class="p-4"><input checked="" class="rounded border-outline-variant text-primary" type="checkbox"/></td>
+<td class="p-4 font-label-mono text-on-surface">EVAL-982A</td>
+<td class="p-4 text-on-surface font-medium">Tech Institute of Data</td>
+<td class="p-4 text-on-surface-variant">Final Report</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-warning-pending/10 text-warning-pending border border-warning-pending/20 font-label-xs-mono">
+                                        PENDING TTE
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 text-success-nominal">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="font-label-xs-mono">HASH MATCH</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors bg-surface-container-low">
+<td class="p-4"><input checked="" class="rounded border-outline-variant text-primary" type="checkbox"/></td>
+<td class="p-4 font-label-mono text-on-surface">CERT-441B</td>
+<td class="p-4 text-on-surface font-medium">State University Engineering</td>
+<td class="p-4 text-on-surface-variant">Completion Cert</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-warning-pending/10 text-warning-pending border border-warning-pending/20 font-label-xs-mono">
+                                        PENDING TTE
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 text-success-nominal">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="font-label-xs-mono">HASH MATCH</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors">
+<td class="p-4"><input class="rounded border-outline-variant text-primary" type="checkbox"/></td>
+<td class="p-4 font-label-mono text-on-surface">EVAL-102C</td>
+<td class="p-4 text-on-surface font-medium">Global Business Academy</td>
+<td class="p-4 text-on-surface-variant">Midterm Eval</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-success-nominal/10 text-success-nominal border border-success-nominal/20 font-label-xs-mono">
+                                        SIGNED
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 text-success-nominal">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="font-label-xs-mono">HASH MATCH</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors">
+<td class="p-4"><input class="rounded border-outline-variant text-primary" type="checkbox"/></td>
+<td class="p-4 font-label-mono text-on-surface">EVAL-055X</td>
+<td class="p-4 text-on-surface font-medium">National Med College</td>
+<td class="p-4 text-on-surface-variant">Final Report</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-error-critical/10 text-error-critical border border-error-critical/20 font-label-xs-mono">
+                                        REJECTED
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 text-error-critical">
+<span class="material-symbols-outlined text-sm">gpp_bad</span>
+<span class="font-label-xs-mono">SIGNATURE INVALID</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-surface-variant bg-surface-bright flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 1,240 entries</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container font-body-sm text-body-sm bg-white">Prev</button>
+<button class="px-3 py-1 border border-primary bg-primary text-white rounded font-body-sm text-body-sm">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container font-body-sm text-body-sm bg-white">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container font-body-sm text-body-sm bg-white">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

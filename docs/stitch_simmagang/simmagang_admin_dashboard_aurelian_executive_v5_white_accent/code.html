@@ -1,0 +1,324 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin Dashboard - Strategic Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#b4b2b2",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-container": "#454544",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#c6c6c7",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary": "#2f3131",
+                        "outline": "#99907c",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#241a00",
+                        "primary-container": "#d4af37",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#d0cdcd",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["\"Source Serif 4\""],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313; /* Midnight */
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4d4635;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 border-b border-outline-variant bg-surface z-50 flex justify-between items-center px-margin-desktop shadow-none">
+<div class="flex items-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">SIMMAGANG Admin</span>
+</div>
+<!-- Search Bar (on_left in JSON, but placed here for layout balance in full view) -->
+<div class="flex-1 max-w-md mx-gutter">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-xl">search</span>
+<input class="w-full bg-[#0F0F0F] border border-[#333333] rounded text-on-surface pl-10 pr-4 py-2 focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all font-body-md text-body-md placeholder:text-on-surface-variant" placeholder="Global Executive Search..." type="text">
+</div>
+</div>
+<div class="flex items-center space-x-unit">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high focus:outline-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high focus:outline-none">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high focus:outline-none mr-4">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-[#333333]">
+<img alt="Chief Executive Profile" class="object-cover w-full h-full" data-alt="A hyper-realistic corporate headshot of a Chief Executive Officer. The subject is wearing a tailored dark suit. The lighting is dramatic and moody, reflecting a high-stakes, elite environment. The background is a blurred, dark office setting with subtle hints of gold lighting. The overall mood is authoritative and confident, fitting a high-end Midnight Executive aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT12mbVliDVD7QjNye6LyYtbDR3TOhxaIPKbLv7eD929exQkv4LWgzZ2golXjv_L9tDP7nhRDqZFPxYnUgjKPSvno5SrGTBNbxEhTnRfoKSKci8-2tlOcawX0xEfqLey5t-L0QKpJjdtVVvQm1KlEEoCZwMhzzYNgsxZn8naBuT-P9nZMrPkAbgPP90nEa3MjsLIx3SqIxe0aOAVjVrg7A5ITccuNyPvwt42uG-0GrA9uETT_Rf2tbnGkoCIyMDBu5mbe-GrVLXuM">
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r border-outline-variant bg-surface z-50 flex flex-col h-full py-8 shadow-none">
+<!-- Brand / Header -->
+<div class="px-6 mb-12 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary mb-4 p-0.5">
+<img alt="Executive Admin Avatar" class="object-cover w-full h-full rounded-full" data-alt="A stylized, minimalist avatar suitable for an Executive Admin. The design should feature clean lines and a modern, professional look. The color palette must adhere to the Midnight Executive theme, utilizing deep blacks, pure whites, and subtle accents of Aurelian Gold. The background of the avatar should be dark to seamlessly blend with the interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd4FJPscFI1rK0Ix3I1qps3Pnl4ENpqr6ZVq08czak-QA5lfbQDqn4r7mw6hBRyO1kClOLIcEKhrf8Bv6Tgy44Z0S8y9vs8aIj7shZsnsTosoVUL-xA3lqNyZiJOHf3vVdxV-n9Vs_6cQiYBFKwCejCbDR0bDrPLiMrRrYW2-tm4cY_5A37ilp170OAmSzH9rGsNgoqMjkRqPBjf3jeI0yCBr6n1am4aulhjhQxskfQh862JH6o2w2YFmc-k3fNOkOq5WtOAuVflE">
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 tracking-widest uppercase">Elite Oversight</p>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 flex flex-col space-y-2 px-4">
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-3 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<!-- Active Tab: Analytics (Strategic Insights context) -->
+<a class="flex items-center space-x-3 text-on-surface border-l-2 border-primary pl-4 py-3 rounded bg-surface-container-low font-bold scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-3 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label-md text-label-md">Logistics</span>
+</a>
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-3 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-3 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-6 mb-8 mt-auto">
+<button class="w-full bg-primary text-[#0F0F0F] font-label-md text-label-md py-3 px-4 rounded shadow-[0_4px_20px_rgba(242,202,80,0.1)] hover:bg-primary-fixed transition-all flex justify-center items-center space-x-2">
+<span class="material-symbols-outlined text-[18px]">add_chart</span>
+<span>Generate Report</span>
+</button>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col space-y-2 px-4 border-t border-outline-variant pt-4">
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-2 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a class="flex items-center space-x-3 text-on-surface-variant pl-4 py-2 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-sm text-label-sm">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-margin-desktop max-w-container-max mx-auto min-h-screen">
+<!-- Page Header -->
+<div class="mb-12">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">Strategic Insights</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">AI-driven analysis and predictive modeling for executive decision support. Monitoring placement shortfalls and recommended strategic actions.</p>
+</div>
+<!-- Bento Grid Layout for Dashboard -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Predictive Model Alert Card (White background, Midnight text, Gold icons) -->
+<div class="col-span-12 lg:col-span-8 bg-inverse-surface rounded-xl p-8 border border-white flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-surface">model_training</span>
+</div>
+<div class="relative z-10 mb-6 flex justify-between items-start">
+<div>
+<div class="flex items-center space-x-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[24px]">warning</span>
+<span class="font-label-md text-label-md text-surface uppercase tracking-wider font-bold">Predictive Alert</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-surface">Placement Shortfall Projected</h3>
+</div>
+<span class="bg-surface text-primary font-label-sm px-3 py-1 rounded-full border border-primary/30">High Priority</span>
+</div>
+<div class="relative z-10 font-body-md text-on-tertiary max-w-2xl mb-8">
+<p>Machine learning models indicate a 94% probability of a critical placement shortfall in Sector 7 Alpha within the next 72 hours. Current resource allocation is insufficient to meet projected operational demands. Immediate executive intervention is recommended.</p>
+</div>
+<div class="relative z-10 flex space-x-4 mt-auto">
+<button class="bg-surface text-primary font-label-md px-6 py-2.5 rounded border border-surface hover:bg-surface-container-high transition-colors flex items-center space-x-2">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Authorize Reallocation</span>
+</button>
+<button class="bg-transparent text-surface border border-surface font-label-md px-6 py-2.5 rounded hover:bg-surface/5 transition-colors">
+                        View Detailed Projection
+                    </button>
+</div>
+</div>
+<!-- Key Metric: AI Confidence -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-[#1A1A1A] rounded-xl p-6 border border-[#333333] flex flex-col justify-center">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Model Confidence</span>
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div class="flex items-end space-x-2 mb-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">98.4</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant pb-1">%</span>
+</div>
+<div class="w-full bg-[#0F0F0F] rounded-full h-1.5 mt-4 border border-[#333333]">
+<div class="bg-primary h-1.5 rounded-full" style="width: 98.4%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-4">Based on 1.2M recent data points</p>
+</div>
+<!-- Recommended Actions List (White cards style) -->
+<div class="col-span-12 lg:col-span-6 bg-inverse-surface rounded-xl p-6 border border-white">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-surface">Recommended Actions</h3>
+<button class="text-surface hover:text-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Action Item 1 -->
+<div class="flex items-start space-x-4 p-4 border border-surface/20 rounded hover:bg-surface/5 transition-colors group cursor-pointer relative pl-5">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary rounded-l"></div>
+<div class="p-2 bg-surface rounded text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">transfer_within_a_station</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-surface font-bold">Shift Reserve Assets</h4>
+<p class="font-body-md text-body-md text-on-tertiary mt-1 text-sm">Transfer 3 units from Gamma to Alpha to mitigate immediate risk.</p>
+</div>
+<span class="material-symbols-outlined text-surface/30 group-hover:text-surface transition-colors self-center">chevron_right</span>
+</div>
+<!-- Action Item 2 -->
+<div class="flex items-start space-x-4 p-4 border border-surface/10 rounded hover:bg-surface/5 transition-colors group cursor-pointer">
+<div class="p-2 bg-transparent border border-surface/30 rounded text-surface group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-surface font-bold">Delay Sector 4 Phase</h4>
+<p class="font-body-md text-body-md text-on-tertiary mt-1 text-sm">Postpone non-critical deployments to free up logistical bandwidth.</p>
+</div>
+<span class="material-symbols-outlined text-surface/30 group-hover:text-surface transition-colors self-center">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Market / Sector Analysis Chart Placeholder -->
+<div class="col-span-12 lg:col-span-6 bg-[#1A1A1A] rounded-xl p-6 border border-[#333333] flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sector Volatility Index</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">72-Hour Moving Average</p>
+</div>
+<div class="flex space-x-2">
+<button class="bg-[#0F0F0F] border border-[#333333] text-on-surface font-label-sm px-3 py-1 rounded hover:border-white transition-colors">1D</button>
+<button class="bg-primary text-[#0F0F0F] font-label-sm px-3 py-1 rounded">3D</button>
+<button class="bg-[#0F0F0F] border border-[#333333] text-on-surface font-label-sm px-3 py-1 rounded hover:border-white transition-colors">1W</button>
+</div>
+</div>
+<!-- Abstract Representation of a Chart using pure CSS/HTML -->
+<div class="flex-1 min-h-[200px] flex items-end space-x-2 pt-8 relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 py-8">
+<div class="w-full h-px bg-[#333333]"></div>
+<div class="w-full h-px bg-[#333333]"></div>
+<div class="w-full h-px bg-[#333333]"></div>
+<div class="w-full h-px bg-[#333333]"></div>
+</div>
+<!-- Bars -->
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 30%"></div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 45%"></div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 35%"></div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 60%"></div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 50%"></div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 75%"></div>
+<div class="flex-1 bg-primary hover:bg-primary-fixed transition-colors rounded-t w-full relative group" style="height: 95%">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-surface font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Peak Risk</div>
+</div>
+<div class="flex-1 bg-[#333333] hover:bg-surface-variant transition-colors rounded-t w-full" style="height: 80%"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

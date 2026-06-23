@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed": "#d7e2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#1a1b1f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9df",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary": "#11192c",
+                        "on-tertiary-container": "#8e95ae",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7796d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "inverse-surface": "#2f3034",
+                        "surface": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "secondary": "#505f76",
+                        "background": "#faf9fe",
+                        "outline": "#747781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00193c;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00193c;
+        }
+        .toggle-checkbox {
+            right: 0;
+            z-index: 1;
+            border-color: #e2e8f0;
+            transition: all 0.3s;
+        }
+        .toggle-label {
+            width: 3rem;
+            height: 1.5rem;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .toggle-label::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .toggle-checkbox:checked + .toggle-label::after {
+            transform: translateX(1.5rem);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface font-body-md">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen py-6 w-64 sticky top-0 left-0 bg-surface-container-highest dark:bg-inverse-surface border-r border-outline-variant dark:border-on-surface-variant shadow-level-1">
+<div class="px-4 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary dark:text-secondary-fixed">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Management System</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2 font-label-md text-label-md">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+                Internship Programs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Participants
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                Evaluations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed border-l-4 border-secondary rounded opacity-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 px-2 font-label-md text-label-md">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 bg-surface-container-lowest dark:bg-background border-b border-outline-variant dark:border-on-surface-variant shadow-level-1">
+<div class="flex justify-between items-center h-16 px-lg max-w-container-max mx-auto md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-on-primary-fixed">SIMMAGANG</h1>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<div class="hidden md:flex justify-end items-center h-16 px-lg max-w-container-max mx-auto w-full gap-4">
+<div class="relative focus-within:ring-2 focus-within:ring-secondary rounded">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded bg-surface focus:outline-none text-body-sm font-body-sm w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a government administrative worker in a formal white collared shirt, well lit studio lighting, neutral grey background, exuding institutional efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWV84_tAIoimRd3azOJd621WxtxuavqRLNy4Wmq2DOGKpo9uCxuFtSZ4kXhE2qOAA3zc4TuOQ46Y-O8nj9BeQTFMszWVot5970HEK_7t8l6HBVSCNlr72Iih7EsHnMPNVSIGv7WPayv4SPGMjNfuLcpoEq1IvCVA1eKGYh5hNBJNj1YkoWce0eW-ZyE476PYdwEvB6WRK0X1IKJPbNbokSPSBzLaUayMcuDZ9nxG2IlI9UZ6hBIQ5yWDH5ZSEdaIRlQod2kJPc6ro"/>
+</div>
+</div>
+</header>
+<main class="flex-1 p-margin-mobile md:p-margin-desktop overflow-auto">
+<div class="max-w-4xl mx-auto space-y-xl">
+<header class="border-b border-outline-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Manage your account preferences and notification channels.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Sidebar (In-page nav) -->
+<div class="lg:col-span-1 space-y-2">
+<a class="block px-4 py-2 text-on-surface-variant hover:bg-surface-container-low rounded font-label-lg text-label-lg transition-colors" href="#">Account Profile</a>
+<a class="block px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded font-label-lg text-label-lg font-bold border-l-4 border-primary" href="#">Notifications</a>
+<a class="block px-4 py-2 text-on-surface-variant hover:bg-surface-container-low rounded font-label-lg text-label-lg transition-colors" href="#">Security</a>
+<a class="block px-4 py-2 text-on-surface-variant hover:bg-surface-container-low rounded font-label-lg text-label-lg transition-colors" href="#">Integrations</a>
+</div>
+<!-- Main Content Area -->
+<div class="lg:col-span-2 space-y-lg">
+<!-- Notification Channels Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Notification Channels</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Configure how you receive updates for different system events.</p>
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 pb-2 border-b border-outline-variant mb-4 font-label-sm text-label-sm text-on-surface-variant font-bold">
+<div class="col-span-6">Event Type</div>
+<div class="col-span-3 text-center">Email</div>
+<div class="col-span-3 text-center">In-App</div>
+</div>
+<!-- List Items -->
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="grid grid-cols-12 gap-4 items-center py-2">
+<div class="col-span-6">
+<div class="font-label-lg text-label-lg text-on-surface">Application Status Updates</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">When a participant's application is approved or rejected.</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="email-app-status" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="email-app-status"></label>
+</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="app-app-status" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="app-app-status"></label>
+</div>
+</div>
+</div>
+<div class="border-t border-surface-variant"></div>
+<!-- Item 2 -->
+<div class="grid grid-cols-12 gap-4 items-center py-2">
+<div class="col-span-6">
+<div class="font-label-lg text-label-lg text-on-surface">Weekly Evaluation Reminders</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Automated reminders for pending mentor evaluations.</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="email-eval" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="email-eval"></label>
+</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="app-eval" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="app-eval"></label>
+</div>
+</div>
+</div>
+<div class="border-t border-surface-variant"></div>
+<!-- Item 3 -->
+<div class="grid grid-cols-12 gap-4 items-center py-2">
+<div class="col-span-6">
+<div class="font-label-lg text-label-lg text-on-surface">System Announcements</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Critical maintenance or platform updates from Diskominfo.</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="email-sys" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="email-sys"></label>
+</div>
+</div>
+<div class="col-span-3 flex justify-center">
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="app-sys" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="app-sys"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- General Preferences Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">General Preferences</h3>
+<div class="space-y-6">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2">Default Dashboard View</label>
+<select class="w-full max-w-xs border border-outline-variant rounded px-3 py-2 bg-surface text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+<option>Overview Statistics</option>
+<option>Recent Applications</option>
+<option>Pending Evaluations</option>
+</select>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2">Timezone</label>
+<select class="w-full max-w-xs border border-outline-variant rounded px-3 py-2 bg-surface text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+<option>WIB (UTC+7)</option>
+<option>WITA (UTC+8)</option>
+<option>WIT (UTC+9)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-4 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 border border-outline-variant rounded font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors bg-white">Cancel</button>
+<button class="px-4 py-2 bg-primary text-white rounded font-label-lg text-label-lg hover:bg-primary-container transition-colors">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-md mt-auto bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant">© 2024 SIMMAGANG. Government Internship Management System.</p>
+<div class="flex gap-4 mt-2 md:mt-0 font-label-sm text-label-sm">
+<a class="text-on-surface-variant opacity-80 hover:text-secondary underline transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant opacity-80 hover:text-secondary underline transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant opacity-80 hover:text-secondary underline transition-colors" href="#">Contact</a>
+</div>
+</footer>
+</div>
+</body></html>

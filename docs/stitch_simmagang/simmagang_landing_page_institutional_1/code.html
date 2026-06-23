@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Diskominfo Internship Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2f3034",
+                        "error-container": "#ffdad6",
+                        "background": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c4c6d1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-surface": "#1a1b1f",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#8e95ae",
+                        "on-secondary-container": "#54647a",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d7e2ff",
+                        "surface": "#faf9fe",
+                        "on-primary-container": "#7796d1",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary-fixed-variant": "#24467c",
+                        "secondary": "#505f76",
+                        "surface-variant": "#e3e2e7",
+                        "surface-container": "#eeedf2",
+                        "on-surface-variant": "#43474f",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "primary-container": "#002d62",
+                        "outline": "#747781",
+                        "surface-dim": "#dad9df",
+                        "tertiary": "#11192c",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-primary": "#abc7ff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "surface-tint": "#3e5e95",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#1a1b1f",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary": "#00193c",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#262e42"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "max-content-width": "1440px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"],
+                        "headline-xl": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-surface'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="antialiased font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar (Simulated for Landing Page Context - Minimal) -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface w-full h-16 flex justify-between items-center px-margin-desktop sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">SIMMAGANG</span>
+</div>
+<div class="flex items-center gap-md">
+<a class="font-label-lg text-label-lg text-primary dark:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors px-4 py-2 rounded" href="#">Login</a>
+<a class="font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors px-4 py-2 rounded" href="#">Register</a>
+</div>
+</header>
+<main class="flex-grow flex flex-col w-full max-w-max-content-width mx-auto">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-2xl md:py-2xl flex flex-col md:flex-row items-center justify-between gap-xl">
+<div class="w-full md:w-1/2 flex flex-col gap-lg">
+<h1 class="font-headline-xl text-headline-xl text-primary md:font-headline-xl text-primary font-bold">Launch Your Career with Diskominfo</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Join the SIMMAGANG program to gain practical experience in government administration, technology, and public communication. Our structured internships provide meaningful projects and expert mentorship.
+                </p>
+<div class="flex flex-col sm:flex-row gap-md mt-sm">
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded shadow-sm hover:opacity-90 transition-opacity">Explore Openings</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-primary font-label-lg text-label-lg px-6 py-3 rounded hover:bg-surface-container-low transition-colors">Program Guidelines</button>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-64 md:h-[400px] rounded-lg overflow-hidden border border-outline-variant relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A modern, bright office environment within a government building. Young professionals and students are collaborating around a sleek conference table with laptops. The lighting is natural and crisp, emphasizing a professional, efficient, and forward-thinking atmosphere. Deep navy blue accents are visible in the room decor. Corporate modern style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBNzmaELk5VGXduVQtnxK-LvHetyq1pCfe100BEYmlk9yUs3k2QnlNO7SevWukYWAYdNIu0NF4_eZm06gj-0hZ-D259P4YfO0VR8l2JNv2cfwgASbgekcRRF-8qKB6leX8QkbydgapJFWJISIKIDzFHt2puKknUIGiR0npCZ67P3BRU6uLR2rLrCz3eRfibNMRIA-iPVjG_mTBMz0uKiOLWvhU7RINwou6gtpybYJBezTUIdCQAxXvrJ1BOnvKDw94TRIj4osX-Es')"></div>
+</div>
+</section>
+<!-- Current Openings (Bento Grid) -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl bg-surface-container-low">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-xs">Current Openings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Active internship positions available for immediate application.</p>
+</div>
+<a class="font-label-md text-label-md text-primary flex items-center gap-xs hover:underline" href="#">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-lg flex flex-col gap-md hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="code">code</span>
+</div>
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-2 py-1 rounded">IT &amp; Dev</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Software Engineering Intern</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Assist in developing and maintaining internal government applications and citizen-facing portals.</p>
+</div>
+<div class="mt-auto pt-sm border-t border-surface-variant flex justify-between items-center text-on-surface-variant">
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">calendar_today</span> 3 Months</span>
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">location_on</span> Diskominfo HQ</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-lg flex flex-col gap-md hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="campaign">campaign</span>
+</div>
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-2 py-1 rounded">Comms</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Public Relations Assistant</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Support content creation, media monitoring, and drafting press releases for public consumption.</p>
+</div>
+<div class="mt-auto pt-sm border-t border-surface-variant flex justify-between items-center text-on-surface-variant">
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">calendar_today</span> 6 Months</span>
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">location_on</span> Hybrid</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-lg flex flex-col gap-md hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+</div>
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-2 py-1 rounded">Data</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Data Analyst Trainee</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Analyze public service data sets to generate insights and dashboards for department heads.</p>
+</div>
+<div class="mt-auto pt-sm border-t border-surface-variant flex justify-between items-center text-on-surface-variant">
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">calendar_today</span> 3 Months</span>
+<span class="font-label-md text-label-md flex items-center gap-xs"><span class="material-symbols-outlined text-sm">location_on</span> Diskominfo HQ</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Program Benefits -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-xl">Why Choose SIMMAGANG?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div class="flex flex-col items-center text-center p-md">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="school" style="font-size: 32px;">school</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Academic Credit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fully integrated with university curricula for recognized semester credits.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="engineering" style="font-size: 32px;">engineering</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Real Projects</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Contribute directly to active government initiatives impacting the public.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="groups" style="font-size: 32px;">groups</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Expert Mentorship</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guidance from experienced civil servants and industry professionals.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="verified" style="font-size: 32px;">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Official Certification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive an official Diskominfo certificate upon successful completion.</p>
+</div>
+</div>
+</section>
+<!-- Institutional Partners -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl border-t border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface-variant text-center mb-lg uppercase tracking-wider">Our Institutional Partners</h2>
+<div class="flex flex-wrap justify-center gap-xl opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
+<!-- Logos would go here, simulating with text blocks for now -->
+<div class="font-headline-md text-headline-md font-bold text-outline">Universitas A</div>
+<div class="font-headline-md text-headline-md font-bold text-outline">Institute B</div>
+<div class="font-headline-md text-headline-md font-bold text-outline">Polytechnic C</div>
+<div class="font-headline-md text-headline-md font-bold text-outline">Academy D</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto w-full">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-md w-full max-w-max-content-width mx-auto">
+<span class="font-label-lg text-label-lg font-bold text-on-surface-variant dark:text-surface-variant mb-4 md:mb-0">
+                © 2024 Diskominfo. All Rights Reserved.
+            </span>
+<div class="flex gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity duration-150" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity duration-150" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity duration-150" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

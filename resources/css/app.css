@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { letter-spacing: 0; background: rgb(248 250 252); }
+    ::selection { background: rgb(191 219 254); color: rgb(15 23 42); }
+    input, select, textarea {
+        @apply border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-blue-600;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+    main > * { animation: page-enter 220ms ease-out both; }
+
+    main .py-8 { @apply py-0; }
+    main .py-8 > .mx-auto { @apply max-w-none px-0; }
+
+    main table { @apply w-full border-separate border-spacing-0 overflow-hidden; }
+    main thead { @apply bg-slate-950 text-left text-xs font-semibold uppercase text-blue-100; }
+    main th { @apply whitespace-nowrap px-5 py-4; }
+    main td { @apply px-5 py-4 align-middle text-slate-600; }
+    main tbody tr { @apply transition-colors duration-200 hover:bg-blue-50/60; }
+    main tbody tr + tr td { @apply border-t border-slate-100; }
+
+    main form label { @apply font-medium text-slate-700; }
+    main form input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+    main form select,
+    main form textarea { @apply rounded-md border-slate-300 shadow-sm transition duration-150; }
+    main form input[type='file'] { @apply cursor-pointer text-sm file:mr-4 file:rounded file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:font-semibold file:text-blue-800 hover:file:bg-blue-100; }
+
+    main .bg-white.shadow,
+    main .bg-white.shadow-sm { @apply border border-slate-200 shadow-sm shadow-slate-950/5; }
+    main form.mb-4,
+    main .mb-4:has(select),
+    main .mb-4:has(input) { @apply rounded-md border border-slate-200 bg-white p-4 shadow-sm; }
+
+    main nav[role='navigation'] { @apply text-sm; }
+    main nav[role='navigation'] a,
+    main nav[role='navigation'] span { @apply transition-colors duration-150; }
+
+    .ui-interactive { @apply transition duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98]; }
+    .ui-panel { @apply border border-slate-200 bg-white shadow-sm; }
+    .ui-panel-strong { @apply border border-blue-100 bg-white shadow-md shadow-blue-950/5; }
+    .ui-kicker { @apply inline-flex rounded bg-blue-50 px-3 py-1 text-xs font-semibold uppercase text-blue-700; }
+    .ui-soft-row { @apply rounded-md border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md; }
+    .ui-scrollbar { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / .55) transparent; }
+
+    [data-pointer-surface] { position: relative; isolation: isolate; }
+    .pointer-accent {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 240ms ease;
+        background: radial-gradient(420px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(219 234 254 / .72), transparent 58%);
+    }
+    [data-pointer-surface]:hover > .pointer-accent { opacity: 1; }
+
+    .stat-surface::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 3px;
+        background: linear-gradient(90deg, rgb(37 99 235), rgb(6 182 212));
+        transform: scaleX(.25);
+        transform-origin: left;
+        transition: transform 300ms ease;
+    }
+    .stat-surface:hover::after { transform: scaleX(1); }
+    .stat-value { animation: value-enter 380ms cubic-bezier(.2,.7,.2,1) both; }
+
+    .notification-pulse { animation: notification-pop 380ms cubic-bezier(.2,.8,.2,1) both; }
+    .reveal-section {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 360ms ease, transform 360ms cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal-section.is-visible { opacity: 1; transform: translateY(0); }
+    .magnetic-action { will-change: transform; }
+    .workspace-hero::after {
+        content: '';
+        position: absolute;
+        right: 3%;
+        bottom: -1px;
+        width: min(34vw, 360px);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgb(6 182 212), rgb(37 99 235));
+    }
+    .glass-grid {
+        background-image:
+            linear-gradient(rgb(148 163 184 / .12) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(148 163 184 / .12) 1px, transparent 1px);
+        background-size: 34px 34px;
+    }
+    .module-link::before {
+        content: '';
+        position: absolute;
+        inset: 12px 4px;
+        z-index: -1;
+        border-radius: 6px;
+        background: rgb(239 246 255);
+        opacity: 0;
+        transform: scale(.96);
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .module-link:hover::before { opacity: 1; transform: scale(1); }
+
+    /* Legacy data views inherit an editorial section rhythm inside the new shell. */
+    main .overflow-hidden.bg-white.shadow,
+    main .overflow-hidden.bg-white.shadow-sm {
+        @apply rounded-none border-x-0 bg-transparent shadow-none;
+    }
+    main .overflow-hidden.bg-white.shadow > table,
+    main .overflow-hidden.bg-white.shadow-sm > table {
+        background-color: rgb(255 255 255);
+    }
+}
+
+@layer utilities {
+    .stagger-item { animation: card-enter 260ms ease-out both; }
+    .stagger-item:nth-child(2) { animation-delay: 40ms; }
+    .stagger-item:nth-child(3) { animation-delay: 80ms; }
+    .stagger-item:nth-child(4) { animation-delay: 120ms; }
+    .stagger-item:nth-child(5) { animation-delay: 160ms; }
+}
+
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes value-enter {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes notification-pop {
+    0% { opacity: 0; transform: scale(.65); }
+    70% { transform: scale(1.12); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@media (pointer: fine) {
+    main tbody td:last-child a,
+    main tbody td:last-child button {
+        transition: opacity 180ms ease, transform 180ms ease, color 180ms ease;
+    }
+    main tbody tr:not(:hover) td:last-child a,
+    main tbody tr:not(:hover) td:last-child button {
+        opacity: .68;
+        transform: translateX(2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

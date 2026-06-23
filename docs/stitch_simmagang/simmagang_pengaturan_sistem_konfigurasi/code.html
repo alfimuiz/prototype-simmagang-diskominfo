@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Settings - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#d4e3ff",
+                    "on-surface-variant": "#434652",
+                    "on-surface": "#191c1e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#b2c5ff",
+                    "primary-container": "#003d9b",
+                    "on-tertiary-fixed-variant": "#3e465c",
+                    "tertiary-fixed": "#dae2fc",
+                    "success-nominal": "#16a34a",
+                    "error-critical": "#ba1a1a",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#252d41",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-secondary-fixed": "#0c1c30",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#dae2ff",
+                    "on-tertiary-container": "#a8b0c9",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#08409e",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed": "#d4e3ff",
+                    "outline-variant": "#c4c6d4",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "surface-variant": "#e0e3e5",
+                    "on-background": "#191c1e",
+                    "secondary": "#505f76",
+                    "on-secondary-fixed-variant": "#39485e",
+                    "outline": "#747783",
+                    "on-primary-fixed": "#001848",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b8c7e2",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-container": "#91afff",
+                    "error-container": "#ffdad6",
+                    "warning-pending": "#d97706",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#56657c",
+                    "primary": "#00296d",
+                    "tertiary-container": "#3b4358",
+                    "surface-tint": "#2f59b7",
+                    "inverse-surface": "#2d3133",
+                    "tertiary-fixed-dim": "#bec6e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "display-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "label-xs-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-mono": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-xs-mono": [
+                            "10px",
+                            {
+                                    "lineHeight": "12px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant uppercase">Administrative Portal</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Intern Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-body-md text-body-md">Placements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-body-md text-body-md">Institutions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Evaluation Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+<span class="font-body-md text-body-md">Security Logs</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings_suggest</span>
+<span class="font-body-md text-body-md">System Settings</span>
+</a>
+</div>
+<!-- Footer Actions -->
+<div class="p-4 border-t border-outline-variant flex flex-col gap-2">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                Export System Logs
+            </button>
+<div class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span class="font-body-sm text-body-sm">Sign Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 ml-64 flex flex-col min-h-screen bg-background">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex-1 flex items-center">
+<!-- Search Bar Placeholder -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low border border-transparent focus:border-outline focus:bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface transition-all" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A small circular profile picture of an administrator in a professional corporate setting. Well lit, high quality, neutral background. Institutional tech vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMHMiAimMjM31wCs4qhdvi-8dg0QkhQBY1EusgpqNfZA-NNVG5xaAWM6EYof6e4c-6KH025cxypuixdh7DuZkK-Yb9Qau0j1hWq-K9LwjgsutS7kOljOciYPul2vDn1pCoqVabdUB9aKE9D1X5Joq_Lb1My1IBtckGfNK-sHDXYCtcgqp-h_uf4wc5zNzbYF5U7Bbjw8g7MQpd-Dj_lIshRZ49N6q2MvzMi1GhJrDi6syzyfNyxQfWzIa1rHI0OBrkPlaDfg9fasA"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="p-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Instance Configuration</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage global system parameters, brand identity, and integrations.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded hover:bg-surface-container transition-colors">Discard Changes</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary font-label-mono text-label-mono uppercase rounded shadow-sm hover:bg-primary transition-colors">Save Configuration</button>
+</div>
+</div>
+<!-- Bento Layout Container -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Navigation / Tabs (Span 3) -->
+<div class="col-span-12 md:col-span-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-2 sticky top-24">
+<nav class="flex flex-col gap-1">
+<button class="flex items-center gap-3 w-full px-4 py-3 text-left bg-surface-container rounded text-primary font-body-sm text-body-sm font-semibold transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="palette">palette</span>
+                                Brand Identity
+                            </button>
+<button class="flex items-center gap-3 w-full px-4 py-3 text-left hover:bg-surface-container-low rounded text-on-surface-variant font-body-sm text-body-sm transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="api">api</span>
+                                API Integration
+                            </button>
+<button class="flex items-center gap-3 w-full px-4 py-3 text-left hover:bg-surface-container-low rounded text-on-surface-variant font-body-sm text-body-sm transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="rule">rule</span>
+                                System Policy
+                            </button>
+<button class="flex items-center gap-3 w-full px-4 py-3 text-left hover:bg-surface-container-low rounded text-on-surface-variant font-body-sm text-body-sm transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="security">security</span>
+                                Authentication
+                            </button>
+</nav>
+</div>
+</div>
+<!-- Right Column: Content Area (Span 9) -->
+<div class="col-span-12 md:col-span-9 flex flex-col gap-6">
+<!-- Section: Brand Identity -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="border-b border-outline-variant pb-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Brand Identity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure instance aesthetics and public-facing assets.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<!-- Logo Upload -->
+<div class="col-span-2 lg:col-span-1">
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2 uppercase">Portal Logo</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-8 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-outline mb-2 group-hover:text-primary transition-colors" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center">Drag and drop SVG or PNG<br/><span class="text-xs">Max 2MB. Recommended 256x256.</span></span>
+</div>
+</div>
+<!-- Color Config -->
+<div class="col-span-2 lg:col-span-1 flex flex-col gap-4">
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2 uppercase">Primary Brand Color</label>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded border border-outline-variant bg-primary-container"></div>
+<input class="flex-1 px-3 py-2 bg-surface-container-low border border-transparent focus:border-outline rounded font-label-mono text-label-mono text-on-surface uppercase" readonly="" type="text" value="#003d9b"/>
+<button class="px-3 py-2 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded hover:bg-surface-container transition-colors">Edit</button>
+</div>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2 uppercase">Instance Name</label>
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant focus:border-primary rounded font-body-sm text-body-sm text-on-surface" type="text" value="SIMMAGANG Administrative Portal"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: API Integration (Bento Style) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="border-b border-outline-variant pb-4 mb-6 flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">API Integration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage external service connections and keys.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-success-nominal/10 border border-success-nominal/20 text-success-nominal font-label-mono text-label-mono">
+<span class="w-2 h-2 rounded-full bg-success-nominal"></span>
+                                ALL SYSTEMS OPERATIONAL
+                            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- BSrE Connection Card -->
+<div class="border border-outline-variant rounded p-4 bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-success-nominal"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                            BSrE Certification
+                                            <span class="material-symbols-outlined text-success-nominal text-sm" data-icon="check_circle">check_circle</span>
+</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">TTE Signing Authority Service</p>
+</div>
+</div>
+<div class="space-y-3">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase block mb-1">Endpoint URL</span>
+<code class="block w-full px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded font-label-mono text-label-mono text-on-surface truncate">https://api.bsre.go.id/v1/sign</code>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline text-secondary font-label-mono text-label-xs-mono uppercase rounded hover:bg-surface-container transition-colors flex-1">Rotate Key</button>
+<button class="px-3 py-1.5 border border-outline text-secondary font-label-mono text-label-xs-mono uppercase rounded hover:bg-surface-container transition-colors flex-1">Test Conn</button>
+</div>
+</div>
+</div>
+<!-- Notification Gateway Card -->
+<div class="border border-outline-variant rounded p-4 bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-warning-pending"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                            SMS Gateway
+                                            <span class="material-symbols-outlined text-warning-pending text-sm" data-icon="warning">warning</span>
+</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">OTP &amp; Alert Delivery</p>
+</div>
+<span class="inline-flex px-1.5 py-0.5 rounded-sm bg-warning-pending/10 border border-warning-pending/20 text-warning-pending font-label-xs-mono text-label-xs-mono uppercase">Quota Low</span>
+</div>
+<div class="space-y-3">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase block mb-1">API Key</span>
+<code class="block w-full px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded font-label-mono text-label-mono text-on-surface truncate">sk_live_*******************</code>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-warning-pending h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: System Policy -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="border-b border-outline-variant pb-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">System Policy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Global rules for internship cycles and access control.</p>
+</div>
+<div class="space-y-6">
+<!-- Policy Row 1 -->
+<div class="grid grid-cols-12 gap-4 items-center border-b border-outline-variant/50 pb-4">
+<div class="col-span-12 md:col-span-4">
+<label class="block font-body-sm text-body-sm font-semibold text-on-surface">Default Internship Period</label>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standard duration for new placements.</p>
+</div>
+<div class="col-span-12 md:col-span-8 flex items-center gap-3">
+<input class="w-20 px-3 py-2 bg-surface-container-lowest border border-outline-variant focus:border-primary rounded font-label-mono text-label-mono text-center text-on-surface" type="number" value="6"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Months</span>
+</div>
+</div>
+<!-- Policy Row 2 -->
+<div class="grid grid-cols-12 gap-4 items-center border-b border-outline-variant/50 pb-4">
+<div class="col-span-12 md:col-span-4">
+<label class="block font-body-sm text-body-sm font-semibold text-on-surface">Global Quota Limit</label>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maximum active interns system-wide.</p>
+</div>
+<div class="col-span-12 md:col-span-8 flex items-center gap-3">
+<input class="w-32 px-3 py-2 bg-surface-container-lowest border border-outline-variant focus:border-primary rounded font-label-mono text-label-mono text-on-surface" type="number" value="2500"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Users</span>
+</div>
+</div>
+<!-- Policy Row 3 -->
+<div class="grid grid-cols-12 gap-4 items-center">
+<div class="col-span-12 md:col-span-4">
+<label class="block font-body-sm text-body-sm font-semibold text-on-surface">Geofencing Radius</label>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Allowed check-in distance from assigned institution.</p>
+</div>
+<div class="col-span-12 md:col-span-8 flex items-center gap-4">
+<div class="flex-1 flex items-center gap-3">
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" max="1000" min="50" type="range" value="200"/>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-24 px-3 py-2 bg-surface-container-lowest border border-outline-variant focus:border-primary rounded font-label-mono text-label-mono text-center text-on-surface" type="number" value="200"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Meters</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

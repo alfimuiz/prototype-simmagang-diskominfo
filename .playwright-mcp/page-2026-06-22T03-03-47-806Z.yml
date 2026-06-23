@@ -1,0 +1,91 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "SIMMAGANG" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/dashboard
+        - generic [ref=e6]: SM
+      - generic [ref=e15]:
+        - button "Notifikasi" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: Notifikasi
+          - img [ref=e20]
+        - button "A" [ref=e83] [cursor=pointer]:
+          - generic [ref=e25]: A
+        - button "Buka modul" [active] [ref=e84] [cursor=pointer]:
+          - img [ref=e85]
+  - complementary [ref=e88]:
+    - generic [ref=e89]:
+      - generic [ref=e90]:
+        - paragraph [ref=e91]: Modul SIMMAGANG
+        - paragraph [ref=e92]: Admin Panel
+      - button "✕" [ref=e93] [cursor=pointer]
+    - navigation [ref=e94]:
+      - link "D Dashboard" [ref=e95] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/dashboard
+        - generic [ref=e96]: D
+        - text: Dashboard
+      - link "DV Divisi" [ref=e97] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/divisi
+        - generic [ref=e98]: DV
+        - text: Divisi
+      - link "PR Periode" [ref=e99] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/periode
+        - generic [ref=e100]: PR
+        - text: Periode
+      - link "LK Lokasi Magang" [ref=e101] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/lokasi-magang
+        - generic [ref=e102]: LK
+        - text: Lokasi Magang
+      - link "PG Pengajuan" [ref=e103] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/pengajuan
+        - generic [ref=e104]: PG
+        - text: Pengajuan
+      - link "PM Penempatan" [ref=e105] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/penempatan
+        - generic [ref=e106]: PM
+        - text: Penempatan
+      - link "AB Absensi" [ref=e107] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/absensi
+        - generic [ref=e108]: AB
+        - text: Absensi
+      - link "LB Logbook" [ref=e109] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/logbook
+        - generic [ref=e110]: LB
+        - text: Logbook
+      - link "LP Laporan" [ref=e111] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/laporan
+        - generic [ref=e112]: LP
+        - text: Laporan
+      - link "NL Penilaian" [ref=e113] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/penilaian
+        - generic [ref=e114]: NL
+        - text: Penilaian
+      - link "AU Audit Log" [ref=e115] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/audit-log
+        - generic [ref=e116]: AU
+        - text: Audit Log
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - paragraph [ref=e57]: Admin Panel
+        - heading "Daftar Pengajuan Magang" [level=2] [ref=e59]
+      - navigation "Breadcrumb" [ref=e60]:
+        - link "Dashboard" [ref=e61] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/dashboard
+        - generic [ref=e62]: /
+        - generic [ref=e63]: Pengajuan
+    - table [ref=e67]:
+      - rowgroup [ref=e68]:
+        - row "Mahasiswa Divisi Periode Berkas Status Aksi" [ref=e69]:
+          - columnheader "Mahasiswa" [ref=e70]
+          - columnheader "Divisi" [ref=e71]
+          - columnheader "Periode" [ref=e72]
+          - columnheader "Berkas" [ref=e73]
+          - columnheader "Status" [ref=e74]
+          - columnheader "Aksi" [ref=e75]
+      - rowgroup [ref=e76]:
+        - row "Belum ada pengajuan." [ref=e77]:
+          - cell "Belum ada pengajuan." [ref=e78]
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]: SIMMAGANG Diskominfo
+      - generic [ref=e82]: Manajemen magang, absensi, laporan, dan penilaian.

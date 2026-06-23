@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - User Directory &amp; Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "surface-container": "#eeedf2",
+                        "outline-variant": "#c4c6d1",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "surface-dim": "#dad9df",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-tint": "#3e5e95",
+                        "on-surface-variant": "#43474f",
+                        "surface-variant": "#e3e2e7",
+                        "background": "#faf9fe",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-surface": "#1a1b1f",
+                        "tertiary-container": "#262e42",
+                        "inverse-surface": "#2f3034",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-error": "#ffffff",
+                        "outline": "#747781",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#11192c",
+                        "primary-fixed-dim": "#abc7ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1a1b1f",
+                        "secondary": "#505f76",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#00193c",
+                        "secondary-container": "#d0e1fb",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001b3f",
+                        "inverse-primary": "#abc7ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-tertiary-container": "#8e95ae",
+                        "on-secondary-container": "#54647a",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#faf9fe",
+                        "on-primary-container": "#7796d1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "max-content-width": "1440px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex flex-col h-full py-xl bg-surface-container-low h-screen w-64 fixed left-0 top-0 shadow-md z-20">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Admin Portal</p>
+</div>
+<div class="px-lg mb-lg">
+<button class="w-full bg-primary-container text-on-primary py-sm px-md rounded font-label-md text-label-md flex justify-center items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Post Internship
+            </button>
+</div>
+<ul class="flex-1 space-y-sm">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+</li>
+<li>
+<!-- Contextual Active State: User Management relates closely to Reports/Admin tasks, assuming a dedicated 'Users' isn't in standard list, but let's highlight Reports for administrative focus, or generic inactive if no perfect match. We'll leave all inactive as per instructions if no perfect match exists, but let's assume 'Interns' is closest to User Management for students. -->
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">User Directory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-lg pt-lg border-t border-outline-variant space-y-sm">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col w-full min-h-screen relative">
+<!-- TopNavBar (Mobile only & App Bar functionality) -->
+<header class="w-full top-0 sticky bg-surface-container-lowest border-b border-outline-variant shadow-sm z-10 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-md max-w-container-max mx-auto">
+<div class="md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary tracking-tight">SIMMAGANG</h1>
+</div>
+<div class="hidden md:flex flex-1 max-w-md ml-lg relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-sm text-body-sm text-on-surface" placeholder="Search users by name, ID, or email..." type="text"/>
+</div>
+<div class="flex items-center gap-md ml-auto">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant ml-sm">
+<img alt="Administrator Profile" class="object-cover w-full h-full" data-alt="A small, professional headshot portrait of an administrator in a corporate setting. The lighting is bright and even, conveying a clean, modern institutional aesthetic. The subject is wearing business casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8iA8rELO-IRrm0scnLH8fUnQjcN5QycLK7PlV5VL8iPf9a0Ch4c1shTS42b5PknAMY71i3ORtxwcpMdHHOUbVre3_SCVMrTgnTezvmjwc9fMNG6WjVM9-fGSaupz4NaCDZ0UscMXxhVaELmFLeV6hlN0Fgb6NO0xtHHAdq0s0TO3TtA2SAkn58evj_z05_MoHZmfc8p9QHQ4pLaEUpwajF9xAZS1cKWJIxl2Mu6TPs1nLAx56e-XY_46h9I5MjCa1uM1NrZboBWc"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop flex-1">
+<!-- Header Section -->
+<div class="mb-xl flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">User Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Directory of students, supervisors, and mentors across the institution.</p>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none bg-surface-container-lowest text-on-surface border border-outline-variant py-sm px-md rounded font-label-md text-label-md flex justify-center items-center gap-xs hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export CSV
+                    </button>
+<button class="flex-1 md:flex-none bg-primary-container text-on-primary py-sm px-md rounded font-label-md text-label-md flex justify-center items-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        Add User
+                    </button>
+</div>
+</div>
+<!-- Filters & Controls -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md mb-lg flex flex-col md:flex-row gap-md items-center justify-between">
+<div class="flex flex-wrap gap-sm w-full md:w-auto">
+<!-- Role Filter -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant rounded py-sm pl-md pr-xl font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option value="all">All Roles</option>
+<option value="student">Student</option>
+<option value="supervisor">Univ. Supervisor</option>
+<option value="mentor">Field Mentor</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant rounded py-sm pl-md pr-xl font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option value="all">All Statuses</option>
+<option value="active">Active</option>
+<option value="pending">Pending</option>
+<option value="inactive">Inactive</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-body-sm text-body-sm">
+<span>Showing 1-5 of 142 Users</span>
+<button class="p-xs hover:bg-surface-container-low rounded border border-outline-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="p-xs hover:bg-surface-container-low rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<th class="py-md px-lg font-semibold w-12">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</th>
+<th class="py-md px-lg font-semibold">User Details</th>
+<th class="py-md px-lg font-semibold">ID / Reference</th>
+<th class="py-md px-lg font-semibold">Role</th>
+<th class="py-md px-lg font-semibold">Status</th>
+<th class="py-md px-lg font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-md px-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-label-lg">
+                                        AW
+                                    </div>
+<div>
+<div class="font-semibold text-on-surface">Arya Wijaya</div>
+<div class="text-on-surface-variant text-[12px]">arya.w@student.univ.ac.id</div>
+</div>
+</div>
+</td>
+<td class="py-md px-lg text-on-surface-variant">NIM: 18029384</td>
+<td class="py-md px-lg">
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded font-label-md text-[11px]">Student</span>
+</td>
+<td class="py-md px-lg">
+<span class="bg-primary-fixed text-on-primary-fixed px-sm py-xs rounded-full font-label-md text-[11px] flex items-center gap-xs w-max">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                                    Active
+                                </span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                                    Edit Permissions
+                                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-md px-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold text-label-lg">
+                                        BS
+                                    </div>
+<div>
+<div class="font-semibold text-on-surface">Budi Santoso, M.Kom</div>
+<div class="text-on-surface-variant text-[12px]">b.santoso@lecturer.univ.ac.id</div>
+</div>
+</div>
+</td>
+<td class="py-md px-lg text-on-surface-variant">NIP: 198005122005011002</td>
+<td class="py-md px-lg">
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded font-label-md text-[11px]">Univ. Supervisor</span>
+</td>
+<td class="py-md px-lg">
+<span class="bg-primary-fixed text-on-primary-fixed px-sm py-xs rounded-full font-label-md text-[11px] flex items-center gap-xs w-max">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                                    Active
+                                </span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                                    Edit Permissions
+                                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-md px-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center font-bold text-label-lg">
+                                        CD
+                                    </div>
+<div>
+<div class="font-semibold text-on-surface">Citra Dewi</div>
+<div class="text-on-surface-variant text-[12px]">citra.d@diskominfo.go.id</div>
+</div>
+</div>
+</td>
+<td class="py-md px-lg text-on-surface-variant">ID: DISK-092</td>
+<td class="py-md px-lg">
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded font-label-md text-[11px]">Field Mentor</span>
+</td>
+<td class="py-md px-lg">
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded-full font-label-md text-[11px] flex items-center gap-xs w-max">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                    Inactive
+                                </span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                                    Edit Permissions
+                                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-md px-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-label-lg">
+                                        DP
+                                    </div>
+<div>
+<div class="font-semibold text-on-surface">Dian Pratama</div>
+<div class="text-on-surface-variant text-[12px]">d.pratama@student.univ.ac.id</div>
+</div>
+</div>
+</td>
+<td class="py-md px-lg text-on-surface-variant">NIM: 19038271</td>
+<td class="py-md px-lg">
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded font-label-md text-[11px]">Student</span>
+</td>
+<td class="py-md px-lg">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-md text-[11px] flex items-center gap-xs w-max">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                                    Pending
+                                </span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                                    Edit Permissions
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Notifications &amp; Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "surface-container": "#eeedf2",
+                        "outline-variant": "#c4c6d1",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "surface-dim": "#dad9df",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-tint": "#3e5e95",
+                        "on-surface-variant": "#43474f",
+                        "surface-variant": "#e3e2e7",
+                        "background": "#faf9fe",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-surface": "#1a1b1f",
+                        "tertiary-container": "#262e42",
+                        "inverse-surface": "#2f3034",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-error": "#ffffff",
+                        "outline": "#747781",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#11192c",
+                        "primary-fixed-dim": "#abc7ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1a1b1f",
+                        "secondary": "#505f76",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#00193c",
+                        "secondary-container": "#d0e1fb",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001b3f",
+                        "inverse-primary": "#abc7ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-tertiary-container": "#8e95ae",
+                        "on-secondary-container": "#54647a",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#faf9fe",
+                        "on-primary-container": "#7796d1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "max-content-width": "1440px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Suppressed for focused sub-page / intent mapping logic - but kept TopNavBar for global context) -->
+<!-- Actually, SideNavBar is a primary navigation shell, we should render it as per JSON if this is a top-level hub. 
+         Wait, "Notification Center & Chat screen" - usually top-level or accessible via TopNavBar. 
+         Let's assume it's a main view accessible via the SideNavBar or a dedicated utility screen.
+         Since SideNavBar is mandated if it's a top-level destination, and 'Dashboard' might be the anchor.
+         But let's focus on the TopNavBar and a 2-column layout for the content canvas to simulate the 'internal communication hub'.
+    -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest shadow-md h-screen w-64 fixed left-0 top-0 flex flex-col py-xl hidden md:flex z-50">
+<div class="px-lg pb-xl border-b border-outline-variant mb-md flex flex-col items-start gap-sm">
+<span class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Admin Portal</span>
+</div>
+<div class="px-lg pb-md">
+<button class="w-full bg-primary-container text-on-primary font-label-lg text-label-lg py-sm px-md rounded-lg flex justify-center items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                Post Internship
+            </button>
+</div>
+<ul class="flex flex-col gap-sm flex-1 mt-md">
+<!-- Inactive -->
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">group</span>Interns</a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">description</span>Applications</a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">assignment_turned_in</span>Placements</a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">analytics</span>Reports</a></li>
+</ul>
+<ul class="flex flex-col gap-sm border-t border-outline-variant pt-md mt-auto">
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">help</span>Support</a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform font-label-md text-label-md" href="#"><span class="material-symbols-outlined">logout</span>Logout</a></li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col md:ml-64 relative h-full">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container w-full top-0 sticky border-b border-outline-variant dark:border-outline shadow-sm z-40">
+<div class="flex justify-between items-center px-margin-desktop py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-md md:hidden">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary dark:text-secondary-fixed tracking-tight">SIMMAGANG</span>
+</div>
+<!-- Desktop Search / Context -->
+<div class="hidden md:flex flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none font-body-sm text-body-sm transition-all text-on-surface" placeholder="Search messages, interns..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80 text-secondary dark:text-secondary-fixed relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-sm right-sm w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant cursor-pointer ml-sm">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of an administrator in a well-lit office setting. The lighting is soft and neutral, enhancing a crisp, modern aesthetic suitable for a high-end corporate or institutional web application profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3JAggb1wNBTSwo_FTJW-l9og0apvLwgierbBLehfjH7D2c5T8ILqFKD20z26RJxnyyMXJP7QcWDXbguiVD-53TrKf6HB1slU2cdUWwDBrV2w0FPtRfpNGKIaBz9qt3x_WJfvuAlq-zNka-ffDchTpjKtv1h_1g8CZwc5_YX5J4cy1PXb5aTsfa3KP6-QwSCBdn5caSfO5-LbQ0X8Uy50ihHHtZbjsKWLnBC6tIjtK7r8LAQ6_Y3Dxw1OaSIWju-iMTJoxrdq2tl0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Layout: Bento/Split Grid for Notifications and Chat -->
+<main class="flex-1 overflow-hidden p-margin-mobile md:p-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter max-w-max-content-width mx-auto w-full h-full pb-xl">
+<!-- Notifications Column (Left / Top) -->
+<section class="lg:col-span-4 flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden h-full">
+<div class="p-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Notifications</h2>
+<button class="text-primary-container font-label-md text-label-md hover:underline">Mark all read</button>
+</div>
+<div class="flex-1 overflow-y-auto p-sm gap-xs flex flex-col custom-scrollbar">
+<!-- Critical Notification -->
+<div class="p-md rounded-lg border-l-4 border-error bg-error-container/20 hover:bg-surface-container-low transition-colors cursor-pointer flex gap-md items-start">
+<div class="p-xs bg-error-container text-on-error-container rounded-md flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div>
+<div class="flex justify-between items-start gap-sm">
+<h3 class="font-label-lg text-label-lg text-on-surface">Missing Placement Document</h3>
+<span class="font-label-md text-label-md text-on-surface-variant text-[10px]">10m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-2">Budi Santoso (Diskominfo) has not submitted the final placement confirmation. Deadline is today.</p>
+</div>
+</div>
+<!-- Important Notification -->
+<div class="p-md rounded-lg border-l-4 border-primary-container bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer flex gap-md items-start border border-outline-variant/50 mt-xs">
+<div class="p-xs bg-primary-fixed text-on-primary-fixed rounded-md flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<div>
+<div class="flex justify-between items-start gap-sm">
+<h3 class="font-label-lg text-label-lg text-on-surface">New Application Received</h3>
+<span class="font-label-md text-label-md text-on-surface-variant text-[10px]">1h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-2">Siti Aminah from Universitas Indonesia applied for the Data Analyst intern role.</p>
+</div>
+</div>
+<!-- Info Notification -->
+<div class="p-md rounded-lg border-l-4 border-outline bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer flex gap-md items-start border border-outline-variant/50 mt-xs opacity-70">
+<div class="p-xs bg-surface-container-highest text-on-surface-variant rounded-md flex-shrink-0">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<div class="flex justify-between items-start gap-sm">
+<h3 class="font-label-lg text-label-lg text-on-surface">System Maintenance</h3>
+<span class="font-label-md text-label-md text-on-surface-variant text-[10px]">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-2">Scheduled downtime for server upgrades on Sunday 02:00 AM.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chat Hub Column (Right / Bottom) -->
+<section class="lg:col-span-8 flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden h-full">
+<!-- Chat Header -->
+<div class="p-md border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] z-10">
+<div class="flex items-center gap-md">
+<div class="relative">
+<div class="h-10 w-10 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+<img alt="Chat User" class="w-full h-full object-cover" data-alt="A professional portrait of an IT mentor in a modern office, wearing a casual button-down shirt. The lighting is bright and clean, fitting a professional institutional platform. The background is a slightly blurred office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjBBJiDEA3ecBFWCnW6iPUBWp1mtdrHgs3t4JGa5nJTWyuZNGLkOMj8H4KFL8373CBEXNxwqN-gEa8eoxvqSFwTEJoAKKGBy7-X7EOe_wYEPO9lFsH7euZlOcXy654O6-hIKefh0p0XpvNjt1G88yhMd2P0CWAfR1rXUXnFEFntbLECPoPRF3Ps5sm6oQDHB6pDkbbLZ9pOeR2wuDfaQfK2yDNIuNYmNJKzB2XCZPiHbzVh79VzzT1dd4L32DVDBdNAuI_lz4AY2A"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface-container-lowest"></span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Pak Hermawan (Mentor)</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Data Center Operations</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-md transition-colors"><span class="material-symbols-outlined">call</span></button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-md transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-lg bg-surface-bright flex flex-col gap-lg custom-scrollbar">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="px-md py-xs bg-surface-container rounded-full font-label-md text-label-md text-on-surface-variant text-xs">Today</span>
+</div>
+<!-- Received Message -->
+<div class="flex items-start gap-md max-w-[80%]">
+<div class="h-8 w-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant flex-shrink-0 mt-1">
+<img alt="Chat User" class="w-full h-full object-cover" data-alt="A professional portrait of an IT mentor in a modern office, wearing a casual button-down shirt. The lighting is bright and clean, fitting a professional institutional platform. The background is a slightly blurred office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALQtS0oF8PsGuNSLdbK6UrxK6Yy30vM84t49lVsx3bv5qwFZg69ZugATgx2t7PsWfTeUIh4Y1ZQ0zN7HSDY3cexMO2CPaPyiIRf8y5Q3qPMDoqE8ZAn2dkBWanhDWMZVJZegeYOeUTOWfyqyiR-UGOr4s0RuirrkRjMNP7OGJBfQj67pBtQ0Sr-JcspFsgsbYYTwejjDh-RpAG1IZ4q9DhjxOS-ZP7IIoRyim2rhcoqGnDDEOggwtPS68aLTMW0ekw6JhbO4cUK74"/>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-baseline gap-sm">
+<span class="font-label-lg text-label-lg text-on-surface">Pak Hermawan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs">09:15 AM</span>
+</div>
+<div class="bg-surface-container text-on-surface p-md rounded-2xl rounded-tl-none font-body-md text-body-md border border-outline-variant/30">
+<p>Admin, please note that Budi's network access request for the server room is still pending approval. He needs it by tomorrow for the infrastructure audit task.</p>
+</div>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex items-start gap-md max-w-[80%] self-end flex-row-reverse">
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant flex-shrink-0 mt-1">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="A clean, professional headshot of an administrator in a well-lit office setting. The lighting is soft and neutral, enhancing a crisp, modern aesthetic suitable for a high-end corporate or institutional web application profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj5RM7j87EJmyyqQUuHzDzhuRhaYKCIyIsn6oAitLg0PiDV2TnSWb4eL4Ycr-IjtjOabXzxa1oD4CVKllEETgX_uUEk7RAp-ahvgEsd-2R2LGuJoG-h71XN8aVUpsKlXes4_eKpPJtyOne_-TlKbxH9KfVBjlfUiy5GrSZnkH-u2KylWwyCyWWBEaErewp7I186_ql_nkq1qa92IGARLGM5gb-LVxhmCv52Tl4zyndm9kYTMMyNeCrqSyJNk7zGFNfz_Yot3WI_7Q"/>
+</div>
+<div class="flex flex-col gap-xs items-end">
+<div class="flex items-baseline gap-sm flex-row-reverse">
+<span class="font-label-lg text-label-lg text-on-surface">You</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs">09:30 AM</span>
+</div>
+<div class="bg-primary-container text-on-primary p-md rounded-2xl rounded-tr-none font-body-md text-body-md shadow-sm">
+<p>Noted, Pak Hermawan. I am processing the clearance now. I will notify him once the credentials are generated.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest">
+<div class="flex items-end gap-sm bg-surface-container-low border border-outline-variant rounded-xl p-sm focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all">
+<button class="p-sm text-on-surface-variant hover:text-primary-container transition-colors rounded-full mb-1">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface py-sm max-h-32 min-h-[40px] custom-scrollbar" placeholder="Type a message..." rows="1"></textarea>
+<button class="p-sm bg-primary-container text-on-primary hover:opacity-90 transition-opacity rounded-lg flex items-center justify-center mb-1 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<style>
+        /* Custom scrollbar for modern, clean look */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: var(--tw-colors-outline-variant, #c4c6d1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+            background-color: var(--tw-colors-outline, #747781);
+        }
+    </style>
+</body></html>

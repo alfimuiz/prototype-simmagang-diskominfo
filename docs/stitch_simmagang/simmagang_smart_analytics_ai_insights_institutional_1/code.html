@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - AI Insights &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-container": "#7796d1",
+                        "tertiary": "#11192c",
+                        "surface-bright": "#faf9fe",
+                        "secondary": "#505f76",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#1a1b1f",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container": "#eeedf2",
+                        "surface-variant": "#e3e2e7",
+                        "surface-container-highest": "#e3e2e7",
+                        "inverse-primary": "#abc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-surface": "#1a1b1f",
+                        "surface-tint": "#3e5e95",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c4c6d1",
+                        "surface-container-low": "#f4f3f8",
+                        "primary-container": "#002d62",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "inverse-on-surface": "#f1f0f5",
+                        "surface": "#faf9fe",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dad9df",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3034",
+                        "outline": "#747781",
+                        "tertiary-container": "#262e42",
+                        "primary": "#00193c",
+                        "on-tertiary-container": "#8e95ae",
+                        "surface-container-high": "#e8e7ed",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "background": "#faf9fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "max-content-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+    </style>
+<!-- Chart.js for data visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col py-lg w-[280px] h-screen fixed left-0 top-0 bg-primary dark:bg-tertiary border-r border-outline-variant/10 text-on-primary dark:text-on-tertiary font-label-lg text-label-lg">
+<div class="px-margin-desktop mb-xl">
+<h1 class="font-headline-sm text-headline-sm text-on-primary">SIMMAGANG</h1>
+<p class="text-on-primary/70 font-body-sm text-body-sm">Management System</p>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="text-on-primary/70 dark:text-on-tertiary/70 mx-2 flex items-center gap-sm px-4 py-3 rounded-lg hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-primary/70 dark:text-on-tertiary/70 mx-2 flex items-center gap-sm px-4 py-3 rounded-lg hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+                Interns
+            </a>
+<a class="text-on-primary/70 dark:text-on-tertiary/70 mx-2 flex items-center gap-sm px-4 py-3 rounded-lg hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+                Applications
+            </a>
+<a class="text-on-primary/70 dark:text-on-tertiary/70 mx-2 flex items-center gap-sm px-4 py-3 rounded-lg hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">location_on</span>
+                Placements
+            </a>
+<a class="bg-primary-container dark:bg-on-tertiary-fixed-variant text-on-primary-container dark:text-on-tertiary rounded-lg mx-2 flex items-center gap-sm px-4 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assessment</span>
+                Reports
+            </a>
+<a class="text-on-primary/70 dark:text-on-tertiary/70 mx-2 flex items-center gap-sm px-4 py-3 rounded-lg hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] w-full max-w-max-content-width mx-auto">
+<!-- TopNavBar (Mobile only for nav, but used as header here) -->
+<header class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-on-surface-variant w-full h-16">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">AI Insights &amp; Analytics</h2>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-full p-2">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-full p-2">help</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-bold overflow-hidden cursor-pointer">
+<img alt="Administrator Profile" class="object-cover w-full h-full" data-alt="A professional headshot of an administrator in a corporate setting. Clean lighting, modern institutional style. Corporate modern aesthetic, stable, reliable government entity vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_lGNpBfLlYnmaVcoKRKptvr7Gnw23-T4CyJz3V_QE0BRm55QgG-2ab9OzLVzHUEfmeQDTjoHsh3tfgNgDZo4H7EGITP3W_GJbbydaXHka-AaxK6joEL-9PDIJpqYQbSYFWXCNdXUMNDun2AkhPiNkothvH6s_W-xsYj6OaFlc0yiShsngb0pUAW6n20QAe8Od4iELgeAqGTOphNtqGd93Jlhc4zGzqnyOMIsulprVAvXnjhl2h0FyA3ZlzWcwnyjZrwK40yz3i1g">
+</div>
+</div>
+</header>
+<div class="p-margin-mobile md:p-margin-desktop flex flex-col gap-2xl">
+<!-- Bento Grid Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- AI Placement Prediction -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Placement Success Prediction</h3>
+<span class="bg-secondary-container text-primary-container px-3 py-1 rounded-full font-label-md text-label-md">Q3 2023 Forecast</span>
+</div>
+<div class="flex-1 relative h-[300px]">
+<canvas id="predictionChart"></canvas>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/50 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">auto_awesome</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">AI Summary</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The current trajectory indicates a 92% successful placement rate for Software Engineering interns in the IT Infrastructure division. Recommend accelerating placement processes for Data Analyst roles due to high predicted demand from Kominfo departments.</p>
+</div>
+</div>
+</div>
+<!-- Skill Match Radar -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Aggregate Skill Match</h3>
+<div class="flex-1 relative min-h-[250px] flex items-center justify-center">
+<canvas id="skillRadarChart"></canvas>
+</div>
+<div class="mt-auto">
+<p class="font-body-sm text-body-sm text-center text-on-surface-variant">Comparing active intern skills vs. Diskominfo required competencies.</p>
+</div>
+</div>
+<!-- Industry Trend Heatmap (Stylized) -->
+<div class="col-span-1 md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Department Demand Heatmap</h3>
+<div class="grid grid-cols-4 gap-2 h-full min-h-[200px]">
+<div class="bg-primary/90 text-on-primary rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Web Dev</span></div>
+<div class="bg-primary/70 text-on-primary rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Data Eng</span></div>
+<div class="bg-primary/40 text-on-surface rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">UI/UX</span></div>
+<div class="bg-primary/80 text-on-primary rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Cybersec</span></div>
+<div class="bg-primary/50 text-on-surface rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Network</span></div>
+<div class="bg-primary/20 text-on-surface rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Support</span></div>
+<div class="bg-primary/60 text-on-surface rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Mobile</span></div>
+<div class="bg-primary/30 text-on-surface rounded flex items-center justify-center text-center p-2"><span class="font-label-md text-label-md">Cloud</span></div>
+</div>
+</div>
+<!-- Actionable Insights List -->
+<div class="col-span-1 md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Key AI Insights</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-4 p-4 bg-surface rounded border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Surge in Cybersecurity Needs</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Model predicts a 40% increase in cybersecurity intern requests next quarter based on recent project intakes.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 bg-surface rounded border border-outline-variant/30">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Skill Gap Alert</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Only 15% of current applicants possess the required 'Cloud Infrastructure' skills requested by Division B.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant flex justify-around py-3 z-50">
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center text-primary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span class="font-label-md text-label-md text-[10px]">Insights</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md text-[10px]">Interns</span>
+</a>
+</nav>
+<script>
+        // Chart.js Configurations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prediction Line Chart
+            const ctxPrediction = document.getElementById('predictionChart').getContext('2d');
+            new Chart(ctxPrediction, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6 (Proj)'],
+                    datasets: [{
+                        label: 'Successful Placements',
+                        data: [45, 52, 58, 65, 78, 92],
+                        borderColor: '#00193c', // primary
+                        backgroundColor: 'rgba(0, 25, 60, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Target Goal',
+                        data: [50, 50, 60, 60, 80, 80],
+                        borderColor: '#747781', // outline
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Public Sans' } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#e3e2e7' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Skill Radar Chart
+            const ctxRadar = document.getElementById('skillRadarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Web Dev', 'Data Analysis', 'UI/UX', 'Networking', 'Cybersecurity', 'Comm.'],
+                    datasets: [{
+                        label: 'Applicant Skills',
+                        data: [85, 60, 70, 50, 40, 90],
+                        backgroundColor: 'rgba(171, 199, 255, 0.5)', // primary-fixed-dim
+                        borderColor: '#002d62', // primary-container
+                        pointBackgroundColor: '#002d62'
+                    }, {
+                        label: 'Required Skills',
+                        data: [70, 80, 60, 65, 75, 80],
+                        backgroundColor: 'rgba(211, 228, 254, 0.2)', // secondary-fixed
+                        borderColor: '#505f76', // secondary
+                        borderDash: [5, 5]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e3e2e7' },
+                            grid: { color: '#e3e2e7' },
+                            pointLabels: { font: { family: 'Public Sans', size: 12 } },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Public Sans' } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

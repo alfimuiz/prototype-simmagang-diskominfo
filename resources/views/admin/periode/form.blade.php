@@ -1,0 +1,9 @@
+@csrf
+<div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2"><x-input-label for="nama_periode" value="Nama Periode" /><x-text-input id="nama_periode" name="nama_periode" class="mt-1 block w-full" :value="old('nama_periode', $periode->nama_periode)" required /><x-input-error :messages="$errors->get('nama_periode')" class="mt-2" /></div>
+    <div><x-input-label for="tahun" value="Tahun" /><x-text-input id="tahun" name="tahun" type="number" class="mt-1 block w-full" :value="old('tahun', $periode->tahun ?? date('Y'))" required /><x-input-error :messages="$errors->get('tahun')" class="mt-2" /></div>
+    <div><x-input-label for="status" value="Status" /><select id="status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">@foreach (['active' => 'Aktif', 'inactive' => 'Nonaktif'] as $value => $label)<option value="{{ $value }}" @selected(old('status', $periode->status ?? 'active') === $value)>{{ $label }}</option>@endforeach</select><x-input-error :messages="$errors->get('status')" class="mt-2" /></div>
+    <div><x-input-label for="start_date" value="Tanggal Mulai" /><x-text-input id="start_date" name="start_date" type="date" class="mt-1 block w-full" :value="old('start_date', optional($periode->start_date)->format('Y-m-d'))" required /><x-input-error :messages="$errors->get('start_date')" class="mt-2" /></div>
+    <div><x-input-label for="end_date" value="Tanggal Selesai" /><x-text-input id="end_date" name="end_date" type="date" class="mt-1 block w-full" :value="old('end_date', optional($periode->end_date)->format('Y-m-d'))" required /><x-input-error :messages="$errors->get('end_date')" class="mt-2" /></div>
+</div>
+<div class="mt-6 flex items-center gap-3"><x-primary-button>Simpan</x-primary-button><a href="{{ route('admin.periode.index') }}" class="text-sm text-gray-600">Batal</a></div>

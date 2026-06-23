@@ -1,0 +1,6 @@
+[mcp_servers.simmagang-filesystem]
+command = "node"
+args = [
+    "C:\\xampp\\htdocs\\simmagang\\.mcp-tools\\node_modules\\@modelcontextprotocol\\server-filesystem\\dist\\index.js",
+    "C:\\xampp\\htdocs\\simmagang",
+]

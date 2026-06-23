@@ -1,0 +1,426 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pusat Notifikasi &amp; Chat - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for chat areas */
+        .scrollbar-hide::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-hide::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .scrollbar-hide::-webkit-scrollbar-thumb {
+            background-color: #e3e2e7;
+            border-radius: 10px;
+        }
+        .scrollbar-hide:hover::-webkit-scrollbar-thumb {
+            background-color: #c4c6d1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-container": "#7796d1",
+                        "tertiary": "#11192c",
+                        "surface-bright": "#faf9fe",
+                        "secondary": "#505f76",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#1a1b1f",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container": "#eeedf2",
+                        "surface-variant": "#e3e2e7",
+                        "surface-container-highest": "#e3e2e7",
+                        "inverse-primary": "#abc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-surface": "#1a1b1f",
+                        "surface-tint": "#3e5e95",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c4c6d1",
+                        "surface-container-low": "#f4f3f8",
+                        "primary-container": "#002d62",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "inverse-on-surface": "#f1f0f5",
+                        "surface": "#faf9fe",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dad9df",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3034",
+                        "outline": "#747781",
+                        "tertiary-container": "#262e42",
+                        "primary": "#00193c",
+                        "on-tertiary-container": "#8e95ae",
+                        "surface-container-high": "#e8e7ed",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "background": "#faf9fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "max-content-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen w-full overflow-hidden flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- Shared Component: SideNavBar -->
+<nav class="hidden md:flex bg-primary dark:bg-tertiary w-[280px] h-screen fixed left-0 top-0 flex-col py-lg border-r border-outline-variant/10 shadow-none z-40">
+<!-- Brand Header -->
+<div class="px-lg mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-surface-container-lowest rounded-md flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-primary tracking-tight">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-primary/70">Management System</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-base px-sm">
+<!-- Navigation Items - All Inactive as this is a specific sub-view -->
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="group">group</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Interns</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="description">description</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Applications</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="location_on">location_on</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Placements</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="assessment">assessment</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-primary/70 dark:text-on-tertiary/70 mx-2 hover:bg-primary-fixed-variant/20 dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-on-primary transition-colors" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg group-hover:text-on-primary transition-colors">Settings</span>
+</a>
+</div>
+<!-- User Profile Mini -->
+<div class="mt-auto px-md pb-md">
+<div class="flex items-center gap-sm p-sm rounded-lg bg-on-primary-fixed-variant/30 border border-on-primary/10">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a government system administrator in their 40s. The administrator is wearing a formal dark blue collared shirt. The lighting is bright and even, typical of a modern corporate office environment. The background is a soft, blurred neutral grey, ensuring focus remains on the subject's face which conveys reliability and institutional efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAopB06zP_ovS1lnKWNkeNWP3LzGp9r9nebo2_ZNw9qJ64UVqKUzfh8vT4RDmha3XX_KoP22dvWH2AwKKLDUl7GVS3NeF3qGdO-gF47SbZXNBxlMeuLBOMQZgt92cqMPAr1W9brhedFtpDfFMIUAj1VPgjr_I5BeoaUG6ViLBtA003o2flfIX96tWm-rg3NcGG6w2-leJh-NcN86KQDG4LKXQvpSf3gVimeAf8X7G9ngdedBMrcsZ5N4MXaG52QqRCBvjjAGRZsykU">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-primary">Admin Diskominfo</span>
+<span class="text-[10px] text-on-primary/60">System Operator</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col md:ml-[280px] h-screen bg-background relative">
+<!-- Top Action Bar for Chat Context -->
+<header class="h-16 flex items-center justify-between px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-b border-outline-variant shrink-0 z-10">
+<div class="flex items-center gap-sm">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-2 -ml-2 text-on-surface-variant hover:bg-surface-container-low rounded-md transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-tight">Pusat Notifikasi &amp; Chat</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+</header>
+<!-- Two-Pane Layout Container -->
+<div class="flex-1 flex overflow-hidden p-0 md:p-margin-desktop md:pt-md">
+<!-- Chat & Notification Card Container -->
+<div class="flex-1 flex bg-surface-container-lowest md:rounded-xl border-x md:border border-outline-variant shadow-sm overflow-hidden relative">
+<!-- Left Pane: Message List -->
+<div class="w-full md:w-[340px] flex flex-col border-r border-outline-variant bg-surface-container-lowest shrink-0 absolute md:relative inset-0 z-10 md:z-auto transition-transform duration-300 ease-in-out transform md:translate-x-0" id="message-list-pane">
+<!-- Search & Filter Header -->
+<div class="p-4 border-b border-outline-variant flex flex-col gap-sm bg-surface-container-lowest">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-transparent rounded-lg font-body-sm text-body-sm focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none placeholder:text-on-surface-variant/50" placeholder="Cari pesan atau nama..." type="text">
+</div>
+<div class="flex items-center gap-2 mt-2">
+<button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-colors border border-transparent">Semua</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md transition-colors border border-outline-variant/30">Belum Dibaca</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md transition-colors border border-outline-variant/30">Sistem</button>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-1 overflow-y-auto scrollbar-hide divide-y divide-outline-variant/30">
+<!-- List Item: Active & Unread -->
+<div class="p-4 bg-primary-fixed/20 hover:bg-primary-fixed/30 cursor-pointer transition-colors relative flex gap-3 items-start group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full"></div>
+<div class="relative shrink-0 mt-1">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/20" data-alt="A brightly lit, professional headshot of a young female university student in her early 20s. She is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8SF584MjNt1XkDw9s6mLXQYMfkoxDWYo_CmyXuu4DWCBBq82d09rANbqiJhRpJ-ZpNiPu8Dr7xxKioRipjXdIEBEVF4CCLorD57Ff_U_HqT5g5iOey_Qnn0TfJMEVvUnbJcpJiN3_ldvlmP6lnALPAgFrshWecZKhNnXe8nxmAUqvdp05TNiWsR8sWJiApou0bnID651RCH6PGRLdePYa5ddvQ6i5_DlpjhGx9cwriz1Sx2m1-awVwCJDGEUKUUmUsb-Mbh8vHLM">
+<div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#10b981] border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-headline-sm text-[15px] leading-tight text-on-surface truncate pr-2 font-bold">Siti Aminah (Universitas Brawijaya)</h4>
+<span class="font-label-md text-[11px] text-primary shrink-0">10:42 AM</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface truncate font-semibold">Selamat pagi Pak, saya ingin bertanya terkait format laporan mingguan...</p>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-md bg-secondary-container text-on-secondary-container">Tanya Jawab</span>
+</div>
+</div>
+<!-- Unread Indicator -->
+<div class="w-2.5 h-2.5 bg-primary rounded-full mt-2 shrink-0 shadow-sm"></div>
+</div>
+<!-- List Item: System Notification -->
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-colors relative flex gap-3 items-start group">
+<div class="relative shrink-0 mt-1 w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="description">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-headline-sm text-[15px] leading-tight text-on-surface truncate pr-2">Notifikasi Sistem</h4>
+<span class="font-label-md text-[11px] text-on-surface-variant shrink-0">Kemarin</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface-variant truncate">Dokumen pengajuan magang #APP-2024-089 telah disetujui oleh Kepala Bidang.</p>
+</div>
+</div>
+<!-- List Item: Read Message -->
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-colors relative flex gap-3 items-start group">
+<div class="relative shrink-0 mt-1">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/20" data-alt="A professional headshot of a male government mentor in his late 30s. He is wearing a standard issue beige civil service uniform typical of Indonesian government offices. The lighting is clear and objective. The background is a plain, light grey wall, emphasizing a serious, bureaucratic, and efficient tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1x1wS0O7P9CgwvRUyEW2hd7-BA8TKucIJ5fvyKQ9NN9H6nIVJWNFF_b_Ft2IDUvH5lRjjkeiVdT7VdGfS8i1aF_zSnSnZsA7n17Bf2ghZMr8PbRa-RWBJeiJtXtlWQMsW18hSdwU35NFMlLNcDhNLGozzFD6saIp8bNwLItMpfpqWmNvaurz65EiP2pyA43u14LiQVa9bNbso7Xjf9hYmOwe7wsjOXCvQ-rt-i9MNzVz95xPb4RM0idOn6FwvFlOLpL0XGL-Y5-k">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-headline-sm text-[15px] leading-tight text-on-surface truncate pr-2">Budi Santoso (Mentor IT)</h4>
+<span class="font-label-md text-[11px] text-on-surface-variant shrink-0">Senin</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface-variant truncate">Baik, nanti kita jadwalkan evaluasi progres di hari Jumat jam 09.00.</p>
+</div>
+</div>
+<!-- List Item: Attachment -->
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-colors relative flex gap-3 items-start group">
+<div class="relative shrink-0 mt-1">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/20" data-alt="A brightly lit, professional headshot of a young male university student in his early 20s. He is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Xp9qZY9kD_n6wHu1jnPySoJx347q-hIjBqgYDPk_g_mu7BctC4lTaBtfJu3sSPusNFnr8o4KV0j2Op3ib8ZXO3kRBR6g6RUXKJDX6jOmVFFNGX2XpePQhPHAEQZMc_vfez7T8cvL2eW5r6XR_ohrUra3TdsY61253xMqFrWG4Xe3V4Y0yFP9eDDxzXm7RN6nlsfvBMfdpoNtAqluOYCgL9-XZQnAYyV1qZVLOA0WdtEPqbGXe7R4nOfa8MNpa7CjVo8EFLD7QMA">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-headline-sm text-[15px] leading-tight text-on-surface truncate pr-2">Ahmad Rizal</h4>
+<span class="font-label-md text-[11px] text-on-surface-variant shrink-0">12 Okt</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface-variant truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="attachment">attachment</span>
+                                    Revisi_Laporan_Akhir_v2.pdf
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane: Active Chat Window -->
+<div class="flex-1 flex flex-col bg-surface-bright min-w-0" id="active-chat-pane">
+<!-- Chat Header -->
+<div class="h-[72px] px-6 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest shrink-0 shadow-sm z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container-low p-2 -ml-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 shadow-sm" data-alt="A brightly lit, professional headshot of a young female university student in her early 20s. She is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQjPdbTcx1UU6_eeoGLp9w7WKJI3B8sohlDD3q29EVagH4b5zRBM2Og_YdGAC19g5t7OpuQElj1WllcENx6vUSO9mh-q7cNMl7Ao5GWTgnOl-yjAXNitPAkhAblo2j-nCF_K5_-Fy91Xqf3eJOanuqtbYOcWQNrDX3rSppTi3BoglxEY0AZPO9wgbOeV4wU8Ugs4fFA6sl9biehPQgyeu0Tcpjpt7mwPgUSHEZ0aBEoPceVpPk4obv4lOCB3hpY3q7NmrSNdahxzo">
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#10b981] border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-base text-on-surface leading-tight">Siti Aminah</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1 mt-0.5">
+                                    Universitas Brawijaya • <span class="text-[#10b981] font-medium">Online</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="text-on-surface-variant hover:bg-surface-container-low hover:text-primary p-2 rounded-full transition-colors flex items-center justify-center" title="Profil Peserta">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low hover:text-primary p-2 rounded-full transition-colors flex items-center justify-center" title="Cari di Obrolan">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low hover:text-primary p-2 rounded-full transition-colors flex items-center justify-center" title="Opsi Lainnya">
+<span class="material-symbols-outlined text-[22px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Chat Message Area -->
+<div class="flex-1 overflow-y-auto scrollbar-hide p-6 flex flex-col gap-6 bg-[#f8fafc]">
+<!-- Date Divider -->
+<div class="flex items-center justify-center my-2">
+<span class="bg-surface-container-low border border-outline-variant/30 text-on-surface-variant font-label-md text-[11px] px-3 py-1 rounded-full shadow-sm">Hari Ini</span>
+</div>
+<!-- Received Message (File Attachment) -->
+<div class="flex flex-col items-start max-w-[80%] md:max-w-[70%]">
+<div class="flex items-end gap-2">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mb-1 border border-outline-variant/20" data-alt="A brightly lit, professional headshot of a young female university student in her early 20s. She is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEr7T93W903OJsKa9597ItI0ZW1izDPlobk4UDV7TApC8wSxh9tpU-n2zr2EZq4hpb33l54Mh5897uSlBCdiDghos9gFbd5VhYKEkYsv95o7jQnqeFBDD7MB9aAaeahEmuBmrvWR3NFQ4IOwGIoZ_7esx6vBSPkBomvxpHXv6P1ELzpF8FK2iR7d_mRaHPNhjRXrY681HQmUiUs60UyI9pW2gAAfHu6j-2d2keP5nsfh8AVD94HZcRe5PLWVMgIcEaXPr1gzHNxyU">
+<div class="bg-surface-container-lowest border border-outline-variant/40 text-on-surface rounded-2xl rounded-bl-sm p-4 shadow-sm flex flex-col gap-2">
+<p class="font-body-sm text-[14px] leading-relaxed">Selamat pagi Pak. Berikut saya lampirkan draft laporan mingguan periode 1-5 Oktober sesuai arahan kemarin. Mohon koreksinya.</p>
+<!-- Attachment Card inside Bubble -->
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:bg-surface-container-highest cursor-pointer transition-colors mt-1">
+<div class="w-10 h-10 bg-[#f1f5f9] rounded flex items-center justify-center shrink-0 border border-outline-variant/20">
+<span class="material-symbols-outlined text-[#ef4444]" data-icon="picture_as_pdf" data-weight="fill">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-[13px] text-on-surface truncate">Laporan_Mingguan_Siti_Okt_M1.pdf</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">2.4 MB • PDF Document</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant ml-11 mt-1">09:15 AM</span>
+</div>
+<!-- Sent Message -->
+<div class="flex flex-col items-end max-w-[80%] md:max-w-[70%] self-end">
+<div class="flex items-end gap-2 flex-row-reverse">
+<div class="bg-primary text-on-primary rounded-2xl rounded-br-sm p-3 shadow-sm border border-primary-container/20">
+<p class="font-body-sm text-[14px] leading-relaxed">Terima kasih Siti. Laporan sudah saya terima. Nanti siang akan saya review setelah rapat kordinasi bidang.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 mr-1 mt-1">
+<span class="font-label-md text-[11px] text-on-surface-variant">09:30 AM</span>
+<span class="material-symbols-outlined text-[#10b981] text-[14px]" data-icon="done_all">done_all</span> <!-- Read Status -->
+</div>
+</div>
+<!-- Received Message (Text only) -->
+<div class="flex flex-col items-start max-w-[80%] md:max-w-[70%]">
+<div class="flex items-end gap-2">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mb-1 border border-outline-variant/20" data-alt="A brightly lit, professional headshot of a young female university student in her early 20s. She is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWmNPiqlDJRlI3qMdR2MHNfxCWA9KN01yvmJAo1KXjZ8p0JzB8DX83m9pjUzm3rOJTwgj8rNZIq0KupINJgop4sLVZIWBTDoedVle7uBmMMoPHa8rDPb4THW7cq_p7du0qmoURe984kj1smYFVMg1jTQogyRw1QwsJO4fcRjcF0Iv5fGjUMPPMEPI_Sk2QMQX6B_O03Men3UiBJlQphRhxQPLJouT0wTKZ4KOK5dV1RYrdzl2psgUSwyl6YsSvC7_OV02wqzTdl5Y">
+<div class="bg-surface-container-lowest border border-outline-variant/40 text-on-surface rounded-2xl rounded-bl-sm p-3 shadow-sm">
+<p class="font-body-sm text-[14px] leading-relaxed">Baik Pak, terima kasih. Saya tunggu arahannya.</p>
+</div>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant ml-11 mt-1">09:32 AM</span>
+</div>
+<!-- Received Message (Active Unread) -->
+<div class="flex flex-col items-start max-w-[80%] md:max-w-[70%] mt-4">
+<div class="flex items-end gap-2">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mb-1 border border-outline-variant/20" data-alt="A brightly lit, professional headshot of a young female university student in her early 20s. She is wearing a neat, light blue button-down shirt. The background is a clean, modern university library setting with soft, out-of-focus bookshelves, conveying an academic and institutional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXuQprfGMvjmhVF_FpZl5zcbYS1B7xwQm-w9iGH4ny66X6Uo8nOKlG9Rv51pOivuCj2Ox0le7HBEtTRz7nH1758zHBwzt_zzsvx97y-oKaqU1SdD7_QaZxWh3XHAf1BZf_Mpu4pTgfr2nkl0EqQqS8aC92V2HyDLpnlXD4WLwidB66_0t22GQ6F85fyEo5c1ff7moBdPekh6nOhCO23fLDweVC0AYxpGQcMLH4QjGdWvFqcNpKfLxPLO5GZFVXdq3Q94JjT2tapCY">
+<div class="bg-surface-container-lowest border border-outline-variant/40 text-on-surface rounded-2xl rounded-bl-sm p-3 shadow-sm relative">
+<p class="font-body-sm text-[14px] leading-relaxed">Selamat pagi Pak, saya ingin bertanya terkait format laporan mingguan. Apakah boleh ditambahkan section dokumentasi foto di lampiran belakang?</p>
+<!-- Unread styling line -->
+<div class="absolute top-1/2 -translate-y-1/2 -left-6 w-1 h-8 bg-primary rounded-full"></div>
+</div>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant ml-11 mt-1">10:42 AM</span>
+</div>
+<!-- Spacer to ensure scroll doesn't hide behind input -->
+<div class="h-2"></div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)] shrink-0">
+<!-- Reply Context (Optional, hidden by default) -->
+<div class="hidden mb-3 bg-surface-container-low p-2 rounded-md border-l-2 border-primary flex justify-between items-center">
+<div>
+<p class="font-label-md text-[11px] text-primary">Membalas Siti Aminah</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant truncate max-w-md">Apakah boleh ditambahkan section dokumentasi foto di lampiran belakang?</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-1"><span class="material-symbols-outlined text-[16px]" data-icon="close">close</span></button>
+</div>
+<div class="flex items-end gap-3 bg-surface-container-low p-2 rounded-xl border border-outline-variant/40 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary focus-within:bg-surface-container-lowest transition-all">
+<div class="flex items-center gap-1 pb-1 pl-1 shrink-0">
+<button class="text-on-surface-variant hover:bg-surface-container-highest hover:text-primary p-2 rounded-full transition-colors flex items-center justify-center group relative">
+<span class="material-symbols-outlined text-[22px]" data-icon="attach_file">attach_file</span>
+</button>
+</div>
+<textarea class="flex-1 max-h-[120px] bg-transparent border-none focus:ring-0 resize-none font-body-sm text-[14px] text-on-surface py-2.5 px-1 placeholder:text-on-surface-variant/50 min-h-[40px] scrollbar-hide" placeholder="Tulis pesan..." rows="1" style="line-height: 1.5;"></textarea>
+<button class="bg-primary hover:bg-primary-fixed-variant text-on-primary p-2.5 rounded-lg transition-colors flex items-center justify-center shrink-0 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed group">
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" data-icon="send">send</span>
+</button>
+</div>
+<p class="text-center font-body-sm text-[10px] text-on-surface-variant/60 mt-2">Tekan Enter untuk mengirim, Shift + Enter untuk baris baru.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Help Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed-variant": "#005049",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9ff",
+                    "on-surface-variant": "#45464d",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-container": "#006f66",
+                    "surface-tint": "#565e74",
+                    "tertiary-container": "#07006c",
+                    "on-tertiary-container": "#7073ff",
+                    "outline": "#76777d",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "secondary": "#006a61",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary-fixed": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "primary": "#000000",
+                    "on-secondary-fixed": "#00201d",
+                    "inverse-primary": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "tertiary": "#000000",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#213145",
+                    "secondary-fixed": "#89f5e7",
+                    "secondary-container": "#86f2e4",
+                    "surface-variant": "#d3e4fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "margin-desktop": "40px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "title-md": ["Public Sans"],
+                    "display-lg": ["Public Sans"],
+                    "code": ["monospace"],
+                    "label-md": ["Public Sans"],
+                    "headline-md": ["Public Sans"],
+                    "headline-lg": ["Public Sans"],
+                    "body-sm": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"],
+                    "body-md": ["Public Sans"],
+                    "body-lg": ["Public Sans"],
+                    "title-lg": ["Public Sans"]
+            },
+            "fontSize": {
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low h-screen w-64 fixed left-0 top-0 shadow-md flex flex-col py-xl hidden md:flex z-40">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">Admin Portal</p>
+</div>
+<button class="mx-lg mb-lg bg-secondary text-on-secondary font-label-md text-label-md py-sm px-md rounded-lg shadow-sm hover:bg-secondary/90 transition-colors">
+            Post Internship
+        </button>
+<ul class="flex-1 flex flex-col gap-sm">
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="dashboard">dashboard</span> <span class="font-label-md text-label-md">Dashboard</span></a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="group">group</span> <span class="font-label-md text-label-md">Interns</span></a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="description">description</span> <span class="font-label-md text-label-md">Applications</span></a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="assignment_turned_in">assignment_turned_in</span> <span class="font-label-md text-label-md">Placements</span></a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="analytics">analytics</span> <span class="font-label-md text-label-md">Reports</span></a></li>
+</ul>
+<ul class="mt-auto flex flex-col gap-sm">
+<li><a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg" href="#"><span class="material-symbols-outlined" data-icon="help">help</span> <span class="font-label-md text-label-md">Support</span></a></li>
+<li><a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#"><span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="logout">logout</span> <span class="font-label-md text-label-md">Logout</span></a></li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm w-full top-0 sticky z-30">
+<div class="flex justify-between items-center px-margin-desktop py-md w-full max-w-container-max mx-auto">
+<div class="md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary tracking-tight">SIMMAGANG</h1>
+</div>
+<div class="hidden md:flex items-center flex-1 max-w-md ml-lg">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface rounded-lg border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 font-body-sm text-body-sm text-on-surface outline-none transition-all" placeholder="Search Help Center..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 p-sm rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 p-sm rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-outline overflow-hidden ml-sm cursor-pointer hover:ring-2 ring-secondary transition-all">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an administrator in a well-lit, modern corporate environment. The administrator appears confident and approachable, wearing smart casual attire. The background features subtle architectural elements of a contemporary office with soft, diffused natural lighting. The overall color palette leans towards clean whites, soft grays, and subtle professional blues, reinforcing a high-end, reliable aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWrgRa6sVmTb7ewJXoHIzK-QxUajY3Lz1F5SGEZqBlfMB8xzwSdyUw0N0RD4pCK772CWEYwzIC160DRykoG5AdqutP2VZBzke40PwweXCaz_PcS2BJkUMEqvYitm_wulD69EvFr42nRioyY91AIjcZ5T2W3bzcRJ-WFwGpgVixGNBQR7aPlkJ68JPb_6rrHBegJQz_PqPr7kTaxbr2RV4a3wR_sZfwOaTgxlYWKXLYEsbelzTwyJJkC_Zyl6GuGSG20mTJbg_T6hg">
+</div>
+</div>
+</div>
+<div class="md:hidden px-margin-mobile py-sm border-t border-outline-variant">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface rounded-lg border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 font-body-sm text-body-sm text-on-surface outline-none transition-all" placeholder="Search Help Center..." type="text">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop overflow-y-auto">
+<div class="max-w-6xl mx-auto space-y-xl">
+<!-- Hero Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden">
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm">How can we help?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Search our knowledge base or browse common issues below to find quick resolutions to administrative tasks.</p>
+<div class="flex gap-sm">
+<button class="bg-secondary text-on-secondary font-label-md text-label-md py-sm px-md rounded-lg shadow-sm hover:bg-secondary/90 transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span> Open New Ticket
+                            </button>
+<button class="bg-transparent border border-tertiary-container text-tertiary-container font-label-md text-label-md py-sm px-md rounded-lg hover:bg-surface-container transition-colors">
+                                View Documentation
+                            </button>
+</div>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-gradient-to-l from-secondary to-transparent pointer-events-none hidden md:block"></div>
+</section>
+<!-- Category Cards (Bento Grid) -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Browse by Category</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-xs">Intern Onboarding</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guides on adding new interns, setting up access, and initial documentation.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="sync_problem">sync_problem</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-xs">Placement Issues</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Troubleshoot assignment mismatches, schedule conflicts, and location updates.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-xs">Reports &amp; Data</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Help with generating exports, understanding metrics, and data discrepancies.</p>
+</div>
+</div>
+</section>
+<!-- Active Tickets Table -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-title-lg text-title-lg text-on-surface">Active Support Tickets</h3>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-xs">
+                            View All <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="p-sm font-semibold border-b border-outline-variant">Ticket ID</th>
+<th class="p-sm font-semibold border-b border-outline-variant">Subject</th>
+<th class="p-sm font-semibold border-b border-outline-variant">Submitted By</th>
+<th class="p-sm font-semibold border-b border-outline-variant">Status</th>
+<th class="p-sm font-semibold border-b border-outline-variant">Last Updated</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors border-b border-outline-variant/50 last:border-0">
+<td class="p-sm font-code text-secondary">#TCK-8942</td>
+<td class="p-sm font-medium">Intern Portal Access Denied</td>
+<td class="p-sm text-on-surface-variant">Sarah Jenkins</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-error-container text-on-error-container border border-error/20">
+                                            Open
+                                        </span>
+</td>
+<td class="p-sm text-on-surface-variant">2 hrs ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors border-b border-outline-variant/50 last:border-0">
+<td class="p-sm font-code text-secondary">#TCK-8938</td>
+<td class="p-sm font-medium">Placement Report Export Error</td>
+<td class="p-sm text-on-surface-variant">Admin Team</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/20">
+                                            In Progress
+                                        </span>
+</td>
+<td class="p-sm text-on-surface-variant">Yesterday</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors border-b border-outline-variant/50 last:border-0">
+<td class="p-sm font-code text-secondary">#TCK-8911</td>
+<td class="p-sm font-medium">Update Agency Contact Info</td>
+<td class="p-sm text-on-surface-variant">Michael Chen</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#D1FAE5] text-[#065F46] border border-[#10B981]/20">
+                                            Resolved
+                                        </span>
+</td>
+<td class="p-sm text-on-surface-variant">Oct 24, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

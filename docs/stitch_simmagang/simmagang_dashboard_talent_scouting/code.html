@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Talent Scouting | SIMMAGANG</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#434652",
+                        "tertiary": "#252d41",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d4e3ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-container": "#a8b0c9",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed": "#0c1c30",
+                        "tertiary-container": "#3b4358",
+                        "tertiary-fixed": "#dae2fc",
+                        "error-critical": "#ba1a1a",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-secondary-container": "#56657c",
+                        "on-primary-fixed": "#001848",
+                        "secondary": "#505f76",
+                        "on-primary-container": "#91afff",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c4c6d4",
+                        "background": "#f7f9fb",
+                        "inverse-primary": "#b2c5ff",
+                        "on-tertiary-fixed-variant": "#3e465c",
+                        "on-primary-fixed-variant": "#08409e",
+                        "success-nominal": "#16a34a",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-tint": "#2f59b7",
+                        "primary-container": "#003d9b",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#747783",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "primary": "#00296d",
+                        "secondary-fixed-dim": "#b8c7e2",
+                        "error-container": "#ffdad6",
+                        "warning-pending": "#d97706",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#39485e",
+                        "primary-fixed": "#dae2ff",
+                        "inverse-on-surface": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "24px", 
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-xs-mono": ["JetBrains Mono"],
+                        "body-md": ["Public Sans"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-xs-mono": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-card {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.outline-variant');
+            border-radius: theme('borderRadius.xl');
+            padding: theme('spacing.6');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden flex h-screen">
+<!-- Shared Component: SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant hidden md:flex">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Intern Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span>Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span>Institutions</span>
+</a>
+</li>
+<!-- ACTIVE NAV ITEM -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Evaluation Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span>Security Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span>System Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- CTA & Footer -->
+<div class="p-4 mt-auto border-t border-outline-variant">
+<button class="w-full py-2 px-4 bg-transparent border border-outline text-secondary font-label-mono text-label-mono rounded hover:bg-surface-container transition-colors mb-4 uppercase tracking-wider">
+                Export System Logs
+            </button>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-error font-medium hover:bg-error-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 flex flex-col h-full bg-background overflow-hidden relative">
+<!-- Shared Component: TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-primary hidden md:block">SIMMAGANG</h2>
+</div>
+<div class="flex items-center gap-4 w-full max-w-md ml-8 mr-auto">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-transparent focus:border-outline-variant focus:bg-surface-container-lowest rounded text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant transition-all outline-none" placeholder="Search interns, skills, or institutions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A small circular profile picture of an Indonesian government administrator, wearing a formal grey uniform shirt. High quality corporate lighting, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiN9av5ZISitBSfH_usV-EmiIcFpdlyl-66DIej45lRrIc33twJutG6s-i7fJjfv6g3gadnQVTo3W_Nzmrz6cV2eUX0R_iZUaC2DGivZLEW50ZQSl1sJ_tM4m0W8jqsJRvM7DHLL4sQFyEEtnIfDEEmqhqdfdUv6BzWahjcJMWoHO7D182Wk15SRF4AHJcCs0XX187aRkcIdBMloDUJ70WyB_N-_SYmFzsNNLm_ZlnFYhd5fMcy_hYH7QsIg01zsSRkuXZ-bNESmo"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-gutter">
+<div class="max-w-[1440px] mx-auto space-y-gutter">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Talent Scouting</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Identify and track high-performing interns based on evaluation vectors, attendance reliability, and organizational fit for potential recruitment.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter Data
+                        </button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase rounded flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                            Export to Recruitment
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Top Ranked Candidates (Spans 8) -->
+<div class="col-span-12 xl:col-span-8 bento-card flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Top Candidate Cohort</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary-fixed py-1 px-2 rounded">Q3 2023 EXPORT</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">
+<th class="pb-3 px-2">Rank</th>
+<th class="pb-3 px-2">Intern</th>
+<th class="pb-3 px-2">Discipline</th>
+<th class="pb-3 px-2">Eval Score</th>
+<th class="pb-3 px-2">Status</th>
+<th class="pb-3 px-2 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-2 font-label-mono text-primary font-bold">#01</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded object-cover" data-alt="A small square professional headshot of a young Southeast Asian male intern, smiling subtly, wearing a neat light blue collared shirt. Corporate institutional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgj7FKt3h1gv0cBb1Y4vMeXPhkeYHkG3aUOBjOoCIuCiVEgLbcF1tzwa8KuPYot2ENkBpDTVQsTYqA5m7SHaFKyhvWGx8Qf-FFjn6AJt-1yYuG6nRJ3CzbvKwdK8OrmUp9Ba8-owRnMH3Bheo3WZVqrssqjz9lQOgwKZwGVaxtbTEt9Gmj_JJppYstonTkmkb7tORMCm1ZKb8Qpk08MdLJ5drb-L14mJpak8cCeY7B3vb4vdEep5YKHdYzrN0Nm_7stMZj8fYYDrQ"/>
+<div>
+<p class="font-semibold">Budi Santoso</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">ID-99281</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2 text-on-surface-variant">Data Engineering</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-2">
+<span class="font-label-mono font-bold text-success-nominal">98.4</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-success-nominal w-[98%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-block px-2 py-0.5 bg-secondary-container text-on-secondary-container font-label-xs-mono text-label-xs-mono rounded uppercase border border-secondary-fixed-dim">Shortlisted</span>
+</td>
+<td class="py-4 px-2 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-2 font-label-mono text-on-surface-variant">#02</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded object-cover" data-alt="A small square professional headshot of a young Southeast Asian female intern wearing a neat hijab and a formal blazer. Professional office lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClv5SF3yK4Z4A2Y885pEl1bhxoeWgyxjU46Uc2CCmyLJ8osaa-UWAJiAxptlhXzCTJ-o7rCvLzHXD6BSafN_eGuipZZGbefYUJdlf8YZa_nigzjpab3tGgPp8wQDcoKzKoyhZmcLkSv85Dp3I2Qj245dhuzI4x0bTYHZficE1SbiqcCLrz4zan320ytJnWXGEbPXl4x6OZCEQe3GNTkYl3j5AFI7Kq_43_imO-gh-FvPtKWNS8w-USkbSaoIgTKMyIpg1NNA1sBPU"/>
+<div>
+<p class="font-semibold">Siti Aminah</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">ID-99285</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2 text-on-surface-variant">Systems Analyst</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-2">
+<span class="font-label-mono font-bold text-success-nominal">96.1</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-success-nominal w-[96%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-block px-2 py-0.5 bg-surface-container text-on-surface-variant font-label-xs-mono text-label-xs-mono rounded uppercase border border-outline-variant">Reviewing</span>
+</td>
+<td class="py-4 px-2 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-2 font-label-mono text-on-surface-variant">#03</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded object-cover" data-alt="A small square professional headshot of a young Southeast Asian male intern with glasses, looking focused. Dressed in business attire suitable for a government agency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2tmtSklUxnVsujxkDCkVd0h-YzihjqQOMCEvzXO4J-om80Po_cj8fBGvKl1n048LrSPDw2QbIl_-YhYnsYbMdO0KgwDtY0u-kTp6QG4h5R-iFr2QDKWKkBYrOaTdg_k3Ni4XA_SZa56exujsuDsZEYWpfkU8x8qg_ti9aiLP_0O4_WRVWvCnO4btVBIb2uc_6a7ncN03dx-T4GpCdQQZsMxUj5D5nS05Ko20xioZUKZwPNO5ip-A7m90cD3l94Ll8WJWqdtASDJU"/>
+<div>
+<p class="font-semibold">Rizky Pratama</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">ID-99302</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2 text-on-surface-variant">Network Security</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-2">
+<span class="font-label-mono font-bold text-primary">94.8</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-block px-2 py-0.5 bg-surface-container text-on-surface-variant font-label-xs-mono text-label-xs-mono rounded uppercase border border-outline-variant">Reviewing</span>
+</td>
+<td class="py-4 px-2 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Skill Vector Analysis (Spans 4) -->
+<div class="col-span-12 xl:col-span-4 bento-card flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Aggregate Skill Vectors</h3>
+<p class="font-label-mono text-label-xs-mono text-on-surface-variant mt-1">TOP 10% PERCENTILE</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Mock Radar Chart via CSS styling -->
+<div class="flex-1 flex items-center justify-center relative min-h-[200px] mt-4">
+<!-- Background Web -->
+<div class="absolute inset-0 flex items-center justify-center opacity-20">
+<svg class="w-full max-w-[200px] h-auto" viewbox="0 0 100 100">
+<polygon fill="none" points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="currentColor" stroke-width="1"></polygon>
+<polygon fill="none" points="50,25 75,40 75,60 50,75 25,60 25,40" stroke="currentColor" stroke-width="1"></polygon>
+<polygon fill="none" points="50,45 55,50 55,55 50,60 45,55 45,50" stroke="currentColor" stroke-width="1"></polygon>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="5"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="95" y1="50" y2="25"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="95" y1="50" y2="75"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="95"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="5" y1="50" y2="75"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="5" y1="50" y2="25"></line>
+</svg>
+</div>
+<!-- Data Polygon -->
+<div class="absolute inset-0 flex items-center justify-center text-primary-container">
+<svg class="w-full max-w-[200px] h-auto opacity-60" viewbox="0 0 100 100">
+<polygon fill="currentColor" points="50,15 85,30 70,65 50,85 20,60 30,20" stroke="currentColor" stroke-width="2"></polygon>
+</svg>
+</div>
+<!-- Labels (Absolute positioned roughly) -->
+<span class="absolute top-2 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Technical</span>
+<span class="absolute right-4 top-1/4 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Logic</span>
+<span class="absolute right-8 bottom-1/4 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Teamwork</span>
+<span class="absolute bottom-2 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Comms</span>
+<span class="absolute left-8 bottom-1/4 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Initiative</span>
+<span class="absolute left-4 top-1/4 text-label-xs-mono font-label-xs-mono text-on-surface-variant uppercase">Punctuality</span>
+</div>
+</div>
+<!-- Scouting Segments (Spans 4) -->
+<div class="col-span-12 md:col-span-6 xl:col-span-4 bento-card">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Scouting Segments</h3>
+<div class="space-y-3">
+<button class="w-full text-left p-3 rounded-lg border border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low transition-colors flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<div>
+<p class="font-semibold text-body-sm">Deep Technical</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">SCORE &gt; 90%</p>
+</div>
+</div>
+<span class="font-label-mono font-bold text-primary">12</span>
+</button>
+<button class="w-full text-left p-3 rounded-lg border border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low transition-colors flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-variant text-on-surface-variant flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">diversity_3</span>
+</div>
+<div>
+<p class="font-semibold text-body-sm">Leadership Potential</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">PEER REVIEWED</p>
+</div>
+</div>
+<span class="font-label-mono font-bold text-on-surface-variant group-hover:text-primary transition-colors">8</span>
+</button>
+<button class="w-full text-left p-3 rounded-lg border border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low transition-colors flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-variant text-on-surface-variant flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<p class="font-semibold text-body-sm">Perfect Attendance</p>
+<p class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">0 ABSENCES</p>
+</div>
+</div>
+<span class="font-label-mono font-bold text-on-surface-variant group-hover:text-primary transition-colors">24</span>
+</button>
+</div>
+</div>
+<!-- Highlighted Evaluations (Spans 8) -->
+<div class="col-span-12 md:col-span-6 xl:col-span-8 bento-card bg-surface-bright">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Standout Endorsements</h3>
+<button class="text-primary font-label-mono text-label-mono uppercase hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Review Card 1 -->
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex items-start gap-3 mb-3">
+<span class="material-symbols-outlined text-primary-container text-[24px]">format_quote</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">"Consistently delivers beyond project scope. Showed exceptional problem-solving skills during the server migration crisis last month."</p>
+</div>
+<div class="flex items-center justify-between mt-4 pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-[10px] flex items-center justify-center font-bold text-on-surface-variant">BS</div>
+<span class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">Budi Santoso</span>
+</div>
+<span class="font-label-xs-mono text-label-xs-mono text-secondary">IT Infrastructure Div.</span>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex items-start gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary text-[24px]">format_quote</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">"Highly communicative and organized. Effectively bridged the gap between our technical team and the administrative staff during reporting."</p>
+</div>
+<div class="flex items-center justify-between mt-4 pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-[10px] flex items-center justify-center font-bold text-on-surface-variant">SA</div>
+<span class="font-label-xs-mono text-label-xs-mono text-on-surface-variant">Siti Aminah</span>
+</div>
+<span class="font-label-xs-mono text-label-xs-mono text-secondary">Public Relations Div.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

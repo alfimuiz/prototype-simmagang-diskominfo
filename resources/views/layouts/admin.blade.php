@@ -1,0 +1,21 @@
+@include('layouts.role-shell', [
+    'slot' => $slot,
+    'header' => $header ?? null,
+    'roleTitle' => 'Admin Panel',
+    'roleSubtitle' => 'Manajemen SIMMAGANG',
+    'dashboardRoute' => 'admin.dashboard',
+    'menus' => [
+        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'D'],
+        ['label' => 'Divisi', 'route' => 'admin.divisi.index', 'active' => 'admin.divisi.*', 'icon' => 'DV'],
+        ['label' => 'Periode', 'route' => 'admin.periode.index', 'active' => 'admin.periode.*', 'icon' => 'PR'],
+        ['label' => 'Lokasi Magang', 'route' => 'admin.lokasi-magang.index', 'active' => 'admin.lokasi-magang.*', 'icon' => 'LK'],
+        ['label' => 'Pengajuan', 'route' => 'admin.pengajuan.index', 'active' => 'admin.pengajuan.*', 'icon' => 'PG'],
+        ['label' => 'Penempatan', 'route' => 'admin.penempatan.index', 'active' => 'admin.penempatan.*', 'icon' => 'PM'],
+        ['label' => 'Absensi', 'route' => 'admin.absensi.index', 'active' => 'admin.absensi.*', 'icon' => 'AB'],
+        ['label' => 'Logbook', 'route' => 'admin.logbook.index', 'active' => 'admin.logbook.*', 'icon' => 'LB'],
+        ['label' => 'Laporan', 'route' => 'admin.laporan.index', 'active' => 'admin.laporan.*', 'icon' => 'LP'],
+        ['label' => 'Penilaian', 'route' => 'admin.penilaian.index', 'active' => 'admin.penilaian.*', 'icon' => 'NL'],
+        ['label' => 'Sertifikat', 'route' => 'admin.certificates.index', 'active' => 'admin.certificates.*', 'icon' => 'SR'],
+        ['label' => 'Audit Log', 'route' => 'admin.audit-log.index', 'active' => 'admin.audit-log.*', 'icon' => 'AU'],
+    ],
+])

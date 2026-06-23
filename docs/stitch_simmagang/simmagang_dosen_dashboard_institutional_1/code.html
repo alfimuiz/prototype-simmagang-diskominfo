@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lecturer Dashboard - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#002d62",
+                    "secondary-container": "#d0e1fb",
+                    "surface-dim": "#dad9df",
+                    "surface": "#faf9fe",
+                    "primary-fixed": "#d7e2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#747781",
+                    "primary": "#00193c",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c4c6d1",
+                    "on-primary-fixed": "#001b3f",
+                    "surface-container-low": "#f4f3f8",
+                    "secondary": "#505f76",
+                    "tertiary-fixed": "#dae2fd",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-primary-container": "#7796d1",
+                    "on-surface-variant": "#43474f",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#54647a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "inverse-surface": "#2f3034",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e7ed",
+                    "surface-container-highest": "#e3e2e7",
+                    "surface-container": "#eeedf2",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-tertiary-container": "#8e95ae",
+                    "tertiary": "#11192c",
+                    "inverse-on-surface": "#f1f0f5",
+                    "tertiary-container": "#262e42",
+                    "on-background": "#1a1b1f",
+                    "on-surface": "#1a1b1f",
+                    "surface-variant": "#e3e2e7",
+                    "primary-fixed-dim": "#abc7ff",
+                    "surface-tint": "#3e5e95",
+                    "on-primary-fixed-variant": "#24467c",
+                    "background": "#faf9fe",
+                    "inverse-primary": "#abc7ff",
+                    "surface-bright": "#faf9fe",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "max-content-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Public Sans"
+                    ],
+                    "headline-xl": [
+                            "Public Sans"
+                    ],
+                    "label-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "headline-lg": [
+                            "Public Sans"
+                    ],
+                    "code": [
+                            "JetBrains Mono"
+                    ],
+                    "label-md": [
+                            "Public Sans"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "code": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-low border-r border-outline-variant">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<img alt="Government Seal" class="w-10 h-10 rounded-full bg-surface-variant object-cover" data-alt="A minimalist, highly detailed rendering of a government seal or institutional crest, designed with precise geometry and corporate elegance. The seal is rendered in deep navy blue on a crisp white background, evoking authority, efficiency, and stable bureaucratic processes. High-key lighting, sharp vector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3H3kAcAzNgRkzhm5425S_Kna9foobZdmH2AOHdIkbVoH7M9wpZjQNJJ0vifBtIKTfFTh3kKlPxuOJHoiazqpPQ5v3Pr4qGZ05tXW78OEJVVFYRQ35NQ2NgL1ehzz0KS0lcMqO30Oh4I6CL6yGZTbl_HMN6xJVFQc-B06v8lQ33G_pNu_6ANFVs5O_HiwBcNoCZA9brSmRoFXqszsVhL-fOwdrPb7zbJbV_w-Fsa540UYGiEyCVkUND7ULS6vAK9wpup4OxWycVe4">
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">Intern Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-lg text-label-lg">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-lg text-label-lg">Institutions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-lg text-label-lg">Evaluation Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="font-label-lg text-label-lg">Security Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-label-lg text-label-lg">System Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto p-6 space-y-4 border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-2 px-4 rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                 Export System Logs
+             </button>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-lg text-label-lg">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg text-label-lg">Sign Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 w-full flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center h-16 px-margin-mobile w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</h1>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small, professional portrait photo of a university administrator or lecturer, neutral expression, wearing formal business attire. The photo is set against a clean, light grey background, lit with soft, flattering corporate lighting, conveying competence and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK1_v6Cql0GDJN01TVfht4Ko6ue-nbXVCCAvpgYWgs_FaKT3SiSCEg1JKzZSorEhQfxcXzif4SbCzARqgndk4mJ6M-e5vdyNK7Bzp_oYQZB5Zjd4HsLVxcgS1WWix3dIOvIyoZ4OD2JPg8peSNYHDoeZQHJ8W2EI4G73NQJSuKcomgLcpWj43ep29WKPKgj1FWrKcRTrM18jBpzCPCshQ4BrMQ5o6n1ew-LyzSmQ5y4OUDaBLAvM1lUJoKXGkqKoYKV7bV3uMoz6M">
+</div>
+</header>
+<!-- TopAppBar (Desktop context bar) -->
+<header class="hidden md:flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lecturer Overview</h2>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64 transition-all" placeholder="Search students, IDs..." type="text">
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small, professional portrait photo of a university administrator or lecturer, neutral expression, wearing formal business attire. The photo is set against a clean, light grey background, lit with soft, flattering corporate lighting, conveying competence and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvIFAj7u853dzf8DD9oznt0y3oQkydVCSFIcmpgvPAylFbr61RYJaDPeOCAGCQkdPOtZKyFa4pjgtJO5m88CH4beynzmg7YsoZHpQUea0ZUj5yDIHXTASKBNd5oqbhWDLGcRIfjsKkeqjjUMv19wY0UU8smYmbKyqFKDs9y2Ca10JCeMvE_-9dUEibSYamWD6jJ9eBQrbSCTZ2A4hhC4U0AT_GUcVvc-0697A1TxYwKaJLwy-A0tQ2_nRdSPQoRVZdpYGISsMXQ98">
+</div>
+</header>
+<div class="p-margin-mobile md:p-margin-desktop max-w-max-content-width w-full mx-auto space-y-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold">Good Morning, Dr. Rahman</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">You have 2 pending evaluation reports and 1 unread message.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface text-primary font-label-lg text-label-lg py-2 px-4 rounded-DEFAULT border border-outline-variant hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter View
+                    </button>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg py-2 px-4 rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+                        New Task
+                    </button>
+</div>
+</div>
+<!-- Stats Overview (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant">Total Students</h3>
+<span class="material-symbols-outlined text-primary bg-primary-container/10 p-2 rounded-lg">school</span>
+</div>
+<div class="relative z-10">
+<p class="font-headline-xl text-headline-xl text-on-surface font-bold">24</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Across 3 institutions</p>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant">Active Placements</h3>
+<span class="material-symbols-outlined text-secondary bg-secondary-container/30 p-2 rounded-lg">work</span>
+</div>
+<div class="relative z-10">
+<p class="font-headline-xl text-headline-xl text-on-surface font-bold">22</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 text-on-surface-variant">2 pending approval</p>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-6 relative overflow-hidden group border-l-4 border-l-error">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error/5 rounded-full group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant">Pending Reports</h3>
+<span class="material-symbols-outlined text-error bg-error-container/30 p-2 rounded-lg">assignment_late</span>
+</div>
+<div class="relative z-10">
+<p class="font-headline-xl text-headline-xl text-on-surface font-bold text-error">2</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Due within 48 hours</p>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-xl p-6 relative overflow-hidden flex flex-col justify-between">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 150%, #ffffff 10%, transparent 50%);"></div>
+<div class="relative z-10">
+<h3 class="font-label-lg text-label-lg opacity-80 mb-2">Quick Action</h3>
+<p class="font-headline-sm text-headline-sm font-bold mb-4">Message All Advisees</p>
+</div>
+<button class="relative z-10 w-full bg-on-primary text-primary font-label-lg text-label-lg py-2 rounded-DEFAULT hover:bg-surface-container-low transition-colors">
+                        Compose Broadcast
+                    </button>
+</div>
+</div>
+<!-- Student List Section -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Assigned Interns</h3>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-DEFAULT hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant font-semibold">Student Name</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant font-semibold">Institution</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant font-semibold">Status</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant font-semibold">Progress</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small, professional portrait photo of a university student, cheerful expression, neat appearance. Set against a light background with corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQSLCRMRMb3ZlEJ_tpMZ-m-AL_KhgeCA1ZPT35El6n5__P4Pij1QGVngd6LjtZQxCv3t4EhUL-xgd3mu2ml-59ESv9zxQ2zF0nb9v68G8JdJT8C0p_Hda2yhfudJeEDgzlCwSqX67SOSdD-L-yrY1zUSzavwMai4FvsvRo21NyElOtRhLgZWYBoSK-u4SWXg1DNF90HzW7vOc0rlvvf9IvsD6Wp6jAzld7F48f7DJVlQY9_n7UZBCqG1u-pTeXzC89llMZVqY-3Pw">
+<div>
+<p class="font-semibold text-primary">Ahmad Fauzi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-code">ID: 19028374</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="font-medium">Diskominfo Bandung</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Software Engineering</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-secondary-container/50 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="p-4">
+<div class="w-32">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant mb-1">
+<span>Week 4/12</span>
+<span>33%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/3 rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-container/10 rounded-full transition-colors" title="Message">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-container/10 rounded-full transition-colors" title="View Report">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small, professional portrait photo of a female university student wearing a hijab, pleasant expression, neat appearance. Set against a light background with corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsBKPS7yk0fCfUrSMTiu1a0MRT55jXlkMac2w6a9_JJ8PCO3n4IW5NcpFEU4XAhq_VCPRl1hNYaDn_xEu10Gp3AUv59Jy6QpsX3h3VexdQQntZNdsPUwjPdllQJFUa6giwK3XDxBUdQ5TPmnqaW_H7IR0SzadIxu-vwcHIFMkx_kyUoh5LBYgYd-VcAGueQBUBNrWrs64bfBrSjXnSQlzeKbMYrReq4uoDEQSbQTjmddb3sb41eeBJKvVjJfifepJWeuUY-c-OSKo">
+<div>
+<p class="font-semibold text-primary">Siti Aminah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-code">ID: 19028375</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="font-medium">Bappeda Jabar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Data Analysis</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-error-container/50 text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Report Overdue
+                                    </span>
+</td>
+<td class="p-4">
+<div class="w-32">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant mb-1">
+<span>Week 8/12</span>
+<span>66%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error w-2/3 rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-error hover:bg-error-container/20 rounded-full transition-colors flex items-center gap-1 px-3 border border-error/30" title="Review Now">
+<span class="font-label-md text-label-md">Review Now</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-container/10 rounded-full transition-colors" title="Message">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small, professional portrait photo of a male university student, serious expression, wearing glasses. Set against a light background with corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjH1DUg7sIP2pneibgg2iCzJaAl4K-oX_WWMawDOaljgPwqb3AMh2zT7PqRg_GYNwEZzOkp_rOTirFSl3ungPuuHct60ni-yXKC-fFe9WALxb5eKCZ9dkB0j_-pWQLT9fMiV2HC_oNT_oHgLHu-HBqa_8hgwaWXE3WsGtb8QaNk9nGBLmTKP9TE-thJL4z2yH5uLj1kb0XEtZHGdWDpQiAGcj_Mi1z5i-rU2wLRFm-JM0Xq667lbF8zvnNPknWRomvQ01ugxsRm-w">
+<div>
+<p class="font-semibold text-primary">Budi Santoso</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-code">ID: 19028388</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="font-medium">Dinas Pendidikan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">IT Support</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-surface-variant text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="p-4">
+<div class="w-32">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant mb-1">
+<span>Week 12/12</span>
+<span>100%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline w-full rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-container/10 rounded-full transition-colors" title="View Final Grade">
+<span class="material-symbols-outlined text-[20px]">grading</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest flex justify-center">
+<button class="font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors">View All Students</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

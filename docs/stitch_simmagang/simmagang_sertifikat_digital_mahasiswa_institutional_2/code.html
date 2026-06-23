@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sertifikat Digital - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e3e2e7",
+                      "primary-fixed": "#d7e2ff",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-background": "#1a1b1f",
+                      "tertiary-fixed": "#dae2fd",
+                      "surface-tint": "#3e5e95",
+                      "primary-fixed-dim": "#abc7ff",
+                      "on-primary-fixed": "#001b3f",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dad9df",
+                      "outline-variant": "#c4c6d1",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "tertiary": "#11192c",
+                      "on-tertiary-container": "#8e95ae",
+                      "primary": "#00193c",
+                      "inverse-primary": "#abc7ff",
+                      "on-surface-variant": "#43474f",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#7796d1",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#54647a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f4f3f8",
+                      "on-primary-fixed-variant": "#24467c",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e3e2e7",
+                      "secondary-container": "#d0e1fb",
+                      "tertiary-container": "#262e42",
+                      "on-tertiary-fixed": "#131b2e",
+                      "inverse-on-surface": "#f1f0f5",
+                      "primary-container": "#002d62",
+                      "inverse-surface": "#2f3034",
+                      "surface": "#faf9fe",
+                      "surface-container-high": "#e8e7ed",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eeedf2",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-surface": "#1a1b1f",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-bright": "#faf9fe",
+                      "on-primary": "#ffffff",
+                      "secondary": "#505f76",
+                      "background": "#faf9fe",
+                      "outline": "#747781"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "max-content-width": "1440px",
+                      "base": "4px",
+                      "2xl": "48px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Public Sans"],
+                      "body-lg": ["Public Sans"],
+                      "body-sm": ["Public Sans"],
+                      "headline-lg-mobile": ["Public Sans"],
+                      "label-lg": ["Public Sans"],
+                      "label-md": ["Public Sans"],
+                      "body-md": ["Public Sans"],
+                      "headline-sm": ["Public Sans"],
+                      "headline-xl": ["Public Sans"],
+                      "headline-md": ["Public Sans"],
+                      "code": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #F8FAFC; }
+        .certificate-pattern {
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen bg-surface">
+<!-- SideNavBar -->
+<aside class="w-64 h-screen sticky top-0 left-0 border-r border-outline-variant shadow-level-1 bg-surface-container-highest flex flex-col hidden md:flex">
+<div class="flex flex-col h-full py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<img class="w-10 h-10 object-contain rounded" data-alt="A clean, professional logo for a government system, featuring a simple geometric mark in deep blue on a transparent background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvUiXRxETe6KQJ6Ss5hG_RluZWFi55ProwmuUyVNjj4HT06PYss3yaKcSv8LMTr-tYKDjvogAg8cbEx3FP3TNwgeHMURrjWZoCpD1bTv_zZuVKPQGE2b4He6YF2EQA7W4mw_DmuehBiPEevbY6DmMSP__ApF4FTCFRbCNkGRaJ57KZuHPEJAErt-OUPlLN3SgposDCFdb-r_ICHQvXdrAqGxZC0X1iAJ8-tO1gDFYB771bOrce919FZGi4XvOQtrqu5szoPsFRfs8"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Management System</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Internship Programs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary opacity-90 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Participants</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span>Evaluations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 px-4 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 border-b border-outline-variant shadow-level-1 bg-surface-container-lowest">
+<div class="flex justify-between items-center h-16 px-lg max-w-container-max mx-auto focus-within:ring-2 focus-within:ring-secondary">
+<div class="md:hidden flex items-center gap-3">
+<img class="w-8 h-8 object-contain rounded" data-alt="A clean, professional logo for a government system, featuring a simple geometric mark in deep blue on a transparent background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGoKiJNvE4RiCIeV9Y80Cu6ybgwZYnVXOpF9IxvpNy6HQLxV1b509etCjYdkdOmwTHHHnoEMKF0kMXaGIQXR7GUZxj1120j5yn0ULNBztXFl7YaT7TCsWELilQzere84P6sVZ3Tqz-hRCJ213vNVz3oAy2E832IMBn6O0CIjB-pehejqolcDIHNVtRE1IpjXlZjUY8BgqbB62_rrcGpavciKPI5oiD9nvbJTMmNQ4lTr2ZJT7DJhid4gz9OP7AdG2TkP9xdUC1Zjg"/>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant w-96">
+<span class="material-symbols-outlined text-outline mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full text-on-surface" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a person looking directly at the camera. Neutral background, well-lit, corporate attire, conveying competence and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBroBN1rHW0FxW4vW2IeCVD3D0L9Rsnvw8jggu14SSubpP6-FnZog-o-qThor3uYITEnKSkOGHtCoG5hbQbEIYh0kX3fKfvGjzArww4WQBQQQBazXa0S3axYfPX0mScaZfT69pK0tlIqNy3imrcEpt34PwKcDTWSIhUzs_P_LoeoMsF35YtXdbm6laQKAxAmIohpp5Xj3-LN2CVGqEU11OFPOQpKrjbEAb7eo-i803r_VHPOd0SHxUn7EbnvS4LLj2-61TGXQDqTws"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-surface">
+<!-- Page Header -->
+<div class="mb-lg md:mb-xl flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<a class="text-secondary hover:underline font-label-md text-label-md flex items-center" href="#">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="arrow_back">arrow_back</span>
+                            Back to Participants
+                        </a>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Digital Certificate</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Official Electronic Signature (TTE) verified document.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-lowest border border-outline-variant text-primary px-4 py-2 rounded font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                        Share
+                    </button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-lg text-label-lg hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Download PDF
+                    </button>
+</div>
+</div>
+<!-- Bento Layout for Certificate Viewer -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter max-w-max-content-width mx-auto">
+<!-- Main Certificate Display (Canvas) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="bg-surface-container px-6 py-3 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-secondary">Document Preview</span>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span></button>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center">100%</span>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span></button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low p-6 flex justify-center items-center certificate-pattern min-h-[600px] overflow-auto">
+<!-- The Certificate Document itself -->
+<div class="bg-white w-[800px] h-[600px] shadow-sm border border-outline-variant relative flex flex-col p-12 text-center transform scale-[0.6] sm:scale-75 md:scale-90 lg:scale-100 origin-top">
+<!-- Certificate Decorative Borders -->
+<div class="absolute inset-4 border-2 border-primary opacity-20"></div>
+<div class="absolute inset-5 border border-primary opacity-10"></div>
+<!-- Header -->
+<div class="flex justify-between items-start mb-8 z-10">
+<img class="w-20 h-20 object-contain" data-alt="A crest-style government logo featuring a shield and star in deep navy blue, crisp and official." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnD6KX7lX0lVRkQrug4AiIRyQzEYQCA_T3FNkE3tcBMvYHfwUGH6q4eP4528G8IKGcVWeb75WbMJPobjZ5zbftwqXTzXZgLzZu-jPYU6s548hN-brbt6OAIf1juWs38ktN27KBn0TloFx46qMsl_DXCrJIhFktlKdQWAe_rbweFzr7M7RpHIOApxobX95cn4of6c0gve1-NVL-_SCAtuzbeHkEPT5hxJVgYC00uBV3PbArwCSsgskQOficoNm06xfIIXl0sixaKqU"/>
+<div class="text-right">
+<p class="font-label-sm text-label-md text-outline">Nomor Seri: S-2024/DKI/1029</p>
+<p class="font-label-sm text-label-md text-outline">TTE Verified</p>
+</div>
+</div>
+<!-- Title -->
+<div class="z-10 mt-4">
+<h1 class="font-headline-xl text-headline-xl text-primary uppercase tracking-wider mb-2" style="font-family: serif;">Sertifikat Keahlian</h1>
+<p class="font-body-lg text-body-lg text-secondary uppercase tracking-widest">Diberikan Kepada</p>
+</div>
+<!-- Name -->
+<div class="z-10 my-8">
+<h2 class="font-headline-lg text-[48px] leading-[56px] text-on-surface font-bold mb-2">Budi Santoso, S.Kom</h2>
+<div class="w-32 h-0.5 bg-secondary mx-auto mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mx-auto">
+                                    Telah menyelesaikan program magang mandiri pada Dinas Komunikasi dan Informatika dengan predikat <strong>Sangat Baik</strong> pada bidang pengembangan perangkat lunak selama periode 12 Januari 2024 - 12 Juli 2024.
+                                </p>
+</div>
+<!-- Footer & Signatures -->
+<div class="mt-auto flex justify-between items-end z-10 w-full px-8">
+<div class="text-left flex flex-col items-center">
+<div class="w-24 h-24 mb-2 p-1 border border-outline-variant bg-white rounded">
+<img class="w-full h-full object-contain" data-alt="A clean, high-contrast QR code generated in black and white, suitable for document verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTlh-WUNby1OyZ2PYvgp2W5llhRrRSujfPGHeCZ_grOHDOuhPxhvZ69gykOzCFoejeSKj3FsHDOBx5vTkfwLAX-P_dufFTf0odbtQ7BtLILYr7Q3MVi-IOAfmp98ufQB07AG6Ik-weD2AHR-OUgPn5VzQUPXt_P620yZOBV3j6nidTYOniSjbxkv4ca_IRKF7fkGWf84xWWbgzI2FyH8LxVGRiKmgyuG-avdN7grkTiNd-ajztXD_5LnscWqNamMCehX1npF0IQ2o"/>
+</div>
+<p class="font-label-md text-label-md text-outline">Scan untuk Verifikasi</p>
+</div>
+<div class="text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-12">Jakarta, 15 Juli 2024</p>
+<div class="relative w-48 h-16 mx-auto mb-2 opacity-80">
+<!-- Placeholder for digital signature overlay -->
+<img class="absolute inset-0 w-full h-full object-contain mix-blend-multiply" data-alt="A stylized digital signature in blue ink, cursive and formal, with a subtle digital stamp watermark beneath it indicating cryptographic verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXYQeQPbqcDIa61ihAhKQS-TcmwXOplkcuGgYgQPvyUoCWtvp_b3c2eRfSnqp6gnQnoKRYlbb3FQf0NhjYmKFFxAOEe90n8sNs2f0XcwaCfxNJ5MiW9mHs7vKHXk3rwlj1RDnOef9KBT4VFk6WqNeJQvF1-nIYSiO49Rx9aBPCzM3yxHi4d-gau3NAh9Htnpb-oHoefO1v928Zx-neam6qRhzzzvgEjYKCTe2YDhpO-_ebxi8NvBTAnP1ZjAyFcmd7dO_OQuHrG5Q"/>
+</div>
+<p class="font-label-lg text-label-lg text-primary font-bold">Dr. Ir. Hendra Setiawan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant border-t border-outline-variant pt-1 mt-1">Kepala Dinas Kominfo</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Details Side Panel -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Verification Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">TTE Validated</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Signature is cryptographically secure</p>
+</div>
+</div>
+<div class="space-y-4 mt-6">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Signer</span>
+<span class="font-label-md text-label-md text-on-surface">Dr. Ir. Hendra Setiawan</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Timestamp</span>
+<span class="font-label-md text-label-md text-on-surface">Jul 15, 2024 14:32 WIB</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hash Algorithm</span>
+<span class="font-code text-code text-on-surface">SHA-256</span>
+</div>
+</div>
+<button class="w-full mt-6 bg-surface-container border border-outline-variant text-secondary py-2 rounded font-label-md text-label-md hover:bg-surface-container-high transition-colors">
+                            View Validation Chain
+                        </button>
+</div>
+<!-- Participant Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h3 class="font-label-lg text-label-lg text-secondary mb-4 uppercase tracking-wider border-b border-outline-variant pb-2">Participant Details</h3>
+<div class="flex items-start gap-4 mb-4">
+<img class="w-16 h-16 rounded object-cover border border-outline-variant" data-alt="A professional headshot of a young male student in formal attire, neutral grey background, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3n_cH-bJiCeJf97zICj69Dbk2kX-RfMPwsJ2YtOCNS1V8aghDtCwYIYkzEUlhjHNE4tYmYQNugTTZ30F942vV2r1Sdhuoe_P5g5qwkH1ymGTNbZ63ru07AinXSysXW1RPvWehXjJBo_jpS1C0kHJuLD9eggZN1dzn8C_ZK9BFdLmxd7TkW_WQp-WM2DW_KPe7raEEn1jffYyankZQ0iIXKO1UQLFCn9MK4nxybjN2UgGPE0mcQ8dqZzyvGFu3Zm15ar8KfpK6V1g"/>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Budi Santoso</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Universitas Indonesia</p>
+<span class="inline-block mt-2 px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded font-label-md text-[10px] uppercase">Software Engineering</span>
+</div>
+</div>
+<div class="mt-4 p-3 bg-surface-container-low rounded border border-outline-variant">
+<p class="font-label-md text-label-md text-secondary mb-1">Final Evaluation Score</p>
+<div class="flex items-end gap-2">
+<span class="font-headline-md text-headline-md text-primary leading-none">94.5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant pb-0.5">/ 100 (Sangat Baik)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-md mt-auto border-t border-outline-variant bg-surface-container-low flex flex-col md:flex-row justify-between items-center px-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-4 md:mb-0">
+                © 2024 SIMMAGANG. Government Internship Management System.
+            </div>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Contact</a>
+</div>
+</footer>
+</div>
+</body></html>

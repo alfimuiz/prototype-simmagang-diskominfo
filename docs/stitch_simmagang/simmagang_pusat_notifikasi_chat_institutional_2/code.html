@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Internal Notification Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#3e5e95",
+                        "surface-container-low": "#f4f3f8",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-variant": "#e3e2e7",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-dim": "#dad9df",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "tertiary": "#11192c",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-container-high": "#e8e7ed",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-container": "#7796d1",
+                        "on-surface": "#1a1b1f",
+                        "background": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "primary-container": "#002d62",
+                        "on-primary-fixed-variant": "#24467c",
+                        "surface": "#faf9fe",
+                        "on-surface-variant": "#43474f",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1b1f",
+                        "on-tertiary-container": "#8e95ae",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001b3f",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#faf9fe",
+                        "on-tertiary-fixed": "#131b2e",
+                        "secondary": "#505f76",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container": "#eeedf2",
+                        "inverse-surface": "#2f3034",
+                        "outline-variant": "#c4c6d1",
+                        "tertiary-container": "#262e42",
+                        "outline": "#747781",
+                        "on-tertiary-fixed-variant": "#3f465c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "2xl": "48px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-64 flex-col z-50 bg-surface-container-low border-r border-outline-variant">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<img class="w-10 h-10 object-contain rounded-full border border-outline-variant bg-surface" data-alt="Official seal of the Diskominfo government body, featuring a stylized crest with blue and gold accents. The design should convey authority and technological advancement, suitable for an administrative portal header in a light-mode modern UI setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA85GQSnPBjmwsB4SxQJZoq3sWTmEUP9E3YS-rbhJ5hg7BCuHiVI2uBCvkTwI54u5zhnB6E5y7Ub6R1qV5zyGVWX984AW4fFwDJDDGnwOTjmTagAQ2wGdPXkmxtVzHqiODc3L20WE-TXRB_LCWgRn1d6P1pHFBHJ8dIhfgJbz9JrGKxnJqnDo-SOg55TcmyJPrtRvtNMfpYqGOGKsLT_X9FkDGmdBDA-skwqa84TEjd_KBoQ88bXhFZRFAdmU1nHfRyrpCva-gj9G4"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Intern Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>Placements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Institutions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Evaluation Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+<span>Security Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span>System Settings</span>
+</a>
+</div>
+</div>
+<div class="mt-auto p-6">
+<button class="w-full mb-4 bg-primary text-on-primary py-2 px-4 rounded font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                Export System Logs
+            </button>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Communication Center</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64 text-on-surface placeholder-on-surface-variant" placeholder="Search messages..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden ml-2 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of an administrative system user. Crisp corporate lighting, neutral background. Suggests competence and bureaucratic efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChQ6c3wOndXI9XayzyHM9ljcVuqTkOoQSE-E1hMfEogKXYHpb_iVZK96y4QlCKtePtgZtzwpl0UDPPdcuo2Yi4-OKPxkCXIr48mR5zaBi14x5btyb-lFHiOsMP0R0HwzMhtf-RXHKEqxPaycbEV4nFaxKhb4L70UpVQjU8D9ISZkUBMs_oSuzNspW4MGlL64AxzpT4YlX5I6FjfmIIvsFUxVR7NCv3p8siyqosYM6uK0UtpqEwjGx22Hxpp-mPU5P5pxd8nQjHURc"/>
+</div>
+</div>
+</header>
+<!-- Communication Canvas -->
+<main class="flex-1 flex overflow-hidden bg-background p-margin-mobile md:p-margin-desktop gap-gutter">
+<!-- Inbox List Panel -->
+<section class="w-full lg:w-1/3 flex flex-col bg-surface border border-outline-variant rounded-lg overflow-hidden flex-shrink-0">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-primary text-on-primary rounded font-label-md text-label-md">Inbox</button>
+<button class="px-3 py-1 bg-transparent text-on-surface-variant hover:bg-surface-variant rounded font-label-md text-label-md border border-outline-variant transition-colors">System Alerts</button>
+</div>
+<button class="text-primary hover:bg-primary-fixed p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+<div class="overflow-y-auto flex-1">
+<!-- Message Item Unread -->
+<div class="p-4 border-b border-outline-variant bg-surface-bright hover:bg-surface-container-low cursor-pointer transition-colors relative border-l-4 border-l-primary">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface pr-8">Mentorship Program Update Q3</h3>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">10:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Please review the updated guidelines for Q3 mentorship evaluation. New metrics have been introduced for technical competency.</p>
+<div class="mt-2 flex gap-2">
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] uppercase font-bold rounded">High Priority</span>
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] uppercase font-bold rounded">Admin Broadcast</span>
+</div>
+</div>
+<!-- Message Item Read Active -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-high cursor-pointer transition-colors border-l-4 border-l-transparent">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface pr-8">Weekly Sync: UI/UX Interns</h3>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Can we reschedule tomorrow's sync? I have a conflict with the departmental review board meeting at 2 PM.</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small headshot of a mentor figure, friendly but professional demeanor, light office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFZcIDuSvgaKxEZui5JOsuwz26JtEmy8hvkqazspqyb8Pp5kV4EBGRNoAqtqt0_nUEjsqpIh8JjWCjsqbt9jurk1xcsKt7dgdADZvsXrNswWNuVQWFo9zzjWyfjQIE9GeC8npI7ZJQ8PDKUDYkEBLebUlvkC9y8j3TkeusM2P1rg-K_8SrBS9dOvWsPVvBdK4Wpg800OAe2s9KsjaLkY87-WlqCMVg7oP4eMbWRX524yUFNnlFGjl_6PYODmUy0wIfZnWmzR_w8NU"/>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">Budi Santoso (Mentor)</span>
+</div>
+</div>
+<!-- Message Item Read -->
+<div class="p-4 border-b border-outline-variant bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border-l-4 border-l-transparent">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface font-normal pr-8">System Maintenance Notice</h3>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Oct 12</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">SIMMAGANG will be undergoing scheduled maintenance this Saturday from 00:00 to 04:00 WIB. Expect brief service interruptions.</p>
+<div class="mt-2 flex gap-2">
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant text-[10px] uppercase font-bold rounded">Automated</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Message Detail Panel -->
+<section class="hidden lg:flex flex-1 bg-surface border border-outline-variant rounded-lg flex-col overflow-hidden">
+<!-- Detail Header -->
+<div class="p-6 border-b border-outline-variant bg-surface-container-lowest flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Weekly Sync: UI/UX Interns</h2>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Small headshot of a mentor figure, friendly but professional demeanor, light office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhFsPDu8UXCDIuAOTDKzsQo57pBPjU-qG8KzzXmP3CHLtS8fR6SGziHjTfMv6X3UKEDYIdWgEhEhOCinPgM-TqV9dxb0R3evmvOR6G-34L8a8N9gnnfXe682CuzKNeTk-8dkJFwsiHQukLzD3b2xekeTSTsZz4CEZusEVuTuxAALIEW7pnVivtiNOL7uDvC7SaCAunL9OAQpKqEhAKA1838yJCxQ8FPhGNxcF-zD-79y_KSkAHMLJOEmy9XAI76dk9PL2aZvDoTDk"/>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Budi Santoso</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Senior Design Mentor • Diskominfo</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-label-md text-label-md">Oct 14, 2023, 15:30 WIB</span>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">reply</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<!-- Message Thread -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 bg-background">
+<!-- Received Message -->
+<div class="flex gap-4 max-w-[80%]">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden flex-shrink-0 border border-outline-variant mt-1">
+<img class="w-full h-full object-cover" data-alt="Small headshot of a mentor figure, friendly but professional demeanor, light office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD45nwQDyhOvMfdASSpPOGlcKTJeNBSJtaVH5bpXxAHoqMbAIaN3VEhZ9UBDm57EbT6Ju_xevIOUmuG8KKuA9iZiPobiyTwlgwqf5jFmgoR14eyTUsgJahMsTw0bgO9GFdrkjkLcN3Pq2dFuLq32_YufcoBUNtZYivVLhaJmUXa3DA5KSq-SZBLvJoAQr0eUvGJ6tZO2RY-S-3P8zxe240WbMEvDmpo-wYTQxJpYTytheQLm1AdS9rbVOu3CdW04Aob1LiT6kn_BM4"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">Budi Santoso</span>
+<span class="font-label-md text-label-md text-on-surface-variant">15:30</span>
+</div>
+<div class="bg-surface p-4 rounded-lg rounded-tl-none border border-outline-variant text-on-surface font-body-md text-body-md shadow-sm">
+<p>Hi team,</p>
+<p class="mt-2">Can we reschedule tomorrow's sync? I have a conflict with the departmental review board meeting at 2 PM. Would 4 PM work for everyone?</p>
+</div>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex gap-4 max-w-[80%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 border border-outline-variant mt-1 flex items-center justify-center text-on-primary font-bold text-xs">
+                            ME
+                        </div>
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">16:05</span>
+<span class="font-label-lg text-label-lg text-on-surface">You</span>
+</div>
+<div class="bg-primary text-on-primary p-4 rounded-lg rounded-tr-none font-body-md text-body-md shadow-sm">
+<p>4 PM works perfectly for me, Pak Budi. I'll update the calendar invite.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Reply Area -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest">
+<div class="bg-surface border border-outline-variant rounded-lg focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all p-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface placeholder-on-surface-variant p-2" placeholder="Type your reply..." rows="3"></textarea>
+<div class="flex justify-between items-center mt-2 px-2 pb-1">
+<div class="flex gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">format_bold</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">attach_file</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">link</span></button>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded font-label-lg text-label-lg hover:bg-primary-container transition-colors flex items-center gap-2">
+                                Send
+                                <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

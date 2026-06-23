@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Regional Distribution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-surface": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c5c6cd",
+                    "surface-bright": "#f8f9ff",
+                    "primary-fixed-dim": "#bcc7de",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#d3e4fe",
+                    "on-surface-variant": "#45474c",
+                    "on-primary-fixed": "#111c2d",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-tint": "#545f73",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "secondary": "#855300",
+                    "outline": "#75777d",
+                    "on-background": "#0b1c30",
+                    "tertiary": "#121515",
+                    "on-primary-container": "#8590a6",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-secondary-container": "#684000",
+                    "tertiary-container": "#272929",
+                    "secondary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#8f9090",
+                    "surface-container": "#e5eeff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bcc7de",
+                    "primary-fixed": "#d8e3fb",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fea619",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary-container": "#1e293b",
+                    "primary": "#091426",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "max-width": "1280px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "label-sm": [
+                            "Atkinson Hyperlegible Next"
+                    ],
+                    "headline-lg-mobile": [
+                            "Public Sans"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ],
+                    "headline-lg": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "label-md": [
+                            "Atkinson Hyperlegible Next"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row">
+<!-- Mobile TopNav (Visible only on mobile) -->
+<nav class="md:hidden w-full h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile fixed top-0 z-50">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">SIMMAGANG</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full text-primary dark:text-inverse-primary" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full text-primary dark:text-inverse-primary" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<!-- SideNavBar (Visible only on desktop) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline bg-surface dark:bg-surface-dim flex-col py-8 px-4 gap-4 z-40">
+<div class="mb-8 px-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high mb-4 flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-outline" data-icon="account_balance">account_balance</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary font-bold">SIMMAGANG</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Admin Console</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold bg-surface-container-high border-r-4 border-secondary transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Interns
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out font-label-md text-label-md mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-64 pt-20 md:pt-8 px-margin-mobile md:px-margin-desktop pb-24 md:pb-8 flex flex-col min-h-screen">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">Regional Distribution</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Geographical placement density and regional growth metrics.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter flex-grow">
+<!-- Map Card (Takes up 2 columns on large screens) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="public">public</span>
+                    Geographic Reach
+                </h2>
+<div class="flex-grow w-full rounded-lg bg-surface-bright flex items-center justify-center relative overflow-hidden min-h-[400px]">
+<!-- Placeholder for Map Graphic -->
+<img class="w-full h-full object-cover absolute inset-0 opacity-80" data-alt="A minimalist, highly stylized map of a fictional country or region, emphasizing clean lines and data visualization. The map uses a light mode aesthetic with pure white backgrounds, subtle light grey borders, and varying shades of deep slate to indicate density. Accents of warm amber highlight key regional hubs. The mood is professional, analytical, and uncluttered." data-location="Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOftQ2N0RE_3pfilLSGFIhUzoydBK9DZlcWUi75H0h9g_P-rKxxwhwWRDeK940LUaAXrTT_R7j17sR3qcrL6vUzPjutEzuq--WCFmYQJiO0pEBYdLdSfb8i-p3kjiXu1opn-shhLTz8HpcEPS44N9_V3EfQTnV05ZFWDNKNlm21kwKMLSAbyBszI4cRzVRyfTmI2BwfP4gzaGn43-Zk-nR742QS-r-PQ45HEjcAV7YWW5_7QNL5Gjm_AfSo7n96kz590FUYGZvinc"/>
+<!-- Overlay text for minimal map context if image fails or before load -->
+<div class="absolute inset-0 flex items-center justify-center flex-col z-10 pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant text-6xl mb-4" data-icon="map">map</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Interactive Regional Density Map</p>
+</div>
+</div>
+</div>
+<!-- Regional Data Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="list_alt">list_alt</span>
+                    Regional Metrics
+                </h2>
+<div class="overflow-x-auto flex-grow">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-3 font-label-md text-label-md text-on-surface-variant font-semibold">Province</th>
+<th class="py-3 font-label-md text-label-md text-on-surface-variant font-semibold text-right">Active</th>
+<th class="py-3 font-label-md text-label-md text-on-surface-variant font-semibold text-right">Growth %</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-bright transition-colors">
+<td class="py-4">Jakarta</td>
+<td class="py-4 text-right font-semibold">1,245</td>
+<td class="py-4 text-right text-[#166534]">+12.4%</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-bright transition-colors">
+<td class="py-4">West Java</td>
+<td class="py-4 text-right font-semibold">850</td>
+<td class="py-4 text-right text-[#166534]">+8.2%</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-bright transition-colors">
+<td class="py-4">East Java</td>
+<td class="py-4 text-right font-semibold">620</td>
+<td class="py-4 text-right text-[#166534]">+5.1%</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-bright transition-colors">
+<td class="py-4">Central Java</td>
+<td class="py-4 text-right font-semibold">410</td>
+<td class="py-4 text-right text-on-surface-variant">-1.2%</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-bright transition-colors">
+<td class="py-4">Bali</td>
+<td class="py-4 text-right font-semibold">180</td>
+<td class="py-4 text-right text-[#166534]">+15.8%</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-4">North Sumatra</td>
+<td class="py-4 text-right font-semibold">145</td>
+<td class="py-4 text-right text-[#166534]">+3.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNav (Visible only on mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full h-16 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline flex justify-around items-center z-50">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary border-t-2 border-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm mt-1">Interns</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-sm text-label-sm mt-1">Placements</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

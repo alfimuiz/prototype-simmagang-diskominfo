@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Tanda Tangan Elektronik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed": "#d7e2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#1a1b1f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9df",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary": "#11192c",
+                        "on-tertiary-container": "#8e95ae",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7796d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "inverse-surface": "#2f3034",
+                        "surface": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "secondary": "#505f76",
+                        "background": "#faf9fe",
+                        "outline": "#747781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col w-64 h-screen sticky top-0 left-0 bg-surface-container-highest dark:bg-inverse-surface border-r border-outline-variant dark:border-on-surface-variant shadow-level-1 py-6 z-50">
+<div class="px-4 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary dark:text-secondary-fixed">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Management System</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+                Internship Programs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Participants
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed border-l-4 border-secondary opacity-90 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                Evaluations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-primary-fixed-variant transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 bg-surface-container-lowest dark:bg-background border-b border-outline-variant dark:border-on-surface-variant shadow-level-1 flex justify-between items-center h-16 px-lg max-w-container-max mx-auto md:hidden">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-inverse-primary focus-within:ring-2 focus-within:ring-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-on-primary-fixed">SIMMAGANG</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small, circular avatar image showing a professional headshot of a person, suitable for a user profile in a government software application. The lighting is bright and clear, reflecting an institutional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOoc7x92cru2KexK3jaNpknLUJnxFJUSWrBp_DCcyQpfxjoYPiUByP7LYlMTjpfMD7PThwIF9cD4gqRWWfFFEvN61d5DM9z7-EJgdyl8_MFqlHIYBwMYBPD17AsHTB1vxUlvA9sdVZik1ZccucmdFVjZtWSFu7hOcDdm04F-uU7a4mCyV2Ze_GDdjkJQQCB9M_B3pZN0_-yX-7DKGa42Wjb99CqGlyUEAP6qtl4WNSv_GZ68wUShOdCEy11EdDSJiIZscz6RYQYMA"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface">
+<div class="max-w-[1440px] mx-auto">
+<!-- Page Header -->
+<div class="mb-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-sm">Tanda Tangan Elektronik</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Sertifikat Magang - Batch Ganjil 2024</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Status & Integration Card (Spans 4 cols on desktop) -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-primary border-b border-outline-variant pb-sm">Status Integrasi BSrE</h3>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary fill">verified_user</span>
+<span class="font-label-lg text-label-lg text-primary">Koneksi Aktif &amp; Aman</span>
+</div>
+<div class="bg-primary-fixed p-sm rounded-lg border border-primary-fixed-dim">
+<p class="font-body-sm text-body-sm text-on-primary-fixed">Sistem terhubung dengan Balai Sertifikasi Elektronik (BSrE) BSSN. Siap melakukan penandatanganan.</p>
+</div>
+<div class="mt-auto">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Kuota TTE Tersedia:</p>
+<div class="flex items-end gap-sm">
+<span class="font-headline-lg text-headline-lg text-primary">1,245</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant pb-1">Dokumen</span>
+</div>
+</div>
+</div>
+<!-- Verification Interface -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<h3 class="font-headline-sm text-headline-sm text-primary border-b border-outline-variant pb-sm">Verifikasi Identitas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Masukkan Passphrase BSrE Anda untuk melanjutkan proses penandatanganan massal.</p>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="passphrase">Passphrase BSrE</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="passphrase" placeholder="Masukkan passphrase..." type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-sm px-lg rounded-lg hover:bg-on-primary-fixed-variant transition-colors mt-sm flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">edit_document</span>
+                                Tanda Tangani 45 Dokumen
+                            </button>
+</div>
+</div>
+<!-- Certificate List Card (Spans 8 cols on desktop) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col">
+<div class="flex justify-between items-center border-b border-outline-variant pb-md mb-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Daftar Sertifikat Siap TTE</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pilih dokumen yang akan ditandatangani.</p>
+</div>
+<div class="flex gap-sm">
+<div class="relative">
+<input class="bg-surface border border-outline-variant rounded-lg pl-xl pr-md py-xs font-body-sm text-on-surface focus:border-primary outline-none w-64" placeholder="Cari nama/NIM..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+</div>
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-sm px-md py-xs rounded-lg hover:bg-surface-container-high transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                                </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto border border-outline-variant rounded-lg flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low font-label-md text-label-md text-on-surface border-b border-outline-variant sticky top-0">
+<tr>
+<th class="p-sm w-12 text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="p-sm">Nama Peserta</th>
+<th class="p-sm">NIM/NIS</th>
+<th class="p-sm">Instansi Asal</th>
+<th class="p-sm text-center">Status</th>
+<th class="p-sm text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-sm font-semibold">Budi Santoso</td>
+<td class="p-sm text-on-surface-variant font-code text-code">19051204011</td>
+<td class="p-sm">Universitas Gadjah Mada</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px]">
+                                                Menunggu TTE
+                                            </span>
+</td>
+<td class="p-sm text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-sm font-semibold">Siti Aminah</td>
+<td class="p-sm text-on-surface-variant font-code text-code">2010456102</td>
+<td class="p-sm">Institut Teknologi Bandung</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px]">
+                                                Menunggu TTE
+                                            </span>
+</td>
+<td class="p-sm text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-sm font-semibold">Ahmad Fauzi</td>
+<td class="p-sm text-on-surface-variant font-code text-code">1803211045</td>
+<td class="p-sm">Universitas Indonesia</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px]">
+                                                Menunggu TTE
+                                            </span>
+</td>
+<td class="p-sm text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+</button>
+</td>
+</tr>
+<!-- Add more rows as needed to fill space naturally -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-sm font-semibold">Dewi Lestari</td>
+<td class="p-sm text-on-surface-variant font-code text-code">2109876543</td>
+<td class="p-sm">Politeknik Negeri Jakarta</td>
+<td class="p-sm text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px]">
+                                                Menunggu TTE
+                                            </span>
+</td>
+<td class="p-sm text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-md flex justify-between items-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 4 dari 45 dokumen.</p>
+<div class="flex gap-1">
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded border border-transparent"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 px-3 bg-primary text-on-primary rounded font-label-sm">1</button>
+<button class="p-1 px-3 hover:bg-surface-container text-on-surface-variant rounded font-label-sm">2</button>
+<button class="p-1 px-3 hover:bg-surface-container text-on-surface-variant rounded font-label-sm">3</button>
+<span class="p-1 px-2 text-on-surface-variant">...</span>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded border border-transparent"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-md mt-auto bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant opacity-80">© 2024 SIMMAGANG. Government Internship Management System.</p>
+<div class="flex gap-4 mt-2 md:mt-0 font-label-sm text-label-sm">
+<a class="text-on-surface-variant dark:text-outline-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant opacity-80 hover:text-secondary hover:underline transition-colors" href="#">Contact</a>
+</div>
+</footer>
+</div>
+</body></html>

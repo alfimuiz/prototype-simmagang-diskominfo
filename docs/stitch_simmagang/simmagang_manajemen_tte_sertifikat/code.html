@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Penandatanganan Sertifikat - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d8dadc",
+                      "primary-container": "#003d9b",
+                      "surface-container": "#eceef0",
+                      "on-primary-container": "#91afff",
+                      "primary-fixed": "#dae2ff",
+                      "surface": "#f7f9fb",
+                      "secondary": "#505f76",
+                      "error-critical": "#ba1a1a",
+                      "on-primary-fixed-variant": "#08409e",
+                      "surface-variant": "#e0e3e5",
+                      "on-background": "#191c1e",
+                      "warning-pending": "#d97706",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b2c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f7f9fb",
+                      "surface-container-high": "#e6e8ea",
+                      "inverse-surface": "#2d3133",
+                      "error-container": "#ffdad6",
+                      "success-nominal": "#16a34a",
+                      "outline-variant": "#c4c6d4",
+                      "on-tertiary-container": "#a8b0c9",
+                      "tertiary-fixed": "#dae2fc",
+                      "on-secondary-container": "#56657c",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#39485e",
+                      "on-surface-variant": "#434652",
+                      "outline": "#747783",
+                      "secondary-fixed-dim": "#b8c7e2",
+                      "tertiary": "#252d41",
+                      "secondary-container": "#d4e3ff",
+                      "on-tertiary-fixed": "#131b2e",
+                      "primary": "#00296d",
+                      "on-primary-fixed": "#001848",
+                      "secondary-fixed": "#d4e3ff",
+                      "tertiary-container": "#3b4358",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "surface-tint": "#2f59b7",
+                      "on-tertiary-fixed-variant": "#3e465c",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#0c1c30",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "label-xs-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "headline-md": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "display-lg": [
+                              "Public Sans"
+                      ],
+                      "label-mono": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "label-xs-mono": [
+                              "10px",
+                              {
+                                      "lineHeight": "12px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen border-r border-outline-variant bg-surface w-64 flex-shrink-0 z-50 fixed left-0 top-0">
+<div class="p-6 border-b border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary icon-fill" style="font-size: 20px;">security</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold leading-tight">SIMMAGANG</h1>
+<p class="font-label-xs-mono text-label-xs-mono text-secondary uppercase">Gov-Tech Solutions</p>
+</div>
+</div>
+<nav class="flex-1 py-4 flex flex-col gap-1 overflow-y-auto font-body-sm text-body-sm">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+<span>Dokumen Saya</span>
+</a>
+<!-- Active State Logic Applied Here (Status TTE matches current context best from available options) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container text-primary font-bold translate-x-1 transition-all border-r-4 border-primary-container" href="#">
+<span class="material-symbols-outlined icon-fill">verified_user</span>
+<span>Status TTE</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">card_membership</span>
+<span>Sertifikat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">history</span>
+<span>Log Aktivitas</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded border border-outline-variant text-secondary hover:bg-surface-container transition-colors font-label-mono text-label-mono uppercase tracking-wider mb-4">
+<span class="material-symbols-outlined" style="font-size: 16px;">support_agent</span>
+                Bantuan Teknis
+            </button>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container transition-colors rounded" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<span>Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error-critical hover:bg-error-container/50 transition-colors rounded" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 w-full h-full relative">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-6 md:px-8 z-40 bg-white border-b border-outline-variant h-16 w-full flex-shrink-0">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Nudge -->
+<button class="md:hidden text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">SIMMAGANG TTE</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search simulated as left-aligned per JSON, but contextually on right here for visual balance -->
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-1.5 border border-outline-variant focus-within:bg-white focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-secondary mr-2" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm p-0 w-48 text-on-surface placeholder:text-secondary" placeholder="Cari dokumen ID..." type="text"/>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-secondary hover:text-primary hover:bg-surface-container rounded-full transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-primary hover:bg-surface-container rounded-full transition-all duration-150 active:scale-95 bg-primary-fixed/20">
+<span class="material-symbols-outlined icon-fill">security</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary hover:bg-surface-container rounded-full transition-all duration-150 active:scale-95 ml-2">
+<span class="material-symbols-outlined" style="font-size: 28px;">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas Content (Bento Grid) -->
+<main class="flex-1 overflow-y-auto p-4 md:p-8 bg-surface">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-2">
+<div>
+<div class="flex items-center gap-2 text-secondary mb-1">
+<span class="font-label-xs-mono text-label-xs-mono uppercase">Dashboard</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="font-label-xs-mono text-label-xs-mono uppercase text-primary">Manajemen TTE</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface tracking-tight">Otorisasi Sertifikat</h2>
+<p class="font-body-md text-body-md text-secondary mt-1">Verifikasi dan tanda tangani dokumen kelulusan mahasiswa secara massal atau individual.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant text-secondary rounded hover:bg-surface-container transition-colors font-label-mono text-label-mono">
+<span class="material-symbols-outlined" style="font-size: 18px;">calendar_month</span>
+<span>Periode: Ganjil 2023/2024</span>
+<span class="material-symbols-outlined" style="font-size: 18px;">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Bento Row 1: Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Stat Card 1 -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group hover:border-warning-pending transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-warning-pending" style="font-size: 80px;">pending_actions</span>
+</div>
+<p class="font-label-mono text-label-mono text-secondary uppercase tracking-widest mb-2">Menunggu TTE</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">142</span>
+<span class="font-body-sm text-body-sm text-secondary">Dokumen</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-warning-pending font-label-xs-mono text-label-xs-mono">
+<span class="material-symbols-outlined" style="font-size: 14px;">priority_high</span>
+<span>Aksi Diperlukan</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group hover:border-success-nominal transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-success-nominal" style="font-size: 80px;">task_alt</span>
+</div>
+<p class="font-label-mono text-label-mono text-secondary uppercase tracking-widest mb-2">Berhasil Ditandatangani</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">850</span>
+<span class="font-body-sm text-body-sm text-secondary">Bulan Ini</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-success-nominal font-label-xs-mono text-label-xs-mono">
+<span class="material-symbols-outlined" style="font-size: 14px;">trending_up</span>
+<span>+12% dari bulan lalu</span>
+</div>
+</div>
+<!-- Stat Card 3 (System Health Focus) -->
+<div class="md:col-span-4 bg-tertiary border border-tertiary-container rounded-xl p-6 relative overflow-hidden text-on-tertiary">
+
+<div class="relative z-10">
+<p class="font-label-mono text-label-mono text-tertiary-fixed-dim uppercase tracking-widest mb-2">Status Sistem BSrE</p>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-3 h-3 rounded-full bg-success-nominal animate-pulse"></div>
+<span class="font-headline-sm text-headline-sm">Terhubung Tersandi</span>
+</div>
+<div class="w-full bg-tertiary-container rounded-full h-1.5 mb-2">
+<div class="bg-primary-fixed h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex justify-between font-label-xs-mono text-label-xs-mono text-tertiary-fixed-dim">
+<span>Latency: 42ms</span>
+<span>Uptime: 99.9%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Row 2: Data Table -->
+<div class="grid grid-cols-1 gap-6">
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<!-- Table Toolbar -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded hover:bg-primary transition-colors font-label-mono text-label-mono uppercase shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">draw</span>
+<span>TTE Massal (0 Terpilih)</span>
+</button>
+<button class="p-2 border border-outline-variant text-secondary rounded hover:bg-surface-container transition-colors" title="Filter Lanjutan">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary" style="font-size: 18px;">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded text-body-sm focus:border-primary-container focus:bg-white transition-colors outline-none font-body-sm text-body-sm" placeholder="Cari Nama / NIM..." type="text"/>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-mono text-label-mono text-secondary uppercase">
+<th class="px-4 py-3 w-12 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</th>
+<th class="px-4 py-3">ID Dokumen</th>
+<th class="px-4 py-3">Nama Mahasiswa / NIM</th>
+<th class="px-4 py-3">Program Studi</th>
+<th class="px-4 py-3">Waktu Pengajuan</th>
+<th class="px-4 py-3">Status</th>
+<th class="px-4 py-3 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors group">
+<td class="px-4 py-3 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-label-mono text-label-mono text-secondary">
+                                            SRT-24-09812A
+                                        </td>
+<td class="px-4 py-3">
+<div class="font-bold text-on-surface">Budi Santoso</div>
+<div class="text-secondary font-label-xs-mono text-label-xs-mono">19051204011</div>
+</td>
+<td class="px-4 py-3 text-secondary">Teknik Informatika</td>
+<td class="px-4 py-3 text-secondary">12 Okt 2023, 09:14</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-warning-pending bg-warning-pending/10 text-warning-pending font-label-mono text-label-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-warning-pending"></span>
+                                                Menunggu
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 bg-primary-container text-on-primary rounded font-label-mono text-label-mono uppercase hover:bg-primary transition-colors shadow-sm opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="openTTEModal()">
+<span>Tandatangani</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">key</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/50 transition-colors group">
+<td class="px-4 py-3 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-label-mono text-label-mono text-secondary">
+                                            SRT-24-09813B
+                                        </td>
+<td class="px-4 py-3">
+<div class="font-bold text-on-surface">Siti Aminah</div>
+<div class="text-secondary font-label-xs-mono text-label-xs-mono">19051204022</div>
+</td>
+<td class="px-4 py-3 text-secondary">Sistem Informasi</td>
+<td class="px-4 py-3 text-secondary">12 Okt 2023, 10:05</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-warning-pending bg-warning-pending/10 text-warning-pending font-label-mono text-label-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-warning-pending"></span>
+                                                Menunggu
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 bg-primary-container text-on-primary rounded font-label-mono text-label-mono uppercase hover:bg-primary transition-colors shadow-sm opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="openTTEModal()">
+<span>Tandatangani</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">key</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Error State Example) -->
+<tr class="hover:bg-surface-container/50 transition-colors group">
+<td class="px-4 py-3 text-center">
+<input class="rounded border-outline-variant text-primary-container opacity-50" disabled="" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-label-mono text-label-mono text-error-critical opacity-70">
+                                            SRT-24-09799X
+                                        </td>
+<td class="px-4 py-3">
+<div class="font-bold text-on-surface">Agus Pratama</div>
+<div class="text-secondary font-label-xs-mono text-label-xs-mono">19051204005</div>
+</td>
+<td class="px-4 py-3 text-secondary">Teknik Elektro</td>
+<td class="px-4 py-3 text-secondary">11 Okt 2023, 15:30</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-error-critical bg-error-container text-on-error-container font-label-mono text-label-mono">
+<span class="material-symbols-outlined" style="font-size: 12px;">error</span>
+                                                Gagal Hash
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 border border-outline text-secondary rounded font-label-mono text-label-mono uppercase hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Success State Example - usually filtered out, but shown for UI completeness) -->
+<tr class="hover:bg-surface-container/50 transition-colors bg-surface-bright opacity-60">
+<td class="px-4 py-3 text-center">
+<span class="material-symbols-outlined text-success-nominal" style="font-size: 18px;">check_circle</span>
+</td>
+<td class="px-4 py-3 font-label-mono text-label-mono text-secondary">
+                                            SRT-24-09750S
+                                        </td>
+<td class="px-4 py-3">
+<div class="font-bold text-on-surface">Dewi Lestari</div>
+<div class="text-secondary font-label-xs-mono text-label-xs-mono">19051204088</div>
+</td>
+<td class="px-4 py-3 text-secondary">Pendidikan Teknologi</td>
+<td class="px-4 py-3 text-secondary">10 Okt 2023, 08:00</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-success-nominal bg-success-nominal/10 text-success-nominal font-label-mono text-label-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-success-nominal"></span>
+                                                Selesai
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 border border-outline text-secondary rounded font-label-mono text-label-mono uppercase hover:bg-surface-container transition-colors">
+<span>Unduh</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant flex items-center justify-between text-body-sm text-secondary">
+<div>Menampilkan 1-4 dari 142 dokumen</div>
+<div class="flex gap-1">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container disabled:opacity-50" disabled=""><span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span></button>
+<button class="p-1 border border-primary-container bg-primary-fixed text-on-primary-fixed-variant rounded font-label-mono text-label-mono px-3">1</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container font-label-mono text-label-mono px-3">2</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container font-label-mono text-label-mono px-3">3</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- TTE Modal Simulation (Hidden by default) -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center" id="tte-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-on-background/60 backdrop-blur-sm transition-opacity" onclick="closeTTEModal()"></div>
+<!-- Modal Content -->
+<div class="relative bg-white rounded-xl shadow-2xl w-full max-w-md border border-outline-variant flex flex-col overflow-hidden animate-[pulse_0.2s_ease-out_forwards] scale-95 origin-center" id="tte-modal-box">
+<!-- Header Pattern -->
+<div class="h-2 bg-primary-container w-full"></div>
+<div class="p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-size: 24px;">fingerprint</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Otentikasi Penandatangan</h3>
+<p class="font-body-sm text-body-sm text-secondary">Masukkan Passphrase BSrE Anda</p>
+</div>
+</div>
+<div class="mb-6 p-4 bg-surface-container-low border border-outline-variant rounded-lg font-label-mono text-label-mono text-secondary text-xs">
+<div class="flex justify-between mb-1">
+<span>Dokumen:</span> <span class="text-on-surface font-bold">1 Terpilih</span>
+</div>
+<div class="flex justify-between mb-1">
+<span>Algoritma:</span> <span>SHA-256 / RSA-2048</span>
+</div>
+<div class="flex justify-between">
+<span>Waktu:</span> <span id="current-time">...</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary" style="font-size: 20px;">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors outline-none tracking-[0.2em] font-mono" placeholder="Passphrase..." type="password"/>
+</div>
+<div class="flex items-start gap-2 pt-2">
+<span class="material-symbols-outlined text-warning-pending" style="font-size: 16px;">info</span>
+<p class="font-label-xs-mono text-label-xs-mono text-secondary leading-tight text-justify">
+                            DENGAN MEMASUKKAN PASSPHRASE, ANDA MENYETUJUI PENANDATANGANAN DOKUMEN INI SECARA HUKUM SESUAI UU ITE NO 11 TAHUN 2008.
+                        </p>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface flex justify-end gap-3">
+<button class="px-4 py-2 border border-outline-variant text-secondary rounded hover:bg-surface-container transition-colors font-label-mono text-label-mono uppercase" onclick="closeTTEModal()">
+                    Batal
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary-container text-on-primary rounded hover:bg-primary transition-colors font-label-mono text-label-mono uppercase shadow-sm" id="btn-proses" onclick="simulateProcess()">
+<span class="material-symbols-outlined" id="btn-icon" style="font-size: 18px;">verified</span>
+<span id="btn-text">Otentikasi &amp; TTE</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        const modal = document.getElementById('tte-modal');
+        const modalBox = document.getElementById('tte-modal-box');
+        
+        function openTTEModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Update time dynamically just for effect
+            document.getElementById('current-time').innerText = new Date().toLocaleTimeString('id-ID');
+            
+            // Simple entry animation logic handled by tailwind class scale-95 -> scale-100 can be added if custom CSS used, keeping it simple here.
+            setTimeout(() => {
+                modalBox.style.transform = 'scale(1)';
+            }, 10);
+        }
+
+        function closeTTEModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modalBox.style.transform = 'scale(0.95)';
+            resetModalState();
+        }
+
+        function simulateProcess() {
+            const btn = document.getElementById('btn-proses');
+            const icon = document.getElementById('btn-icon');
+            const text = document.getElementById('btn-text');
+            
+            // Loading state
+            btn.classList.remove('bg-primary-container');
+            btn.classList.add('bg-secondary', 'cursor-not-allowed');
+            icon.innerText = 'sync';
+            icon.classList.add('animate-spin');
+            text.innerText = 'Menyandikan...';
+            
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                icon.innerText = 'check_circle';
+                text.innerText = 'Berhasil TTE';
+                btn.classList.remove('bg-secondary');
+                btn.classList.add('bg-success-nominal');
+                
+                setTimeout(() => {
+                    closeTTEModal();
+                }, 1000);
+            }, 1500);
+        }
+
+        function resetModalState() {
+            const btn = document.getElementById('btn-proses');
+            const icon = document.getElementById('btn-icon');
+            const text = document.getElementById('btn-text');
+            
+            btn.className = 'flex items-center gap-2 px-6 py-2 bg-primary-container text-on-primary rounded hover:bg-primary transition-colors font-label-mono text-label-mono uppercase shadow-sm';
+            icon.innerText = 'verified';
+            icon.classList.remove('animate-spin');
+            text.innerText = 'Otentikasi & TTE';
+            document.querySelector('input[type="password"]').value = '';
+        }
+    </script>
+</body></html>

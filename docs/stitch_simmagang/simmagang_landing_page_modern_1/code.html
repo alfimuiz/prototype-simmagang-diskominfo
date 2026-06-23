@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Empowering Future Digital Leaders</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c6c6cd",
+                      "surface-container-high": "#dce9ff",
+                      "background": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#213145",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary-container": "#006f66",
+                      "on-tertiary-container": "#7073ff",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-secondary-fixed": "#00201d",
+                      "error": "#ba1a1a",
+                      "on-surface": "#0b1c30",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-fixed-dim": "#6bd8cb",
+                      "tertiary": "#000000",
+                      "surface-dim": "#cbdbf5",
+                      "outline": "#76777d",
+                      "primary-container": "#131b2e",
+                      "on-secondary-fixed-variant": "#005049",
+                      "on-surface-variant": "#45464d",
+                      "surface-container": "#e5eeff",
+                      "surface-variant": "#d3e4fe",
+                      "secondary": "#006a61",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "secondary-container": "#86f2e4",
+                      "on-primary-container": "#7c839b",
+                      "surface": "#f8f9ff",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#07006c",
+                      "primary": "#000000",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-fixed": "#89f5e7",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "surface-tint": "#565e74",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-primary": "#bec6e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "margin-mobile": "16px",
+                      "lg": "48px",
+                      "base": "8px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Public Sans"],
+                      "code": ["monospace"],
+                      "title-lg": ["Public Sans"],
+                      "body-lg": ["Public Sans"],
+                      "headline-lg-mobile": ["Public Sans"],
+                      "headline-lg": ["Public Sans"],
+                      "body-sm": ["Public Sans"],
+                      "body-md": ["Public Sans"],
+                      "display-lg": ["Public Sans"],
+                      "title-md": ["Public Sans"],
+                      "label-md": ["Public Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 border-b border-outline-variant bg-surface shadow-sm docked full-width top-0 text-secondary">
+<div class="flex items-center gap-md">
+<div class="font-headline-md text-headline-md font-black text-secondary">SIMMAGANG</div>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Explore Programs</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">About Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Verify Certificate</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="font-label-md text-label-md text-secondary hover:bg-surface-container-low px-4 py-2 rounded transition-colors scale-95 duration-100 active:scale-90">Login</button>
+<button class="font-label-md text-label-md bg-secondary text-on-secondary px-4 py-2 rounded transition-colors scale-95 duration-100 active:scale-90 hover:bg-secondary/90">Register</button>
+<div class="hidden md:flex items-center gap-2 border-l border-outline-variant pl-4 ml-2">
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative w-full px-margin-mobile md:px-margin-desktop py-xl md:py-[120px] overflow-hidden bg-surface-container-low flex flex-col md:flex-row items-center gap-xl border-b border-outline-variant">
+<!-- Background Decorative Element -->
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-secondary-container/30 to-transparent pointer-events-none rounded-bl-full opacity-50"></div>
+<div class="relative z-10 w-full md:w-1/2 flex flex-col gap-md">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant w-max">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">verified</span>
+<span class="font-label-md text-label-md text-on-surface">Official Government Portal</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight">Empowering Future Digital Leaders Through Experience.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    Join the premier national internship program connecting top tier students with strategic roles in government agencies. Build your legacy today.
+                </p>
+<div class="flex flex-wrap items-center gap-sm mt-sm">
+<button class="bg-secondary text-on-secondary font-title-md text-title-md px-6 py-3 rounded hover:bg-secondary/90 transition-colors shadow-sm flex items-center gap-2">
+                        Daftar Sekarang
+                        <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+<button class="border border-outline-variant text-on-surface font-title-md text-title-md px-6 py-3 rounded hover:bg-surface-container-high transition-colors bg-surface-container-lowest">
+                        Pelajari Lebih Lanjut
+                    </button>
+</div>
+</div>
+<div class="relative z-10 w-full md:w-1/2 h-[400px] md:h-[500px]">
+<img class="w-full h-full object-cover rounded-xl shadow-lg border border-outline-variant bg-surface-container-lowest" data-alt="A highly detailed, modern 3D illustration of diverse young professionals interacting with holographic digital interfaces and data visualization charts in a bright, futuristic administrative office setting. The aesthetic is modern governance with a tech-forward posture, utilizing a palette of crisp whites, deep slate, and vibrant teal accents under soft, high-key studio lighting to convey empowered efficiency and technological advancement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9KvxMq0-pVb8PfbckVTnbzp_UkPXn8aTGinxdDPdN1aIDxCz7VOuv6rA5wkw0dTpOcG2wr8Q0zGTfPcLBP-4vI7viFb_wdv9xWo2Np7Su0eAsymGNX4OlbqIYFguUoIGwAQmId2f0v_j9Z_fMS7bjXzuCtdK9jgt0IYkPuZTxdO4clC3z6WCdjYjJ04tewjmqjLX98-_RorCFJcUlg7_w3iPJDLr6SH0HYMNt9iliHPnTC2rJBr0zNbd5ZWmdpU3WCosAsNnuMuo">
+<!-- Floating Badge -->
+<div class="absolute bottom-6 left-6 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg shadow-md flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Batch 2024</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Registration Open</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface border-b border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-6xl mx-auto">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-lg shadow-sm flex flex-col items-center justify-center text-center group hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4 opacity-80 group-hover:opacity-100 transition-opacity">groups</span>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">12k+</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Interns Placed</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-lg shadow-sm flex flex-col items-center justify-center text-center group hover:-translate-y-1 transition-transform relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent pointer-events-none"></div>
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4 opacity-80 group-hover:opacity-100 transition-opacity">account_balance</span>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">45</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Partner Universities</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-lg shadow-sm flex flex-col items-center justify-center text-center group hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4 opacity-80 group-hover:opacity-100 transition-opacity">domain</span>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">120</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Gov Agencies</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-low border-b border-outline-variant overflow-hidden">
+<div class="max-w-6xl mx-auto text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Streamlined Placement Flow</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">A transparent, five-step journey from application to official certification, designed for maximum clarity and efficiency.</p>
+</div>
+<div class="relative max-w-5xl mx-auto">
+<!-- Connecting Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant -translate-y-1/2 z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-md relative z-10">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center mb-4 group-hover:border-secondary group-hover:bg-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">app_registration</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Registration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Create profile &amp; upload docs</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center mb-4 group-hover:border-secondary group-hover:bg-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">assignment_ind</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Placement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Matching with agencies</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-secondary border-2 border-secondary flex items-center justify-center mb-4 shadow-md ring-4 ring-secondary/20">
+<span class="material-symbols-outlined text-on-secondary material-symbols-fill">play_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-secondary mb-1">Execution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active internship period</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center mb-4 group-hover:border-secondary group-hover:bg-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">rate_review</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Evaluation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Performance assessment</p>
+</div>
+<!-- Step 5 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center mb-4 group-hover:border-secondary group-hover:bg-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">workspace_premium</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Certification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Issue official credentials</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Verification Module -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface border-b border-outline-variant flex justify-center">
+<div class="w-full max-w-3xl bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_10px_15px_-3px_rgba(15,23,42,0.1)] p-lg flex flex-col md:flex-row items-center gap-lg">
+<div class="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary mb-2">
+<span class="material-symbols-outlined text-[28px]">verified_user</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Verify e-Certificate</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter a valid 12-digit SIMMAGANG Certificate ID to authenticate alumni records securely.</p>
+</div>
+<div class="w-full md:w-1/2 flex flex-col gap-4">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">qr_code</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded font-code text-code text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none" placeholder="Enter Certificate ID" type="text">
+</div>
+<button class="w-full bg-secondary text-on-secondary font-title-md text-title-md py-3 rounded hover:bg-secondary/90 transition-colors shadow-sm flex justify-center items-center gap-2">
+                        Verify Now
+                        <span class="material-symbols-outlined" style="font-size: 18px;">search</span>
+</button>
+<p class="font-label-md text-label-md text-on-surface-variant text-center mt-2">Protected by GovAuth Core</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-margin-desktop border-t border-outline-variant bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-md text-primary">
+<div class="flex flex-col items-center md:items-start gap-2 opacity-80 hover:opacity-100 transition-opacity">
+<div class="font-title-lg text-title-lg font-bold text-on-surface">SIMMAGANG</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 SIMMAGANG Government Internship Management</p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</body></html>

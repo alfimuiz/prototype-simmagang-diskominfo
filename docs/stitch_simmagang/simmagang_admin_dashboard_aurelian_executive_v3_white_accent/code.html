@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin Dashboard - Talent Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#b4b2b2",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-container": "#454544",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#c6c6c7",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary": "#2f3131",
+                        "outline": "#99907c",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#241a00",
+                        "primary-container": "#d4af37",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#d0cdcd",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["\"Source Serif 4\""],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.surface'); color: theme('colors.on-surface'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .filled-icon { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for a premium feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface-container'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface border-r border-outline-variant py-8 z-50">
+<div class="px-6 mb-12">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary tracking-tight">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1 uppercase tracking-widest">Elite Oversight</p>
+</div>
+<div class="px-4 mb-8">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary-fixed py-3 px-4 rounded-DEFAULT font-label-md text-label-md hover:bg-primary-fixed transition-colors shadow-[0_4px_20px_rgba(242,202,80,0.1)]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Generate Report
+            </button>
+</div>
+<ul class="flex-1 flex flex-col gap-2">
+<!-- Overview -->
+<li>
+<a class="flex items-center gap-3 py-3 text-on-surface dark:text-on-surface border-l-2 border-primary pl-4 font-bold bg-surface-container-low transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-[24px] filled-icon group-hover:scale-95 duration-150">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+</li>
+<!-- Analytics -->
+<li>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant dark:text-on-surface-variant pl-4 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-95 duration-150">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+<!-- Logistics -->
+<li>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant dark:text-on-surface-variant pl-4 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-95 duration-150">inventory_2</span>
+<span class="font-label-md text-label-md">Logistics</span>
+</a>
+</li>
+<!-- Security -->
+<li>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant dark:text-on-surface-variant pl-4 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-95 duration-150">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+</li>
+<!-- Settings -->
+<li>
+<a class="flex items-center gap-3 py-3 text-on-surface-variant dark:text-on-surface-variant pl-4 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-95 duration-150">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-8 border-t border-outline-variant mx-4">
+<ul class="flex flex-col gap-2">
+<li>
+<a class="flex items-center gap-3 py-2 text-on-surface-variant dark:text-on-surface-variant pl-2 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-95 duration-150">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-2 text-error dark:text-error pl-2 hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150 group rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-95 duration-150">logout</span>
+<span class="font-label-sm text-label-sm">Sign Out</span>
+</a>
+</li>
+</ul>
+<div class="mt-6 flex items-center gap-3 px-2">
+<img alt="Executive Admin Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A striking portrait of an executive admin professional in a dimly lit, modern office setting. High-contrast lighting highlights their confident posture. Professional attire. Deep blacks and pristine whites with subtle gold accents in the background. Minimalist aesthetic, evocative of elite corporate authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxDBS97-k3JSLhexTmwW2BRDq4PEIU0qw3EuuEpD8EKxpatj6hRLdeUqhorRj_Lb16P4NUQjB3R8n1XJTbWuEQNqa0NXhfTyeB97h8aHFDmQ2QTHPBFYWktdgaI3dqvhH6D1O92oQiWwdWp_o23sjllCTxq4XEPkWyyeHNKvQ3Cn-DjijHYrN3Y3lLT0wbwZob0RTaLOXREe1RM43HkBjF25R53j_VCGYAH_LBdOlVb5auR5jc0eNJQg1FtaS0XRuVFG31uxWUjQU">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Admin</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Chief Executive</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 w-full flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 flex justify-between items-center px-4 md:px-margin-desktop transition-all">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface hidden sm:block">SIMMAGANG Admin</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="relative hidden lg:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md rounded-DEFAULT py-2 pl-10 pr-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-on-surface-variant" placeholder="Search resources..." type="text">
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 mt-16 p-4 md:p-margin-desktop max-w-[1440px] mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-12">
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">Talent Management</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Executive overview of top performers, internship pipelines, and strategic skill distribution across the organization.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-min">
+<!-- Top Performers List (Spans 8 cols) -->
+<section class="md:col-span-8 bg-[#1A1A1A] border border-[#e5e2e1] rounded-lg p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-primary">stars</span>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">military_tech</span>
+                            Elite Performers
+                        </h2>
+<div class="flex flex-col gap-4">
+<!-- Performer 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container border border-outline-variant hover:border-primary transition-colors rounded-DEFAULT group cursor-pointer relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-DEFAULT opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A striking portrait of a high-performing corporate operative in a dimly lit, modern office setting. High-contrast lighting highlights their confident posture. Professional attire. Deep blacks and pristine whites with subtle gold accents in the background. Minimalist aesthetic, evocative of elite corporate authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlEP1rw0zmQp__Vdy9h_sBEtMRmjOTmr7RFiX2stPmijPKJb-FF4P8XtV9Drxfbj0UYjkFx_U5uWn9El5FjqvVUDi44L_17t4z7_My50OsMZgxkRFomaNse-D-m-eXkXI9Uo-Lg-LukzyTI1W7DY9opNLdk24ikE_pILVgOvp-lCDTx0wKN61qFUk4AGGknb7ej1lqGOcu9dXZov4P4boDEQzXMqMiIB0o8PbSPA92hgLvHwoUysqmHpLVjdQKuZZJQl8z5SpvrCc">
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Elena Rostova</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Strategic Operations Lead</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">99.8%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Efficiency Rating</p>
+</div>
+</div>
+<!-- Performer 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container border border-outline-variant hover:border-primary transition-colors rounded-DEFAULT group cursor-pointer relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-DEFAULT opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A striking portrait of an intelligence analyst in a dimly lit, modern operations center. High-contrast lighting highlights their focused expression. Professional dark attire. Deep blacks and pristine whites with subtle gold accents in the background. Minimalist aesthetic, evocative of elite corporate authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWaR-dpE-DhhY36OSSvxyw_MvgZI6vl40VWoAyv09M65GdM9hk2P0JZGarCrw7IQkdMymxNcXJpmcAgkAKV1YsmpRnYRCBsaoHK8UL6aDZ9U_t4ADoIUtgF5NvLMHW9L7d5koJFvo4bmS4ZEtM_tSTjqHwaB_h2OU6HsuRTtmr8b0Ml08gXm4Z7TRjFwSrr8foeHzuzZTLFEkwlmUpy8tbA1UCQtnSQakgZ4AvMm4F9rXYO1M71zBEyF2lZq2yNIJlXSNH80-7fmQ">
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Marcus Thorne</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Analyst</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">98.5%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Efficiency Rating</p>
+</div>
+</div>
+<button class="mt-2 text-primary font-label-sm text-label-sm hover:underline self-start flex items-center gap-1">
+                                View Full Roster <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Skill Distribution Chart (Spans 4 cols) -->
+<section class="md:col-span-4 bg-[#1A1A1A] border border-[#e5e2e1] rounded-lg p-6 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">donut_large</span>
+                        Skill Allocation
+                    </h2>
+<div class="flex-1 flex flex-col justify-center items-center relative min-h-[200px]">
+<!-- Faux Donut Chart using Tailwind borders/radii -->
+<div class="w-48 h-48 rounded-full border-[16px] border-surface-container relative flex items-center justify-center">
+<!-- Segments (Simulated with absolute positioning for simplicity in HTML-only) -->
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-transparent border-t-primary border-r-primary transform rotate-45"></div>
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-transparent border-b-inverse-surface border-l-inverse-surface transform rotate-12 opacity-80"></div>
+<div class="text-center">
+<p class="font-headline-lg text-headline-lg text-on-surface">342</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active Operatives</p>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Cyber Security</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">45%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-inverse-surface"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Field Logistics</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Data Science</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">25%</span>
+</div>
+</div>
+</section>
+<!-- Internship Pipeline (Spans 12 cols) -->
+<section class="md:col-span-12 bg-[#1A1A1A] border border-[#e5e2e1] rounded-lg p-6 mt-6">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">school</span>
+                                Shadow Intern Pipeline
+                            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Tracking cohort progression through clearance levels.</p>
+</div>
+<button class="bg-transparent border border-inverse-surface text-on-surface hover:bg-inverse-surface hover:text-surface transition-colors py-2 px-4 rounded-DEFAULT font-label-md text-label-md">
+                            Manage Cohorts
+                        </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stage 1 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-DEFAULT">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Recruitment</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold">STAGE 1</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary mb-1">1,204</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Candidates Screened</p>
+</div>
+<!-- Stage 2 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-DEFAULT">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Assessment</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold">STAGE 2</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary mb-1">452</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">In Testing Phase</p>
+</div>
+<!-- Stage 3 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-DEFAULT relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full h-1 bg-outline-variant">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+<div class="flex justify-between items-center mb-4 relative z-10">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Clearance</span>
+<span class="bg-primary/10 text-primary border border-primary/30 px-2 py-1 rounded text-[10px] font-bold">STAGE 3</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1 relative z-10">86</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant relative z-10">Pending Approval</p>
+</div>
+<!-- Stage 4 -->
+<div class="bg-surface-container border border-primary p-4 rounded-DEFAULT shadow-[0_0_15px_rgba(242,202,80,0.05)]">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Induction</span>
+<span class="bg-primary text-surface px-2 py-1 rounded text-[10px] font-bold">STAGE 4</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary mb-1">24</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ready for Deployment</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

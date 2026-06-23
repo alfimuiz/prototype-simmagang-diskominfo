@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Dosen Pembimbing Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "tertiary-container": "#191c1e",
+                "outline-variant": "#c6c6cd",
+                "surface-container": "#e5eeff",
+                "surface-bright": "#f8f9ff",
+                "secondary-fixed": "#dbe1ff",
+                "on-error": "#ffffff",
+                "inverse-surface": "#213145",
+                "surface-tint": "#565e74",
+                "secondary-fixed-dim": "#b4c5ff",
+                "surface-container-highest": "#d3e4fe",
+                "on-surface": "#0b1c30",
+                "inverse-on-surface": "#eaf1ff",
+                "on-surface-variant": "#45464d",
+                "surface": "#f8f9ff",
+                "primary-container": "#131b2e",
+                "tertiary-fixed": "#e0e3e5",
+                "secondary": "#0051d5",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-dim": "#cbdbf5",
+                "on-primary-container": "#7c839b",
+                "on-background": "#0b1c30",
+                "on-secondary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed-variant": "#003ea8",
+                "outline": "#76777d",
+                "on-secondary-fixed": "#00174b",
+                "on-tertiary": "#ffffff",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "surface-container-high": "#dce9ff",
+                "secondary-container": "#316bf3",
+                "primary-fixed": "#dae2fd",
+                "tertiary": "#000000",
+                "error": "#ba1a1a",
+                "surface-variant": "#d3e4fe",
+                "on-error-container": "#93000a",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary-fixed": "#191c1e",
+                "background": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "on-primary-fixed": "#131b2e",
+                "primary": "#000000",
+                "primary-fixed-dim": "#bec6e0",
+                "on-tertiary-container": "#818486",
+                "inverse-primary": "#bec6e0",
+                "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-mobile": "16px",
+                "container-max": "1440px",
+                "gutter": "24px",
+                "margin-desktop": "32px",
+                "base": "8px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Public Sans"
+                ],
+                "label-md": [
+                        "Public Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Public Sans"
+                ],
+                "headline-lg": [
+                        "Public Sans"
+                ],
+                "headline-sm": [
+                        "Public Sans"
+                ],
+                "label-sm": [
+                        "Public Sans"
+                ],
+                "body-md": [
+                        "Public Sans"
+                ],
+                "headline-md": [
+                        "Public Sans"
+                ],
+                "body-sm": [
+                        "Public Sans"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-sm": [
+                        "20px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- Mobile Top Navigation -->
+<nav class="md:hidden flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-3">
+<button class="text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">SIMMAGANG</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-all duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a middle-aged academic supervisor with glasses, smiling warmly. Shot in a bright, modern office environment with soft, natural lighting. The overall aesthetic is corporate, trustworthy, and clean, fitting a government or academic platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzKwJho8DNBlJ5xwFLQmQHIc906uU20PxTvFvbdho6tHAr9kld592OPdfHr7YldUQr6ztRtI9MnpwYRGzr81odkZcAFwToUbltS5bt30K3Kck_zH3wpQxCSv15PpllSX5rciADzGWqCayVt1yF_oni6-iGWGX-_zuoqvjP5Zkw6NRrwVGDmbCYDF2hMiKVdCGq29KqoJvo5Jlvt_J4lvZnIzdi8r9SVJSZBAydnUdIJ5mX_iImFFzEr2acR0MZGipR5AmvhiSw2gs"/>
+</div>
+</nav>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-full overflow-y-auto bg-primary-container text-on-primary fixed left-0 top-0 w-[280px] border-r border-outline-variant z-50">
+<div class="p-6 flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-white">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-primary-container">Gov Internship Portal</p>
+</div>
+</div>
+<div class="px-6 pb-6">
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-3 rounded hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200">
+                New Application
+            </button>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary opacity-100 scale-100 font-label-md text-label-md rounded-r" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">group</span>
+                Mahasiswa Bimbingan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">work_history</span>
+                Review Laporan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">grading</span>
+                Penilaian
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">notifications</span>
+                Notifikasi
+            </a>
+</nav>
+<div class="p-4 mt-auto space-y-1 border-t border-on-primary-fixed-variant">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant transition-colors duration-200 font-label-md text-label-md rounded" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-[280px] p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Header -->
+<header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Selamat Datang, Dr. Budi Santoso</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Dosen Pembimbing Dashboard - Semester Ganjil 2024/2025</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-2 rounded-lg border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant w-48 md:w-64" placeholder="Cari mahasiswa atau laporan..." type="text"/>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Stats Overview -->
+<div class="md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-4">
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total Bimbingan</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">12 Mahasiswa</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Laporan Pending</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">5 Dokumen</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grading</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Perlu Dinilai</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">3 Mahasiswa</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pesan Baru</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">8 Pesan</p>
+</div>
+</div>
+</div>
+<!-- Current Supervised Students -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded border border-outline-variant flex flex-col h-full">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mahasiswa Bimbingan Aktif</h3>
+<button class="text-secondary font-label-sm text-label-sm hover:underline">Lihat Semua</button>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container font-label-md text-label-md text-on-surface-variant">
+<tr>
+<th class="p-4 font-normal">Nama / NIM</th>
+<th class="p-4 font-normal">Instansi</th>
+<th class="p-4 font-normal">Progress Magang</th>
+<th class="p-4 font-normal">Status Laporan</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="p-4">
+<div class="font-medium">Andi Pratama</div>
+<div class="text-on-surface-variant text-xs mt-1">190203014</div>
+</td>
+<td class="p-4">Kementerian Keuangan</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 80%"></div>
+</div>
+<span class="text-xs">80%</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed text-xs font-medium">Disetujui</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="p-4">
+<div class="font-medium">Siti Aminah</div>
+<div class="text-on-surface-variant text-xs mt-1">190203022</div>
+</td>
+<td class="p-4">Bappenas</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-xs">45%</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-error-container text-on-error-container text-xs font-medium">Revisi</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="p-4">
+<div class="font-medium">Budi Gunawan</div>
+<div class="text-on-surface-variant text-xs mt-1">190203045</div>
+</td>
+<td class="p-4">Dinas Pendidikan DKI</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 95%"></div>
+</div>
+<span class="text-xs">95%</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-xs font-medium">Menunggu Review</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Review Queue & Quick Assessment -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Review Queue -->
+<div class="bg-surface-container-lowest rounded border border-outline-variant flex-1">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Antrean Laporan Mingguan</h3>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex items-start gap-3 p-3 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors duration-150 cursor-pointer">
+<div class="w-8 h-8 rounded bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Minggu 8 - Budi Gunawan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Analisis Data Sektoral...</p>
+<p class="text-xs text-error mt-1">Pending: 3 Hari</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<div class="flex items-start gap-3 p-3 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors duration-150 cursor-pointer">
+<div class="w-8 h-8 rounded bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Minggu 4 - Siti Aminah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Revisi Laporan Pendahuluan</p>
+<p class="text-xs text-on-surface-variant mt-1">Baru saja diunggah</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full bg-transparent border border-outline-variant text-on-surface font-label-md text-label-md py-2 rounded hover:bg-surface-container transition-colors duration-200">
+                            Buka Semua Review
+                        </button>
+</div>
+</div>
+<!-- Quick Assessment Widget -->
+<div class="bg-primary-container text-on-primary rounded p-6 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-white">Penilaian Akhir Cepat</h3>
+<span class="material-symbols-outlined text-inverse-primary">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-container mb-4">Ada 3 mahasiswa yang telah menyelesaikan magang dan siap untuk dinilai.</p>
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-2 rounded hover:bg-secondary-container transition-colors duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit_document</span>
+                        Mulai Penilaian
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

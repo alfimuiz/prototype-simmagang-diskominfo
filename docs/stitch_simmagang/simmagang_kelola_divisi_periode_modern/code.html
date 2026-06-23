@@ -1,0 +1,471 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Manage Divisions &amp; Periods</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c6c6cd",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary": "#006a61",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-fixed": "#00201d",
+                      "on-primary-container": "#7c839b",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-surface-variant": "#45464d",
+                      "secondary-container": "#86f2e4",
+                      "primary-container": "#131b2e",
+                      "on-secondary-fixed-variant": "#005049",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#cbdbf5",
+                      "surface": "#f8f9ff",
+                      "primary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#76777d",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "primary": "#000000",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary": "#000000",
+                      "on-surface": "#0b1c30",
+                      "tertiary-container": "#07006c",
+                      "on-background": "#0b1c30",
+                      "surface-tint": "#565e74",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-variant": "#d3e4fe",
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#89f5e7",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#bec6e0",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#006f66",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-tertiary-fixed": "#07006c",
+                      "surface-container": "#e5eeff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#6bd8cb",
+                      "on-tertiary-container": "#7073ff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "gutter": "24px",
+                      "lg": "48px",
+                      "xs": "4px",
+                      "xl": "80px",
+                      "margin-desktop": "40px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "title-lg": [
+                              "Public Sans"
+                      ],
+                      "headline-lg": [
+                              "Public Sans"
+                      ],
+                      "code": [
+                              "monospace"
+                      ],
+                      "label-md": [
+                              "Public Sans"
+                      ],
+                      "headline-md": [
+                              "Public Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "title-md": [
+                              "Public Sans"
+                      ],
+                      "display-lg": [
+                              "Public Sans"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-highest shadow-md flex flex-col py-xl shadow-md z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Admin Portal</p>
+</div>
+<div class="px-lg mb-md">
+<button class="w-full bg-[#0D9488] hover:bg-[#0f766e] text-white font-title-md text-title-md py-sm px-md rounded-lg transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">add</span>
+                Post Internship
+            </button>
+</div>
+<ul class="flex flex-col gap-xs flex-grow">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-on-secondary-fixed-variant border-l-4 border-secondary rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+</ul>
+<ul class="flex flex-col gap-xs mt-auto">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 p-margin-desktop bg-surface min-h-screen">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-lg border-b border-[#E2E8F0] pb-sm">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Manage Divisions &amp; Periods</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Configure organizational structure and internship cohorts.</p>
+</div>
+<div class="flex gap-md">
+<button class="bg-transparent border border-[#6366F1] text-[#6366F1] hover:bg-[#6366F1] hover:text-white font-title-md text-title-md py-sm px-md rounded-lg transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined">calendar_month</span>
+                    New Period
+                </button>
+<button class="bg-[#0D9488] hover:bg-[#0f766e] text-white font-title-md text-title-md py-sm px-md rounded-lg transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined">domain_add</span>
+                    New Division
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Periods Management Panel (Left - 4 columns) -->
+<section class="col-span-12 xl:col-span-4 bg-white rounded-xl shadow-sm border border-[#E2E8F0] p-md flex flex-col gap-md">
+<div class="flex justify-between items-center border-b border-[#F1F5F9] pb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Active Periods</h3>
+<button class="text-[#0D9488] hover:text-[#0f766e]"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Period Card 1 -->
+<div class="bg-surface-container-low rounded-lg p-sm border-l-4 border-[#0D9488] flex justify-between items-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Batch 1 - 2024</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Jan 15 - Jun 30, 2024</p>
+</div>
+<span class="bg-[#e6f4ea] text-[#137333] font-label-md text-label-md px-sm py-xs rounded-full">Active</span>
+</div>
+<!-- Period Card 2 -->
+<div class="bg-surface rounded-lg p-sm border border-[#E2E8F0] flex justify-between items-center cursor-pointer hover:bg-surface-container-low transition-colors opacity-80">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Summer Batch 2024</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Jul 01 - Sep 30, 2024</p>
+</div>
+<span class="bg-[#fef7e0] text-[#b06000] font-label-md text-label-md px-sm py-xs rounded-full">Upcoming</span>
+</div>
+<!-- Period Card 3 (Archived) -->
+<div class="bg-surface-container-lowest rounded-lg p-sm border border-[#E2E8F0] flex justify-between items-center cursor-pointer hover:bg-surface-container-low transition-colors opacity-60">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Batch 2 - 2023</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Jul 15 - Dec 20, 2023</p>
+</div>
+<span class="bg-[#f1f3f4] text-[#5f6368] font-label-md text-label-md px-sm py-xs rounded-full">Archived</span>
+</div>
+</div>
+<button class="mt-auto w-full border border-[#CBD5E1] text-on-surface-variant hover:bg-[#F8FAFC] font-title-md text-title-md py-sm rounded-lg transition-colors">
+                    View All Periods
+                </button>
+</section>
+<!-- Divisions Management Panel (Right - 8 columns) -->
+<section class="col-span-12 xl:col-span-8 bg-white rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden flex flex-col">
+<div class="p-md border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
+<h3 class="font-title-lg text-title-lg text-on-surface">Divisions Capacity</h3>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-[40px] pr-sm py-xs rounded-lg border border-[#CBD5E1] focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/20 outline-none font-body-sm text-body-sm bg-white" placeholder="Search divisions..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F1F5F9] border-b border-[#E2E8F0]">
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase">Division Name</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase">Status</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase">Mentors</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase">Intern Capacity</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F1F5F9]">
+<!-- Row 1 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-[#eff4ff] flex items-center justify-center text-[#6366F1]">
+<span class="material-symbols-outlined">computer</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Information Technology</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">HQ - Jakarta</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="bg-[#e6f4ea] text-[#137333] font-label-md text-label-md px-sm py-xs rounded-full">Active</span>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-xs">
+<span class="font-title-md text-title-md text-on-surface">8</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">person</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<span class="font-title-md text-title-md text-on-surface">15 / 24</span>
+<span class="font-label-md text-label-md text-[#0D9488]">62%</span>
+</div>
+<div class="w-full bg-[#E2E8F0] rounded-full h-1.5">
+<div class="bg-[#0D9488] h-1.5 rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="text-on-surface-variant hover:text-[#6366F1] transition-colors p-xs rounded-full hover:bg-[#F1F5F9]">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-[#e6f4ea] flex items-center justify-center text-[#137333]">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Public Relations</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Branch - Bandung</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="bg-[#e6f4ea] text-[#137333] font-label-md text-label-md px-sm py-xs rounded-full">Active</span>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-xs">
+<span class="font-title-md text-title-md text-on-surface">4</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">person</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<span class="font-title-md text-title-md text-on-surface">12 / 12</span>
+<span class="font-label-md text-label-md text-[#b06000]">100%</span>
+</div>
+<div class="w-full bg-[#E2E8F0] rounded-full h-1.5">
+<div class="bg-[#fbbc04] h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="text-on-surface-variant hover:text-[#6366F1] transition-colors p-xs rounded-full hover:bg-[#F1F5F9]">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-[#fce8e6] flex items-center justify-center text-[#c5221f]">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Finance &amp; Accounting</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">HQ - Jakarta</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="bg-[#f1f3f4] text-[#5f6368] font-label-md text-label-md px-sm py-xs rounded-full">Archived</span>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="font-title-md text-title-md">0</span>
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex flex-col gap-xs opacity-50">
+<div class="flex justify-between items-center">
+<span class="font-title-md text-title-md text-on-surface">0 / 0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">0%</span>
+</div>
+<div class="w-full bg-[#E2E8F0] rounded-full h-1.5">
+<div class="bg-[#CBD5E1] h-1.5 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="text-on-surface-variant hover:text-[#6366F1] transition-colors p-xs rounded-full hover:bg-[#F1F5F9]">
+<span class="material-symbols-outlined">restore</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>

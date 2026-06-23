@@ -1,0 +1,417 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-primary": "#abc7ff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#002d62",
+                        "outline-variant": "#c4c6d1",
+                        "outline": "#747781",
+                        "tertiary-container": "#20303e",
+                        "primary": "#00193c",
+                        "on-secondary-fixed": "#001a40",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed-variant": "#004491",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#24467c",
+                        "surface-container": "#edeeef",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary": "#0b1b28",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-secondary-container": "#003370",
+                        "secondary": "#115cb9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#acc7ff",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#659dfe",
+                        "on-tertiary-container": "#8898a8",
+                        "background": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7796d1",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d4e4f6",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#43474f",
+                        "on-surface": "#191c1d"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px", // Forced to 0 for strict corporate feel per guidelines
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "48px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "display-lg-mobile": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "label-sm": ["Public Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        .table-row-zebra:nth-child(even) { background-color: #f3f4f5; }
+        .card-shadow-hover:hover { box-shadow: 0px 4px 12px rgba(0, 45, 98, 0.08); }
+        
+        /* Custom Chart Bars Animation */
+        @keyframes growUp {
+            from { height: 0; }
+            to { height: var(--target-height); }
+        }
+        .chart-bar {
+            animation: growUp 1s ease-out forwards;
+            transform-origin: bottom;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="w-64 h-screen fixed left-0 top-0 bg-surface flex flex-col h-full border-r border-primary z-20">
+<!-- Header -->
+<div class="p-stack-md border-b border-outline-variant flex items-center gap-unit">
+<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-display-lg font-bold text-headline-sm">S</div>
+<div>
+<h1 class="font-display text-headline-md font-extrabold text-primary m-0 p-0 leading-tight">SIMMAGANG</h1>
+<span class="font-body-sm text-label-sm text-on-surface-variant">Admin Console</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-stack-md flex flex-col gap-unit">
+<a class="flex items-center gap-stack-sm px-gutter py-unit bg-primary text-on-primary font-bold active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-sm px-gutter py-unit text-on-surface hover:bg-surface-container-high transition-all active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md">Interns</span>
+</a>
+<a class="flex items-center gap-stack-sm px-gutter py-unit text-on-surface hover:bg-surface-container-high transition-all active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+<span class="font-label-md">Companies</span>
+</a>
+<a class="flex items-center gap-stack-sm px-gutter py-unit text-on-surface hover:bg-surface-container-high transition-all active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md">Applications</span>
+</a>
+<a class="flex items-center gap-stack-sm px-gutter py-unit text-on-surface hover:bg-surface-container-high transition-all active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-stack-sm px-gutter py-unit text-on-surface hover:bg-surface-container-high transition-all active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="p-stack-md border-t border-outline-variant flex flex-col gap-stack-md">
+<button class="w-full bg-secondary text-on-secondary font-label-md py-stack-sm uppercase tracking-wider border-none cursor-pointer hover:opacity-90 transition-opacity">
+                Export Data
+            </button>
+<div class="flex flex-col gap-unit">
+<a class="flex items-center gap-stack-sm px-stack-sm py-unit text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-label-md" data-icon="contact_support">contact_support</span>
+<span class="font-label-sm">Support</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-sm py-unit text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-label-md" data-icon="logout">logout</span>
+<span class="font-label-sm">Logout</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar (Shared Component) -->
+<header class="w-full h-16 bg-surface flex justify-between items-center px-margin-desktop ml-auto border-b border-primary z-10 shrink-0">
+<!-- Search Bar Left -->
+<div class="flex items-center w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors outline-none rounded-none placeholder:text-outline-variant" placeholder="Search interns, companies, or IDs..." type="text">
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-gutter">
+<div class="flex gap-stack-sm">
+<button class="p-2 text-primary hover:bg-surface-container transition-colors rounded-none border-none bg-transparent cursor-pointer relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-primary hover:bg-surface-container transition-colors rounded-none border-none bg-transparent cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-stack-sm cursor-pointer hover:bg-surface-container p-1 pr-3 transition-colors">
+<div class="w-8 h-8 bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm border border-primary">
+                        AD
+                    </div>
+<span class="font-label-md text-primary">Profile Settings</span>
+<span class="material-symbols-outlined text-label-md text-outline" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-margin-desktop">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-stack-lg border-b border-outline-variant pb-stack-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary m-0">System Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time metrics for government internship placements.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 border-2 border-primary text-primary font-label-md uppercase bg-transparent hover:bg-surface-container transition-colors cursor-pointer">
+                        Generate Report
+                    </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary font-label-md uppercase border-none hover:bg-on-secondary-fixed-variant transition-colors cursor-pointer flex items-center gap-2">
+<span class="material-symbols-outlined text-label-md" data-icon="add">add</span> New Placement
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- KPIs (Spanning Top Row) -->
+<div class="col-span-12 grid grid-cols-3 gap-gutter">
+<!-- KPI 1 -->
+<div class="bg-surface border border-outline-variant p-gutter card-shadow-hover transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary-container opacity-10 group-hover:scale-150 transition-transform origin-top-right"></div>
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Total Interns</h3>
+<span class="material-symbols-outlined text-primary" data-icon="school">school</span>
+</div>
+<div class="flex items-end gap-stack-sm">
+<span class="font-display-lg text-display-lg text-primary">12,450</span>
+<span class="font-label-sm text-secondary bg-secondary-fixed px-2 py-1 mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-label-sm" data-icon="trending_up">trending_up</span> +4.2%
+                            </span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-stack-md relative">
+<div class="absolute top-0 left-0 h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface border border-outline-variant p-gutter card-shadow-hover transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-secondary-container opacity-10 group-hover:scale-150 transition-transform origin-top-right"></div>
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Active Placements</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="work">work</span>
+</div>
+<div class="flex items-end gap-stack-sm">
+<span class="font-display-lg text-display-lg text-primary">8,920</span>
+<span class="font-label-sm text-secondary bg-secondary-fixed px-2 py-1 mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-label-sm" data-icon="trending_up">trending_up</span> +1.8%
+                            </span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-stack-md relative">
+<div class="absolute top-0 left-0 h-full bg-secondary w-[72%]"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface border border-outline-variant p-gutter card-shadow-hover transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-error-container opacity-20 group-hover:scale-150 transition-transform origin-top-right"></div>
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Pending Reports</h3>
+<span class="material-symbols-outlined text-error" data-icon="assignment_late">assignment_late</span>
+</div>
+<div class="flex items-end gap-stack-sm">
+<span class="font-display-lg text-display-lg text-primary">342</span>
+<span class="font-label-sm text-error bg-error-container px-2 py-1 mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-label-sm" data-icon="warning">warning</span> Requires Action
+                            </span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-stack-md relative">
+<div class="absolute top-0 left-0 h-full bg-error w-[15%]"></div>
+</div>
+</div>
+</div>
+<!-- Main Content Row -->
+<!-- Chart Area -->
+<div class="col-span-7 bg-surface border border-outline-variant flex flex-col card-shadow-hover transition-shadow h-[400px]">
+<div class="p-stack-md border-b border-surface-container-high flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-primary">Departmental Distribution</h3>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer border-none bg-transparent" data-icon="more_vert">more_vert</button>
+</div>
+<div class="p-gutter flex-1 flex items-end justify-between gap-2 relative">
+<!-- Y-Axis Labels -->
+<div class="absolute left-gutter top-gutter bottom-gutter flex flex-col justify-between text-label-sm text-outline-variant font-label-sm">
+<span>4k</span>
+<span>3k</span>
+<span>2k</span>
+<span>1k</span>
+<span>0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute left-[40px] right-gutter top-gutter bottom-gutter flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-surface-container-highest"></div>
+<div class="w-full border-t border-surface-container-highest"></div>
+<div class="w-full border-t border-surface-container-highest"></div>
+<div class="w-full border-t border-surface-container-highest"></div>
+<div class="w-full border-t border-primary"></div>
+</div>
+<!-- Bars (plceholder data) -->
+<div class="flex-1 flex justify-around items-end h-[85%] z-10 ml-[30px] pt-4">
+<div class="flex flex-col items-center w-12 group cursor-pointer">
+<div class="w-full bg-primary chart-bar relative hover:bg-secondary transition-colors" style="--target-height: 85%;">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-label-sm px-2 py-1 pointer-events-none transition-opacity whitespace-nowrap">3,420</div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 truncate w-full text-center">Defense</span>
+</div>
+<div class="flex flex-col items-center w-12 group cursor-pointer">
+<div class="w-full bg-primary-container chart-bar relative hover:bg-secondary transition-colors" style="--target-height: 65%;">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-label-sm px-2 py-1 pointer-events-none transition-opacity whitespace-nowrap">2,600</div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 truncate w-full text-center">Health</span>
+</div>
+<div class="flex flex-col items-center w-12 group cursor-pointer">
+<div class="w-full bg-surface-tint chart-bar relative hover:bg-secondary transition-colors" style="--target-height: 45%;">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-label-sm px-2 py-1 pointer-events-none transition-opacity whitespace-nowrap">1,800</div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 truncate w-full text-center">Energy</span>
+</div>
+<div class="flex flex-col items-center w-12 group cursor-pointer">
+<div class="w-full bg-outline chart-bar relative hover:bg-secondary transition-colors" style="--target-height: 30%;">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-label-sm px-2 py-1 pointer-events-none transition-opacity whitespace-nowrap">1,200</div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 truncate w-full text-center">Justice</span>
+</div>
+<div class="flex flex-col items-center w-12 group cursor-pointer">
+<div class="w-full bg-outline-variant chart-bar relative hover:bg-secondary transition-colors" style="--target-height: 15%;">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-label-sm px-2 py-1 pointer-events-none transition-opacity whitespace-nowrap">600</div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 truncate w-full text-center">Educ.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Logs Table -->
+<div class="col-span-5 bg-surface border border-outline-variant flex flex-col card-shadow-hover transition-shadow h-[400px]">
+<div class="p-stack-md border-b border-surface-container-high flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-primary">Recent System Logs</h3>
+<a class="font-label-sm text-secondary hover:underline uppercase tracking-wider" href="#">View All</a>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest sticky top-0 border-b border-outline-variant z-10">
+<tr>
+<th class="p-3 font-label-sm text-on-surface-variant uppercase tracking-wider">Event</th>
+<th class="p-3 font-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="p-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Time</th>
+</tr>
+</thead>
+<tbody class="font-body-sm">
+<tr class="table-row-zebra border-b border-surface-container">
+<td class="p-3">
+<div class="font-label-md text-primary truncate max-w-[180px]">Batch Import: Interns Q3</div>
+<div class="text-xs text-outline">User: SYS_ADMIN_01</div>
+</td>
+<td class="p-3">
+<span class="inline-block px-2 py-1 bg-[#e6f4ea] text-[#137333] font-label-sm border border-[#ceead6]">Success</span>
+</td>
+<td class="p-3 text-right text-on-surface-variant font-mono text-xs">10:42 AM</td>
+</tr>
+<tr class="table-row-zebra border-b border-surface-container">
+<td class="p-3">
+<div class="font-label-md text-primary truncate max-w-[180px]">Security Audit Report Gen</div>
+<div class="text-xs text-outline">Automated Task</div>
+</td>
+<td class="p-3">
+<span class="inline-block px-2 py-1 bg-[#e6f4ea] text-[#137333] font-label-sm border border-[#ceead6]">Success</span>
+</td>
+<td class="p-3 text-right text-on-surface-variant font-mono text-xs">09:00 AM</td>
+</tr>
+<tr class="table-row-zebra border-b border-surface-container">
+<td class="p-3">
+<div class="font-label-md text-primary truncate max-w-[180px]">API Sync: Dept of Energy</div>
+<div class="text-xs text-outline">Connection Timeout</div>
+</td>
+<td class="p-3">
+<span class="inline-block px-2 py-1 bg-error-container text-on-error-container font-label-sm border border-[#ffb4ab]">Failed</span>
+</td>
+<td class="p-3 text-right text-on-surface-variant font-mono text-xs">08:15 AM</td>
+</tr>
+<tr class="table-row-zebra border-b border-surface-container">
+<td class="p-3">
+<div class="font-label-md text-primary truncate max-w-[180px]">User Role Elevation</div>
+<div class="text-xs text-outline">Target: A. Miller</div>
+</td>
+<td class="p-3">
+<span class="inline-block px-2 py-1 bg-[#fef7e0] text-[#b06000] font-label-sm border border-[#fbe9a7]">Warning</span>
+</td>
+<td class="p-3 text-right text-on-surface-variant font-mono text-xs">Yesterday</td>
+</tr>
+<tr class="table-row-zebra">
+<td class="p-3">
+<div class="font-label-md text-primary truncate max-w-[180px]">System Backup</div>
+<div class="text-xs text-outline">Region: US-East</div>
+</td>
+<td class="p-3">
+<span class="inline-block px-2 py-1 bg-[#e6f4ea] text-[#137333] font-label-sm border border-[#ceead6]">Success</span>
+</td>
+<td class="p-3 text-right text-on-surface-variant font-mono text-xs">Yesterday</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer space -->
+<div class="mt-stack-lg pt-stack-md border-t border-outline-variant text-center text-label-sm text-outline">
+                SIMMAGANG Government Internship Portal © 2024. Official Use Only.
+            </div>
+</div>
+</main>
+</body></html>

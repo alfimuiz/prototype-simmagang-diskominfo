@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Laporan Akhir</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2d3133",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "surface-container": "#eceef0",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#54647a",
+                      "on-tertiary-fixed": "#360f00",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#d0e1fb",
+                      "on-background": "#191c1e",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary": "#505f76",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#43474f",
+                      "outline-variant": "#c4c6d1",
+                      "primary-container": "#002d62",
+                      "on-tertiary-fixed-variant": "#743417",
+                      "primary-fixed-dim": "#abc7ff",
+                      "surface-dim": "#d8dadc",
+                      "primary": "#00193c",
+                      "surface": "#f7f9fb",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-primary-fixed": "#001b3f",
+                      "on-primary-fixed-variant": "#24467c",
+                      "tertiary": "#330e00",
+                      "on-tertiary-container": "#d4815d",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#abc7ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-surface": "#191c1e",
+                      "tertiary-fixed-dim": "#ffb597",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary": "#ffffff",
+                      "background": "#f7f9fb",
+                      "surface-bright": "#f7f9fb",
+                      "tertiary-container": "#541d02",
+                      "on-primary-container": "#7796d1",
+                      "surface-tint": "#3e5e95",
+                      "tertiary-fixed": "#ffdbcd",
+                      "outline": "#747781",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "xl": "40px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Public Sans"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 bottom-0 w-64 flex flex-col border-r border-outline-variant dark:border-outline z-50 bg-surface-container dark:bg-inverse-surface">
+<div class="p-lg flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional, modern logo for a government or institutional application. The design is sleek, utilizing deep navy blues and crisp white accents. The logo is clean and minimalist, conveying authority and trust. The style is flat, vector-based, and highly legible, suitable for a light-mode dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5CaZoBfT0BzWJqSkcvRUKyD-s78wzZCiF_iMzwy8ywunEJVkeH0uibHp2a-_vgLJ2tunukViGI3f2KwtSmb23grGQx859nGy5_YT_m05zx1JlLiNsEv_APQYAdHVWohsDGlGcAdqx65yO_DwT5iSwlHFsg4Tt_zdtVj1jAvXxgI8sJuJnHrglQ0-DjdDdEScKn5sbktFsgZyS7elqabKtXNlPVFvHvnbkDMsmglRO9Y7s1YCbvEEmsCLWtouF7pLw31CS8WQJ1Jg"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary dark:text-primary-fixed-dim">SIMMAGANG</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Management System</p>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-body-md text-body-md font-medium py-sm px-md rounded-lg flex items-center justify-center gap-sm transition-colors duration-fast shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Application
+            </button>
+</div>
+<ul class="flex-1 px-md flex flex-col gap-unit">
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Interns
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">description</span>
+                    Applications
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">badge</span>
+                    Mentors
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+</li>
+</ul>
+<ul class="p-md border-t border-outline-variant flex flex-col gap-unit">
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help Center
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-on-surface-variant p-md hover:bg-surface-container-highest dark:hover:bg-on-secondary-fixed-variant transition-all duration-fast rounded-xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen w-full relative">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 z-40 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-sm">
+<div class="flex items-center gap-md w-full max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-full py-sm pl-xl pr-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-fast" placeholder="Search reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-sm transition-colors duration-fast cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-sm transition-colors duration-fast cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<button class="flex items-center gap-sm hover:bg-surface-container-high rounded-full p-unit pr-md transition-colors duration-fast cursor-pointer active:scale-95">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot avatar of a corporate supervisor. The lighting is bright and modern, set against a clean white background. The subject is wearing business casual attire, exuding confidence and approachability. The image is cropped in a tight circle, suitable for a dashboard navigation bar profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB136A5wDsFz2FYxRbvP6sltrag9RZW1DnJBeiRwA0wrIk09gKiJ_JzORksWGcHnljdG6w9w7yT8xeY8DLMtRwoblrc8nBPzv-0bkik5cjOPOk1oy4HEijla-35MGEax51_j6bNrFwVU9QR2xKi2Pp-f-gwuXZ3oMYT6mnZvFOmBro3Afn3P98UVSTNXvvlSB_HiHl9TPbyroZUY6sWlmUWFxPSV7Pb1EcpQO3Xt5mNvlTzJ5dYBMQar_Bgp66tLJbC6_2NSjUGkbs"/>
+<span class="font-label-caps text-label-caps text-on-surface font-semibold">Profile</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 px-gutter pb-xl flex-1 flex gap-gutter max-w-container-max mx-auto w-full">
+<!-- Left Column: Document Preview & Details -->
+<div class="flex-1 flex flex-col gap-gutter min-w-0">
+<!-- Header / Quick Review Toggle -->
+<div class="bg-surface rounded-xl border border-outline-variant p-lg flex items-center justify-between shadow-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Laporan Akhir: Implementasi Sistem Informasi</h2>
+<div class="flex items-center gap-md mt-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">person</span> Budi Santoso (19028374)
+                            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">business</span> Divisi IT Development
+                            </span>
+</div>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low p-sm rounded-lg border border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant mr-sm">Quick Review</span>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded transition-colors" title="Previous Report">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-data-mono text-data-mono text-on-surface">3 of 12</span>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded transition-colors" title="Next Report">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Document Preview Area (Glassmorphic) -->
+<div class="flex-1 bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col relative">
+<div class="bg-surface border-b border-outline-variant p-sm flex items-center justify-between">
+<div class="flex items-center gap-sm px-sm">
+<span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+<span class="font-label-caps text-label-caps text-on-surface">Laporan_Akhir_Budi_V2.pdf</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">zoom_out</span></button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">zoom_in</span></button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors border-l border-outline-variant pl-md ml-xs"><span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-highest p-lg overflow-auto flex justify-center items-start">
+<!-- Mock PDF Page -->
+<div class="bg-surface shadow-sm rounded border border-outline-variant w-[600px] h-[800px] p-xl relative">
+<!-- Skeleton content for PDF -->
+<div class="h-8 bg-surface-container-high rounded w-3/4 mb-xl"></div>
+<div class="h-4 bg-surface-container-high rounded w-full mb-md"></div>
+<div class="h-4 bg-surface-container-high rounded w-full mb-md"></div>
+<div class="h-4 bg-surface-container-high rounded w-5/6 mb-xl"></div>
+<div class="h-48 bg-surface-container-high rounded w-full mb-xl"></div>
+<div class="h-4 bg-surface-container-high rounded w-full mb-md"></div>
+<div class="h-4 bg-surface-container-high rounded w-2/3 mb-md"></div>
+<!-- Annotation overlay example -->
+<div class="absolute top-48 left-24 right-24 bg-error-container/20 border border-error rounded p-sm backdrop-blur-sm">
+<span class="absolute -top-3 -right-3 bg-error text-on-error w-6 h-6 rounded-full flex items-center justify-center font-label-caps text-[10px]">1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar (Status, Revisions, Comments) -->
+<div class="w-80 flex flex-col gap-gutter shrink-0">
+<!-- Status & Action Card -->
+<div class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Current Status</span>
+<div class="bg-[#FFF4E5] border border-[#FFB84D] text-[#B36B00] px-sm py-xs rounded flex items-center gap-xs">
+<div class="w-1 h-3 bg-[#FFB84D] rounded-full"></div>
+<span class="font-label-caps text-label-caps">Revision Required</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm py-sm rounded-lg transition-colors duration-fast shadow-sm">
+                            Approve Report
+                        </button>
+<button class="w-full bg-surface hover:bg-surface-container-low border border-outline text-on-surface font-body-sm text-body-sm py-sm rounded-lg transition-colors duration-fast">
+                            Request Revision
+                        </button>
+</div>
+</div>
+<!-- Revision History Bento -->
+<div class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex-1 flex flex-col min-h-0">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-md">Revision History</h3>
+<div class="flex-1 overflow-auto pr-sm relative">
+<!-- Timeline line -->
+<div class="absolute left-3 top-2 bottom-2 w-px bg-outline-variant"></div>
+<div class="flex flex-col gap-lg">
+<!-- Version 2 -->
+<div class="relative pl-lg">
+<div class="absolute left-[9px] top-1 w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
+<div class="flex justify-between items-start mb-xs">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Version 2 (Current)</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[11px]">Today, 10:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-sm">Uploaded revised Bab 3 based on feedback.</p>
+</div>
+<!-- Version 1 -->
+<div class="relative pl-lg">
+<div class="absolute left-[9px] top-1 w-2 h-2 rounded-full bg-outline ring-4 ring-surface"></div>
+<div class="flex justify-between items-start mb-xs">
+<span class="font-body-sm text-body-sm font-medium text-on-surface-variant">Version 1</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[11px]">Oct 24, 14:30 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-sm">Initial submission.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Feedback Thread -->
+<div class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex-[2] flex flex-col min-h-0">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-md flex items-center justify-between">
+                        Feedback Thread
+                        <span class="bg-surface-container-high px-xs py-[2px] rounded text-[10px] text-on-surface-variant">3 comments</span>
+</h3>
+<div class="flex-1 overflow-auto flex flex-col gap-md pr-sm mb-md">
+<!-- Comment 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<img class="w-5 h-5 rounded-full object-cover" data-alt="A tiny profile picture of a male supervisor. Professional lighting, white background, confident expression. Cropped tightly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmP1t4z-Uwy-nhPh1lfT-LFBvvsLtEZHCFrxc4cVIFdrihNPQIaaAZnzQ4XAViTeF6uw05eQFCU-5lsgsVWBYNehjTC2DH9macQZHUTTrDllPR83oM8lUDIMOlIYTEYUmEzef8K1O5c4FtR5oazEYOSgXYTPcs3Gb8iwOICDEz_83xYvHgW4KahzJVOhkSXtM_YC61rsbqXcDMLh7eZVE76hq-YfJXRmVWkwoWIrkrhUXGkTOTYanaN6p9JM0_cMKx5dtCq3hiJRg"/>
+<span class="font-label-caps text-[11px] text-on-surface">You</span>
+</div>
+<span class="font-data-mono text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface text-sm mb-sm">Tolong perbaiki format tabel di halaman 14 agar sesuai panduan.</p>
+<div class="flex items-center gap-xs bg-error-container/30 text-on-error-container w-fit px-xs py-[2px] rounded text-[10px] font-medium border border-error-container">
+<span class="material-symbols-outlined text-[12px]">location_on</span> Page 14
+                            </div>
+</div>
+<!-- Comment 2 Reply -->
+<div class="bg-[#F4F7FB] border border-primary-fixed-dim rounded-lg p-sm ml-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<div class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-[10px]">BS</div>
+<span class="font-label-caps text-[11px] text-on-surface">Budi Santoso</span>
+</div>
+<span class="font-data-mono text-[10px] text-on-surface-variant">Today</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface text-sm">Sudah diperbaiki pak di versi terbaru.</p>
+</div>
+</div>
+<!-- Input Area -->
+<div class="mt-auto relative">
+<textarea class="w-full bg-surface-container-low border border-outline-variant/30 text-on-surface font-body-sm text-body-sm rounded-lg p-sm pb-xl focus:outline-none focus:border-primary focus:bg-surface transition-all duration-fast resize-none min-h-[80px]" placeholder="Add a comment or feedback..."></textarea>
+<div class="absolute bottom-sm right-sm flex gap-xs">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded transition-colors" title="Attach pin to page">
+<span class="material-symbols-outlined text-sm">push_pin</span>
+</button>
+<button class="bg-primary hover:bg-primary-container text-on-primary p-xs rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

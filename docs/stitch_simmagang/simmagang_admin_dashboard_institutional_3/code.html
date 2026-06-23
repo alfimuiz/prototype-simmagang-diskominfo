@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#002d62",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#dad9df",
+                        "surface": "#faf9fe",
+                        "primary-fixed": "#d7e2ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747781",
+                        "primary": "#00193c",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c4c6d1",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-container-low": "#f4f3f8",
+                        "secondary": "#505f76",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-container": "#7796d1",
+                        "on-surface-variant": "#43474f",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#54647a",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ed",
+                        "surface-container-highest": "#e3e2e7",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-container": "#8e95ae",
+                        "tertiary": "#11192c",
+                        "inverse-on-surface": "#f1f0f5",
+                        "tertiary-container": "#262e42",
+                        "on-background": "#1a1b1f",
+                        "on-surface": "#1a1b1f",
+                        "surface-variant": "#e3e2e7",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-tint": "#3e5e95",
+                        "on-primary-fixed-variant": "#24467c",
+                        "background": "#faf9fe",
+                        "inverse-primary": "#abc7ff",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "max-content-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "label-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant hidden md:flex">
+<!-- Header -->
+<div class="px-md py-lg border-b border-outline-variant flex items-center gap-md">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant shadow-sm" data-alt="A highly detailed and realistic rendering of an official government seal. The seal features intricate heraldic elements, a prominent central shield or emblem, surrounded by ornate detailing, leaves, and authoritative typography. It uses a dignified color palette of deep blue, gold, and white, conveying a strong sense of institutional authority and administrative efficiency, suitable for a professional corporate or governmental portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUWY2MdqRuY4fC6tn_k0QoQryeBcOuQYzY87D9dJCQK5qVv64j44Zy1IVmzTg6Vq2lk1g5yC55flJql-cRVTvB9HFtpIrpWwXgJXv5DdA_Fb_Os654ElBG9gLdl3sTLNElZrBTuPulkzNicEWiTWAcSGw27kPzf_TDv0RVqLCMMHbvcl-hROC_p-y73rasrIqeJo7zMECbSGGDiJIG3uJmmDfSiLopOeOlo-sddOoBqTNcOxmSlpXgtCv4ubHFDr9-0c0yFNFiiyk"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+<!-- Scrollable Tabs -->
+<div class="flex-1 overflow-y-auto py-md flex flex-col gap-sm px-sm">
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform rounded" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">group</span>
+                Intern Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">domain</span>
+                Institutions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Evaluation Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+                Security Logs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+                System Settings
+            </a>
+</div>
+<!-- Footer Actions -->
+<div class="p-md border-t border-outline-variant flex flex-col gap-sm">
+<button class="w-full py-2 px-4 bg-primary text-on-primary font-label-lg text-label-lg rounded hover:opacity-90 transition-opacity mb-sm">
+                Export System Logs
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Only or simplified desktop top bar) -->
+<header class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant md:hidden">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary p-2 hover:bg-surface-container rounded-full cursor-pointer transition-colors">notifications</span>
+<img class="w-8 h-8 rounded-full border border-outline-variant ml-2" data-alt="A small, professional headshot photo of an administrator. The subject is wearing standard corporate business attire, such as a crisp white shirt and a dark blazer. The background is a plain, neutral light gray or off-white, typical of an official ID badge or institutional directory photo. The lighting is bright and even, highlighting a serious but approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcSzadmZznqlcbZjIe6YI-TIbj82gmjnDuK8zRKI7G6g6Ze0U9ME9eRVjwNSTMmY0SYQcnfe1yWzIs12lP9skJcVMLfUi4YoGMYBK8B2iJrSr8avF2t8KT-t3r1er_SHpQJFJGVuiAo7SjQJhPPbuAbV89PKyCP0TGUD2I9U8kt9ZGYhwiG6sqEGI0uftcW0eLjxJrF9swwm4eWErFC29SeGIRHPbzVXYsen3JYFxz8PwgUNe4bbK2hwEhNzP8MWnLiPXKgayIzMk"/>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-[#F8FAFC]">
+<div class="max-w-max-content-width mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-md">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Dashboard Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">System status and key metrics for the current cycle.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border border-outline-variant text-on-surface font-label-lg text-label-lg px-md py-2 rounded shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                            Filter by Date
+                        </button>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-2xl">
+<!-- Metric Card 1 -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<span class="font-label-md text-label-md text-[#16a34a] bg-[#dcfce7] px-2 py-1 rounded">+12%</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active Interns</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">1,248</h3>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-[#fef08a] flex items-center justify-center text-[#854d0e]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2 py-1 rounded">Pending</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pending Applications</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">342</h3>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+</div>
+<span class="font-label-md text-label-md text-[#16a34a] bg-[#dcfce7] px-2 py-1 rounded">+5</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Partner Institutions</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">86</h3>
+</div>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-surface border border-outline-variant p-lg rounded-lg flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="font-label-md text-label-md text-error bg-error-container/50 px-2 py-1 rounded">Action Needed</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Unresolved Issues</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">14</h3>
+</div>
+</div>
+</div>
+<!-- Main Bento Grid Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Chart Area (Spans 2 cols on lg) -->
+<div class="lg:col-span-2 bg-surface border border-outline-variant rounded-lg p-lg flex flex-col gap-md min-h-[400px]">
+<div class="flex justify-between items-center border-b border-outline-variant pb-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Placement Trends</h3>
+<button class="text-primary hover:bg-surface-container p-1 rounded transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Placeholder for a complex chart, using an image for visual representation in this static mockup -->
+<div class="flex-1 rounded border border-outline-variant/50 bg-[#F8FAFC] flex items-center justify-center overflow-hidden">
+<div class="bg-cover bg-center w-full h-full min-h-[300px]" data-alt="A highly detailed, professional data visualization chart showing 'Placement Trends' over time. The chart is a smooth line graph with multiple series, using a corporate color palette of deep navy, light blue, and subtle gray. The background is a clean, minimal white canvas with faint grid lines. The aesthetic is modern, analytical, and highly organized, suitable for an administrative dashboard." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwlA_3vICwhH-f1CZUSoxfAtad-XhFO2obAESv5N-3QFYKg8-jBGlPZEFJxGG_GBBG46B5UWMA2y5ob4-JrpYO4XS3Rqna-OUpQuBizIIWLg7BqlY28qdjZcNu2YoepBNGGQOD-iMlHkgBSOUgigjEncSJKgzZHyV0TIEPi2_3fuz-7xp7nDYazbfigiK2YpmBc9a9uYX7bf4EiR0Vi35OuC5KqdqRXqaRtVbjmFEPVYFCgQxPmXOieCQhH1oZBKVARdMx6lGt1Jc')"></div>
+</div>
+</div>
+<!-- Recent Activity / Notifications (Spans 1 col on lg) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+<div class="flex justify-between items-center border-b border-outline-variant pb-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Recent Applications</h3>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-md overflow-y-auto">
+<!-- List Item 1 -->
+<div class="flex items-start gap-sm border-b border-outline-variant/30 pb-sm last:border-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-xs font-bold text-on-secondary-container">
+                                    AS
+                                </div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Ahmad Santoso</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Applied to Diskominfo IT Dept</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant text-xs whitespace-nowrap">2m ago</span>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-start gap-sm border-b border-outline-variant/30 pb-sm last:border-0">
+<div class="w-8 h-8 rounded-full bg-[#fce7f3] flex-shrink-0 flex items-center justify-center text-xs font-bold text-[#be185d]">
+                                    BW
+                                </div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Budi Wibowo</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Documents verified</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant text-xs whitespace-nowrap">1h ago</span>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-start gap-sm border-b border-outline-variant/30 pb-sm last:border-0">
+<div class="w-8 h-8 rounded-full bg-[#e0f2fe] flex-shrink-0 flex items-center justify-center text-xs font-bold text-[#0369a1]">
+                                    CP
+                                </div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Citra Putri</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Interview scheduled</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant text-xs whitespace-nowrap">3h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Detail Penilaian Mahasiswa - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c4c6d1",
+                        "tertiary": "#11192c",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "surface-bright": "#faf9fe",
+                        "on-secondary-container": "#54647a",
+                        "primary-fixed-dim": "#abc7ff",
+                        "inverse-surface": "#2f3034",
+                        "primary-container": "#002d62",
+                        "on-background": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-variant": "#e3e2e7",
+                        "surface-dim": "#dad9df",
+                        "secondary-container": "#d0e1fb",
+                        "on-surface": "#1a1b1f",
+                        "on-surface-variant": "#43474f",
+                        "surface-container-high": "#e8e7ed",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#abc7ff",
+                        "secondary": "#505f76",
+                        "primary-fixed": "#d7e2ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-primary-fixed-variant": "#24467c",
+                        "background": "#faf9fe",
+                        "on-tertiary-container": "#8e95ae",
+                        "outline": "#747781",
+                        "surface-tint": "#3e5e95",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf9fe",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-container-low": "#f4f3f8",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#7796d1",
+                        "primary": "#00193c",
+                        "inverse-on-surface": "#f1f0f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "max-content-width": "1440px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "body-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r border-outline-variant bg-surface-container-low flex-shrink-0">
+<!-- Header -->
+<div class="p-lg border-b border-outline-variant flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined fill-icon">shield_person</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Internship Info System</p>
+</div>
+</div>
+<!-- Main Nav -->
+<div class="flex-1 overflow-y-auto py-md px-sm space-y-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-primary font-bold bg-primary-fixed border-r-4 border-primary" href="#">
+<span class="material-symbols-outlined fill-icon">group</span>
+                Interns
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                Applications
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">apartment</span>
+                Institutions
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Reports
+            </a>
+<div class="pt-lg mt-lg border-t border-outline-variant px-md">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-sm px-md rounded-lg hover:bg-on-primary-fixed transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                    Add New Intern
+                </button>
+</div>
+</div>
+<!-- Footer Nav -->
+<div class="p-md border-t border-outline-variant space-y-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full h-16 border-b border-outline-variant bg-surface flex items-center justify-between px-md sticky top-0 z-50 flex-shrink-0">
+<div class="flex items-center gap-md md:hidden">
+<span class="material-symbols-outlined cursor-pointer">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</span>
+</div>
+<!-- Search -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-lg px-md py-sm border border-outline-variant w-96 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-sm">search</span>
+<input class="bg-transparent border-none outline-none font-body-md text-body-md w-full text-on-surface placeholder:text-on-surface-variant" placeholder="Cari data mahasiswa..." type="text">
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-lg">
+<div class="flex gap-md text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">mail</span>
+</div>
+<div class="flex items-center gap-sm cursor-pointer border-l border-outline-variant pl-lg">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an administrator in a well-lit modern office, conveying an authoritative and efficient corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2fqy4FKI6yHOYWx6X6ypmofiJgfXoDubUMAXVMJ4lnEIoLZN03H1c7DxV8m-YjPdoYDdY8jCT41SYMSvhG_gHRzYEg1JJO6JANHEs3lIJRLYHKhdfQXbC4v93va5pp0cptMkglw9dX1sbI6Hx2aBvmEKIJtsxJr9m69HjPELSB_ISfXWfdwaJF4Yjqm4qbF1BfTX9ZInyScclJC0u_0blWkwb3j7PmgD0TA-7UfP8cTRJ6JlJWbmuS6wBopXM3BjZoYPvGljdK9E">
+</div>
+<span class="font-label-lg text-label-lg text-primary hidden md:block">Profile</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto bg-background p-margin-mobile md:p-margin-desktop">
+<div class="max-w-max-content-width mx-auto space-y-lg">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md text-label-md mb-xs">
+<a class="hover:text-primary" href="#">Interns</a>
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+<span class="text-on-surface">Detail Penilaian</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Evaluasi Akhir Magang</h2>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-sm px-md py-sm bg-surface border border-outline-variant rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">print</span>
+                            Cetak PDF
+                        </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-sm px-md py-sm bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined">download</span>
+                            Unduh Data
+                        </button>
+</div>
+</div>
+<!-- Student Profile Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row items-start md:items-center gap-lg">
+<div class="w-24 h-24 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low flex-shrink-0">
+<img alt="Foto Mahasiswa" class="w-full h-full object-cover" data-alt="A bright, clear portrait of a university student looking professional and ready for work, set against a clean, minimal white background, reflecting a structured corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3uVhHJ7inO2qqNWfpxyeRgon5rP0yNj7KDA8s28INh7r00e1jJ7VTrVbOsDE5DrQijWzgNABmXbeDd2dRtphxrumhks6rkz2-TSNMCDORnmCX5NeXb2f1nqPmc01J7V6YUKBRy1XAkJWmRLXsgiJa3LdHEaiwOZWwPgcxMtq8cZPXk_HnY_0UpyVKFEptWKUQSClRDpelfY9r8hzyE-x6mcTwPmJbdZsCsHGoQkYyjvQw-Poo2jmyOgVVwQCMCjG6jQsR13zQyKY">
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex items-center gap-md">
+<h3 class="font-headline-md text-headline-md text-primary">Ananda Kusuma</h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md px-sm py-xs rounded-full border border-secondary-fixed-dim">Selesai Evaluasi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">NIM: 1908561023 • Universitas Gadjah Mada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Divisi: Pengembangan Infrastruktur IT • Periode: Jan 2024 - Jun 2024</p>
+</div>
+</div>
+<!-- Score Summary Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Nilai Supervisor Lapangan</p>
+<div class="mt-md flex items-end justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface">88.5</span>
+<span class="font-label-md text-label-md text-primary-container bg-primary-fixed-dim px-sm py-xs rounded">Bobot 60%</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Nilai Dosen Pembimbing</p>
+<div class="mt-md flex items-end justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface">92.0</span>
+<span class="font-label-md text-label-md text-primary-container bg-primary-fixed-dim px-sm py-xs rounded">Bobot 40%</span>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary-container border border-primary rounded-xl p-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined" style="font-size: 120px;">workspace_premium</span>
+</div>
+<p class="font-label-lg text-label-lg text-primary-fixed-dim relative z-10">Nilai Akhir Kumulatif</p>
+<div class="mt-md flex items-end justify-between relative z-10">
+<span class="font-headline-xl text-headline-xl text-on-primary">89.9</span>
+<span class="font-label-md text-label-md text-on-primary bg-primary border border-primary-fixed-dim px-sm py-xs rounded-full">Grade A</span>
+</div>
+</div>
+</div>
+<!-- Main Content Split: Table & Radar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Metrics Table (8 cols) -->
+<div class="lg:col-span-8 bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rincian Metrik Kompetensi</h3>
+<button class="font-label-md text-label-md text-primary flex items-center gap-xs hover:underline">
+                                Lihat Rubrik
+                                <span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<tr>
+<th class="p-md font-semibold">Komponen Penilaian</th>
+<th class="p-md font-semibold text-center w-24">Supervisor</th>
+<th class="p-md font-semibold text-center w-24">Dosen</th>
+<th class="p-md font-semibold text-center w-24">Rata-rata</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md">Kehadiran &amp; Kedisiplinan</td>
+<td class="p-md text-center">90</td>
+<td class="p-md text-center text-on-surface-variant">-</td>
+<td class="p-md text-center font-bold">90.0</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-bright/50">
+<td class="p-md">Kemampuan Teknis &amp; Eksekusi Tugas</td>
+<td class="p-md text-center">85</td>
+<td class="p-md text-center">90</td>
+<td class="p-md text-center font-bold">87.5</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md">Inisiatif &amp; Pemecahan Masalah</td>
+<td class="p-md text-center">88</td>
+<td class="p-md text-center">92</td>
+<td class="p-md text-center font-bold">90.0</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-bright/50">
+<td class="p-md">Kerjasama Tim &amp; Komunikasi</td>
+<td class="p-md text-center">92</td>
+<td class="p-md text-center text-on-surface-variant">-</td>
+<td class="p-md text-center font-bold">92.0</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md">Laporan Akhir &amp; Presentasi</td>
+<td class="p-md text-center">85</td>
+<td class="p-md text-center">94</td>
+<td class="p-md text-center font-bold">89.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Radar Chart (4 cols) -->
+<div class="lg:col-span-4 bg-surface border border-outline-variant rounded-xl p-md flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Visualisasi Kompetensi</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Pemetaan keunggulan mahasiswa berdasarkan metrik evaluasi.</p>
+<div class="flex-1 border border-outline-variant rounded-lg bg-surface-container-low flex items-center justify-center p-md min-h-[250px]">
+<!-- Placeholder for Radar Chart -->
+<div class="w-full h-full bg-contain bg-center bg-no-repeat opacity-80 mix-blend-multiply" data-alt="A clean, minimalist radar chart graphic on a light grey background with deep navy structural lines and a semi-transparent blue data polygon, strictly adhering to a corporate modern institutional design system without any cluttered labels." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABTV9EntRVEFk_lRXJBTtTZ6uYoqMKNAZ5-gOwuNKDXTGb4kQTN5lVa9HatgOPY0NdTKZTo1i-hvU7GlsfurX8hH03vj9HF0dV_9Zt9MtaFJkZNcSN0z_qv9NRAPXhQgLOxgu64-Fkure95V05B8qlw4bepWxvKRUrsKn6sQYrdPaPR61ewF2JGWla4ks_NSAZmLbo2bR5uQojV2Nka-bN-xs0F9bl8LABU2pNPJrL2BSERUsrUjZTAn1lv5t46yePKcRJwuKb4Gw')"></div>
+</div>
+<div class="mt-md flex justify-center gap-md font-label-md text-label-md">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-on-surface">Kinerja Aktual</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant">Standar Instansi</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Evaluation Comments -->
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-xs">Catatan Evaluasi</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Supervisor Comment -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md relative">
+<div class="absolute top-md right-md text-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 32px;">format_quote</span>
+</div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">engineering</span>
+<h4 class="font-label-lg text-label-lg text-on-surface">Supervisor Lapangan</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-md">
+                                "Ananda menunjukkan dedikasi yang sangat baik selama masa magang. Cepat beradaptasi dengan stack teknologi yang digunakan di instansi. Kemampuan komunikasinya sangat membantu dalam koordinasi antar tim. Sedikit peningkatan diperlukan dalam dokumentasi kode."
+                            </p>
+<div class="flex items-center gap-sm mt-auto border-t border-outline-variant pt-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Haryanto, S.Kom</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[10px]">Kepala Seksi Infrastruktur</p>
+</div>
+</div>
+</div>
+<!-- Advisor Comment -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md relative">
+<div class="absolute top-md right-md text-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 32px;">format_quote</span>
+</div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">school</span>
+<h4 class="font-label-lg text-label-lg text-on-surface">Dosen Pembimbing</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-md">
+                                "Laporan magang disusun dengan sangat komprehensif, mengaitkan teori akademik dengan implementasi praktis di lapangan dengan baik. Presentasi akhir disampaikan dengan lugas dan terstruktur. Mahasiswa ini telah memenuhi capaian pembelajaran mata kuliah magang dengan predikat sangat memuaskan."
+                            </p>
+<div class="flex items-center gap-sm mt-auto border-t border-outline-variant pt-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Dr. Ir. Budi Setiawan, M.T.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[10px]">Fakultas Ilmu Komputer UGM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#3e5e95",
+                    "surface-container-low": "#f4f3f8",
+                    "primary-fixed": "#d7e2ff",
+                    "surface-variant": "#e3e2e7",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-dim": "#dad9df",
+                    "primary": "#00193c",
+                    "inverse-primary": "#abc7ff",
+                    "tertiary": "#11192c",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "surface-container-high": "#e8e7ed",
+                    "on-secondary-container": "#54647a",
+                    "on-primary-container": "#7796d1",
+                    "on-surface": "#1a1b1f",
+                    "background": "#faf9fe",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#abc7ff",
+                    "primary-container": "#002d62",
+                    "on-primary-fixed-variant": "#24467c",
+                    "surface": "#faf9fe",
+                    "on-surface-variant": "#43474f",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1a1b1f",
+                    "on-tertiary-container": "#8e95ae",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#001b3f",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#faf9fe",
+                    "on-tertiary-fixed": "#131b2e",
+                    "secondary": "#505f76",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#d0e1fb",
+                    "surface-container": "#eeedf2",
+                    "inverse-surface": "#2f3034",
+                    "outline-variant": "#c4c6d1",
+                    "tertiary-container": "#262e42",
+                    "outline": "#747781",
+                    "on-tertiary-fixed-variant": "#3f465c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "max-content-width": "1440px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "2xl": "48px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-xl": [
+                            "Public Sans"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "label-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ],
+                    "label-md": [
+                            "Public Sans"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "headline-lg": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Public Sans"
+                    ],
+                    "code": [
+                            "JetBrains Mono"
+                    ]
+            },
+            "fontSize": {
+                    "headline-xl": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "code": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #faf9fe; }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface bg-background flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-low border-r border-outline-variant">
+<div class="px-margin-desktop py-lg flex flex-col gap-sm border-b border-outline-variant">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Administrative Portal</p>
+</div>
+<div class="flex-1 overflow-y-auto py-lg flex flex-col gap-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Intern Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+                Institutions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Evaluation Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+                Security Logs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+                System Settings
+            </a>
+</div>
+<div class="p-4 border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-md md:hidden">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md ml-lg">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-DEFAULT border-none focus:ring-2 focus:ring-primary text-body-sm font-body-sm" placeholder="Search Help Topics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular profile picture of an administrator. The portrait is formal, well-lit, and conveys a professional government institutional setting. The background is a subtle slate color." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC39dEdth-FJqQtVsqQXD6tKufoZ-SSly5ZpNVX1cxRkgNXMivp0Vst2h-ax12aF36Ti_wPrvmy8zerkeFNn-uEAC5HeF4li-p-cuwCONz62SX0CH_gc1PfFug-muizfsVBpH6y3ndwLpdwKp0PMxxGtwPeoI5Y_92RbVzDtMSiC5TD6ulVLicJ4dJ_77wCrs6CezVc3VirnnZ8pIzFb7wCDeyTQU4VnEh1ZwWzLGeXmJIGprjxkONmQaOyG6Psy1lW28D9JmJauCo"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-max-content-width mx-auto w-full">
+<div class="mb-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-xs">Support Center</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Find answers, search topics, or open a support ticket.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Search & FAQ -->
+<div class="lg:col-span-2 flex flex-col gap-lg">
+<!-- Search Hero Card -->
+<div class="bg-primary text-on-primary p-xl rounded-lg shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-sm">How can we help you today?</h3>
+<div class="relative mt-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface rounded-DEFAULT border-none text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-secondary-fixed" placeholder="Search for documentation, error codes..." type="text"/>
+</div>
+</div>
+<div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="help_center">help_center</span>
+</div>
+</div>
+<!-- FAQs -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg">
+<div class="flex items-center gap-sm mb-md border-b border-outline-variant pb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="forum">forum</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Frequently Asked Questions</h3>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- FAQ Item -->
+<details class="group border border-outline-variant rounded-DEFAULT bg-surface">
+<summary class="flex justify-between items-center font-label-lg text-label-lg font-bold p-md cursor-pointer list-none text-on-surface">
+                                    How do I export evaluation reports for a specific institution?
+                                    <span class="material-symbols-outlined transition group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-body-sm font-body-sm text-on-surface-variant p-md pt-0 border-t border-outline-variant">
+                                    Navigate to the 'Evaluation Reports' module from the side navigation. Use the filter panel on the right to select the target institution and date range, then click the 'Export CSV' button located in the top action bar.
+                                </div>
+</details>
+<!-- FAQ Item -->
+<details class="group border border-outline-variant rounded-DEFAULT bg-surface">
+<summary class="flex justify-between items-center font-label-lg text-label-lg font-bold p-md cursor-pointer list-none text-on-surface">
+                                    What causes the 'Placement Sync Error 401'?
+                                    <span class="material-symbols-outlined transition group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-body-sm font-body-sm text-on-surface-variant p-md pt-0 border-t border-outline-variant">
+                                    This error typically occurs when the session token has expired while attempting to sync placement data with the central database. Please sign out and sign back in to refresh your administrative token.
+                                </div>
+</details>
+<!-- FAQ Item -->
+<details class="group border border-outline-variant rounded-DEFAULT bg-surface">
+<summary class="flex justify-between items-center font-label-lg text-label-lg font-bold p-md cursor-pointer list-none text-on-surface">
+                                    Can I recover deleted intern profiles?
+                                    <span class="material-symbols-outlined transition group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-body-sm font-body-sm text-on-surface-variant p-md pt-0 border-t border-outline-variant">
+                                    Deleted profiles are moved to a soft-delete state for 30 days. To recover a profile, navigate to 'System Settings' &gt; 'Data Recovery' and search for the intern's ID number.
+                                </div>
+</details>
+</div>
+</div>
+</div>
+<!-- Right Column: Submit Ticket & Recent Activity -->
+<div class="flex flex-col gap-lg">
+<!-- Submit Ticket Card -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="add_circle">add_circle</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Open a Ticket</h3>
+</div>
+<form class="flex flex-col gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Issue Category</label>
+<select class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary">
+<option>System Bug / Error</option>
+<option>Data Correction Request</option>
+<option>Access / Permission Issue</option>
+<option>Feature Request</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Subject</label>
+<input class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Brief description of the issue" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Details</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Provide as much detail as possible..." rows="4"></textarea>
+</div>
+<button class="mt-sm bg-primary text-on-primary font-label-lg text-label-lg py-2 px-4 rounded-DEFAULT hover:bg-primary-container transition-colors w-full flex justify-center items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+                                Submit Ticket
+                            </button>
+</form>
+</div>
+<!-- Recent Tickets -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Recent Tickets</h3>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Ticket Item -->
+<div class="p-sm border border-outline-variant rounded-DEFAULT bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface">#TKT-8921</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant font-label-md text-[10px] rounded-DEFAULT">In Progress</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs truncate">Data export failing for Q3 reports</p>
+<p class="font-label-md text-[10px] text-outline">Updated 2 hours ago</p>
+</div>
+<!-- Ticket Item -->
+<div class="p-sm border border-outline-variant rounded-DEFAULT bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface">#TKT-8845</span>
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed font-label-md text-[10px] rounded-DEFAULT">Resolved</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs truncate">Password reset link not sending</p>
+<p class="font-label-md text-[10px] text-outline">Updated 1 day ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

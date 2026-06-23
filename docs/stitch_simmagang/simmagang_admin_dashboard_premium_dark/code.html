@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Executive Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#c5e7ff",
+                    "error": "#ffb4ab",
+                    "on-surface": "#dce2f7",
+                    "inverse-surface": "#dce2f7",
+                    "on-surface-variant": "#d8c3ad",
+                    "secondary-fixed-dim": "#4edea3",
+                    "error-container": "#93000a",
+                    "secondary": "#4edea3",
+                    "inverse-on-surface": "#293040",
+                    "background": "#0c1322",
+                    "on-secondary": "#003824",
+                    "on-primary-container": "#613b00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-lowest": "#070e1d",
+                    "surface-bright": "#323949",
+                    "on-error": "#690005",
+                    "secondary-container": "#00a572",
+                    "on-tertiary-container": "#004966",
+                    "on-secondary-fixed": "#002113",
+                    "surface-dim": "#0c1322",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "tertiary": "#8fd5ff",
+                    "surface-container-highest": "#2e3545",
+                    "on-tertiary-fixed": "#001e2d",
+                    "surface-tint": "#ffb95f",
+                    "primary-fixed-dim": "#ffb95f",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-container": "#00311f",
+                    "surface": "#0c1322",
+                    "surface-container": "#191f2f",
+                    "on-primary-fixed-variant": "#653e00",
+                    "surface-container-high": "#232a3a",
+                    "on-background": "#dce2f7",
+                    "surface-variant": "#2e3545",
+                    "on-tertiary": "#00344a",
+                    "inverse-primary": "#855300",
+                    "surface-container-low": "#141b2b",
+                    "primary-fixed": "#ffddb8",
+                    "on-primary-fixed": "#2a1700",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "outline-variant": "#534434",
+                    "primary": "#ffc174",
+                    "outline": "#a08e7a",
+                    "tertiary-container": "#1abdff",
+                    "on-primary": "#472a00",
+                    "primary-container": "#f59e0b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "max-width": "1440px",
+                    "container-padding": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg-mobile": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-sm": [
+                            "Geist"
+                    ],
+                    "title-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "display-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-md": [
+                            "Geist"
+                    ],
+                    "headline-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-sm": [
+                            "Hanken Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "title-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "28px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(46, 53, 69, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(245, 158, 11, 0.1); /* Subtle Gold top border */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(46, 53, 69, 0.6) 0%, rgba(20, 27, 43, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(to bottom right, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%) 1;
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.2), transparent);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Ambient Background */
+        body {
+            background-color: #030712;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(245, 158, 11, 0.03), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(46, 53, 69, 0.3), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* Material Symbols Weight Adjustment */
+        .material-symbols-outlined[data-weight="light"] {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Mobile Only / Overlay) -->
+<div class="md:hidden flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-40 bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed border-b border-outline/20 dark:border-outline-variant/20">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">SIMMAGANG</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="notifications">notifications</span>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar of a high-level executive administrator. The lighting is moody and professional, fitting a premium corporate dashboard. Dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdZmWYmnuhMY8kucqjFX1C3F8nRFOP4KOoqP9WyuiPXeM-4KrjTnL5OCcitRNpdF0Kd8KwH-nR4MxrHoQVI47Qi37CKWmutWeX80u7yZINvPTMnWaYnXr9ORYdgzTgyWx8j6kCAg19jclVY1tr78XCfrlsBNNNnluFqxCwtSSYEpkz6HbkV3iu3S4YMjOnzW_gWJIFBiYQJe2wR3sZM1NrWzOD9QMGnF1PAHEYzDvoTERDLctwhJbGZAJTurxy7ftYjeDWeVEj17I"/>
+</div>
+</div>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 py-unit bg-primary dark:bg-tertiary text-on-primary dark:text-on-tertiary border-r border-outline dark:border-outline-variant z-50 glass-panel">
+<!-- Header -->
+<div class="px-6 py-8 flex items-center gap-4 border-b border-outline/10">
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center border border-outline/20">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary dark:text-on-tertiary tracking-tight">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-primary-fixed-variant dark:text-tertiary-fixed-dim uppercase tracking-wider mt-1">Admin Portal</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 px-4 py-8 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-primary bg-primary-container dark:bg-tertiary-container rounded-none border-l-4 border-secondary transition-all hover:bg-primary-container/50 dark:hover:bg-tertiary-container/50 group translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md font-medium">Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:bg-primary-fixed-dim/10 rounded-lg transition-all hover:bg-primary-container/50 dark:hover:bg-tertiary-container/50 group border-l-4 border-transparent hover:border-outline-variant" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="font-label-md text-label-md">Internships</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:bg-primary-fixed-dim/10 rounded-lg transition-all hover:bg-primary-container/50 dark:hover:bg-tertiary-container/50 group border-l-4 border-transparent hover:border-outline-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Applicants</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:bg-primary-fixed-dim/10 rounded-lg transition-all hover:bg-primary-container/50 dark:hover:bg-tertiary-container/50 group border-l-4 border-transparent hover:border-outline-variant" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:bg-primary-fixed-dim/10 rounded-lg transition-all hover:bg-primary-container/50 dark:hover:bg-tertiary-container/50 group border-l-4 border-transparent hover:border-outline-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="px-6 py-6 border-t border-outline/10 space-y-6">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-label-md text-label-md font-bold rounded-lg hover:bg-primary transition-colors flex items-center justify-center gap-2 gold-glow">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Listing
+            </button>
+<div class="space-y-2">
+<a class="flex items-center gap-4 px-2 py-2 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a class="flex items-center gap-4 px-2 py-2 text-on-primary-fixed-variant dark:text-tertiary-fixed-dim hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-container-padding max-w-max-width mx-auto w-full relative">
+<!-- Header Area -->
+<header class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4 pt-4 md:pt-0">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Executive Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time intelligence on global talent acquisition.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-64 bg-surface-container-low border border-outline-variant/30 text-on-surface rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body-md text-body-md placeholder-on-surface-variant/50" placeholder="Search parameters..." type="text"/>
+</div>
+<div class="hidden md:flex gap-3">
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+</div>
+</header>
+<!-- KPI Widgets (Bento Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Widget 1: Total Interns -->
+<div class="glass-card rounded-xl p-6 group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-highest/50 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+</div>
+<span class="flex items-center text-secondary font-label-sm text-label-sm gap-1 bg-secondary/10 px-2 py-1 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        +12.5%
+                    </span>
+</div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Interns</h3>
+<p class="font-display-lg text-display-lg text-on-surface">2,450</p>
+</div>
+</div>
+<!-- Widget 2: Active Placements -->
+<div class="glass-card rounded-xl p-6 group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-highest/50 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="assignment_ind">assignment_ind</span>
+</div>
+<span class="flex items-center text-secondary font-label-sm text-label-sm gap-1 bg-secondary/10 px-2 py-1 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        +8.2%
+                    </span>
+</div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Active Placements</h3>
+<p class="font-display-lg text-display-lg text-on-surface">1,892</p>
+</div>
+</div>
+<!-- Widget 3: Pending Reports -->
+<div class="glass-card rounded-xl p-6 group relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-error/5 to-transparent z-0"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-highest/50 border border-error/20">
+<span class="material-symbols-outlined text-error" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="flex items-center text-error font-label-sm text-label-sm gap-1 bg-error/10 px-2 py-1 rounded-full border border-error/20">
+<span class="material-symbols-outlined text-[14px]" data-icon="priority_high">priority_high</span>
+                            Action Required
+                        </span>
+</div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Pending Reports</h3>
+<p class="font-display-lg text-display-lg text-on-surface">47</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Chart & Table -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Performance Growth Chart (Spans 2 columns on large screens) -->
+<div class="lg:col-span-2 glass-card rounded-xl p-6 flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Performance Growth</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Placement success rate over Q3</p>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container hover:text-on-surface transition-colors">
+                        This Quarter
+                        <span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Chart Visualization Area (Using CSS Gradients to simulate an Area Chart) -->
+<div class="flex-1 relative w-full flex items-end justify-between pt-10 pb-6 px-4">
+<!-- Y Axis Labels -->
+<div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-on-surface-variant/50 font-label-sm text-label-sm text-right pr-2 w-12 border-r border-outline-variant/10">
+<span>100%</span>
+<span>75%</span>
+<span>50%</span>
+<span>25%</span>
+<span>0%</span>
+</div>
+<!-- Horizontal Grid Lines -->
+<div class="absolute left-12 right-4 top-0 bottom-6 flex flex-col justify-between z-0">
+<div class="w-full border-t border-outline-variant/5"></div>
+<div class="w-full border-t border-outline-variant/5"></div>
+<div class="w-full border-t border-outline-variant/5"></div>
+<div class="w-full border-t border-outline-variant/5"></div>
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<!-- Simulated Area Chart Data (Simplified SVG-like approach using divs and gradients for high-end look without base64) -->
+<div class="absolute left-12 right-4 bottom-6 top-10 z-10 flex items-end">
+<div class="w-full h-full relative overflow-hidden">
+<!-- Gradient Fill Area -->
+<div class="absolute bottom-0 w-full h-[70%] bg-gradient-to-t from-primary/20 via-primary/5 to-transparent" style="clip-path: polygon(0 100%, 0 60%, 20% 40%, 40% 50%, 60% 20%, 80% 30%, 100% 10%, 100% 100%);"></div>
+<!-- The 'Line' -->
+<div class="absolute bottom-0 w-full h-full" style="clip-path: polygon(0 61%, 20% 41%, 40% 51%, 60% 21%, 80% 31%, 100% 11%, 100% 9%, 80% 29%, 60% 19%, 40% 49%, 20% 39%, 0 59%); background-color: theme('colors.primary'); box-shadow: 0 0 10px theme('colors.primary');"></div>
+<!-- Data Points (Pulsing) -->
+<div class="absolute left-[20%] bottom-[60%] w-3 h-3 bg-primary rounded-full border-2 border-surface transform -translate-x-1/2 translate-y-1/2"></div>
+<div class="absolute left-[60%] bottom-[80%] w-3 h-3 bg-primary rounded-full border-2 border-surface transform -translate-x-1/2 translate-y-1/2 shadow-[0_0_15px_rgba(245,158,11,0.8)] z-20"></div>
+<div class="absolute left-[100%] bottom-[90%] w-3 h-3 bg-primary rounded-full border-2 border-surface transform -translate-x-1/2 translate-y-1/2"></div>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute left-12 right-4 bottom-0 flex justify-between text-on-surface-variant/50 font-label-sm text-label-sm px-2 z-20">
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+<span>Dec</span>
+</div>
+</div>
+</div>
+<!-- Top Talent Scouting (Premium Table/List) -->
+<div class="lg:col-span-1 glass-card rounded-xl p-6 flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-on-surface">Top Talent Scouting</h3>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-4 custom-scrollbar">
+<!-- Candidate 1 -->
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors border border-transparent hover:border-outline-variant/30 cursor-pointer">
+<img alt="Candidate Profile" class="w-10 h-10 rounded-full border border-outline-variant/50 object-cover" data-alt="A professional headshot of a young, ambitious individual looking confident. Moody, studio lighting with a dark background. Corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz7NbmlqkEYNQ-vq8Hw1-O2j-nfqySupf667MjM6OKtGgswToeRD-6dPnY0zg7pVKlnM8QGk82Nqxqd8QOYtv2YyAMZIO5OvH-ZvJeQdobqLpPA78a-LdzwVsNnJRLlpe_5q7Brz17m4idZLFAlJgmzYJmmjqXUnhBJd2jdrwwC72BshC2bGQO5DSa6gOXEtnpZuinDr7qgCeRvPxTqO3BkTj5L6sFRXQ0QDni4vk1OI0X0foOgUE7Nf2ZSZg4zuidiOfo2RbRR28"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Elena Rostova</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Data Science · MIT</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-secondary">98%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/50">Match</p>
+</div>
+</div>
+<!-- Candidate 2 -->
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors border border-transparent hover:border-outline-variant/30 cursor-pointer">
+<img alt="Candidate Profile" class="w-10 h-10 rounded-full border border-outline-variant/50 object-cover" data-alt="A professional headshot of an individual in a dark suit. The lighting highlights sharp features against a dark, premium background. Executive look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmxP_qjqGsVBpq_5bNKKLAAEajGV-Yyw_F_5pV3PKtdnAJNHJAXAQDcRftxGHyCFVFXEzekd6ouz5ZOdjnxVqyF3srnMfB0O7bYkBO7eUXGjmfxSBpC7JjiCJ8nSXLHLg850UtyYCzHlM4IfRE00azl6JI_HcZCCYYm8EJS_TRdOUM-ttrWaIz4dnP7L8xv2YpMfwwRKjJ_V1_clst-orINtJ7bEO7mFTZW4WJIYLcLpg-IbNo9uZ4aQfK1oOQrjfBAmcWVotiPbY"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Marcus Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Fintech · LSE</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-secondary">95%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/50">Match</p>
+</div>
+</div>
+<!-- Candidate 3 -->
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors border border-transparent hover:border-outline-variant/30 cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Operations · Stanford</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">89%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/50">Match</p>
+</div>
+</div>
+<!-- Candidate 4 -->
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors border border-transparent hover:border-outline-variant/30 cursor-pointer">
+<img alt="Candidate Profile" class="w-10 h-10 rounded-full border border-outline-variant/50 object-cover" data-alt="A professional headshot of a mature executive candidate. Lighting is subtle and cinematic, reflecting a quiet luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqslMAPatS_xmb1PkTeqw9vev3HaD6y_RLFjty9FIecyT5jeI-A7rKHQcFG-uISO3D8VRMPu43tIpZgkbkTeHaVzIQAOwF8hjO620M6As7u9Sm1qVrurilolOudgPjE873DgoKheY5w_4i9KjGN94COdYeSonxr5dhSZm5airRP-cheQoHwgsLoXqyWAeUggxwPVgjOrFwIGEKE2ugq3sxHPuhtEOjapGjKYNuyXAD4D-qZH1sJsYWjZ8hBCPHI9ENRJJ_VxLaJxs"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">David Osei</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Strategy · INSEAD</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">85%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/50">Match</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">
+                    View All Candidates
+                </button>
+</div>
+</div>
+</main>
+<style>
+        /* Custom scrollbar for the talent list to maintain premium feel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(160, 142, 122, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(160, 142, 122, 0.4);
+        }
+    </style>
+</body></html>

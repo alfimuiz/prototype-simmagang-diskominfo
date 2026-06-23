@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Keamanan &amp; Integritas - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-tertiary-container": "#a8b0c9",
+                "secondary": "#505f76",
+                "primary-fixed": "#dae2ff",
+                "inverse-surface": "#2d3133",
+                "on-background": "#191c1e",
+                "tertiary": "#252d41",
+                "primary-fixed-dim": "#b2c5ff",
+                "surface-container": "#eceef0",
+                "on-primary": "#ffffff",
+                "tertiary-fixed": "#dae2fc",
+                "outline-variant": "#c3c6d6",
+                "error": "#ba1a1a",
+                "background": "#f7f9fb",
+                "surface-container-high": "#e6e8ea",
+                "secondary-container": "#d4e3ff",
+                "secondary-fixed": "#d4e3ff",
+                "error-critical": "#ba1a1a",
+                "on-tertiary": "#ffffff",
+                "success-nominal": "#16a34a",
+                "on-secondary-container": "#56657c",
+                "surface-tint": "#2f59b7",
+                "surface-container-low": "#f2f4f6",
+                "surface-container-highest": "#e0e3e5",
+                "on-primary-container": "#91afff",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed-dim": "#b8c7e2",
+                "warning-pending": "#d97706",
+                "on-error-container": "#93000a",
+                "surface-variant": "#e0e3e5",
+                "surface": "#f7f9fb",
+                "on-tertiary-fixed-variant": "#3e465c",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#bec6e0",
+                "outline": "#747783",
+                "inverse-primary": "#b2c5ff",
+                "on-primary-fixed-variant": "#08409e",
+                "on-primary-fixed": "#001848",
+                "on-secondary-fixed": "#0c1c30",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary-fixed-variant": "#39485e",
+                "primary-container": "#003d9b",
+                "surface-bright": "#f7f9fb",
+                "on-tertiary-fixed": "#131b2e",
+                "surface-dim": "#d8dadc",
+                "primary": "#00296d",
+                "on-error": "#ffffff",
+                "on-surface-variant": "#434652",
+                "on-surface": "#191c1e",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#3b4358"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "container-max": "1440px",
+                "unit": "4px",
+                "margin-desktop": "32px",
+                "gutter": "16px"
+        },
+        "fontFamily": {
+                "label-mono": [
+                        "JetBrains Mono"
+                ],
+                "headline-sm": [
+                        "Public Sans"
+                ],
+                "headline-md": [
+                        "Public Sans"
+                ],
+                "label-xs-mono": [
+                        "JetBrains Mono"
+                ],
+                "body-sm": [
+                        "Public Sans"
+                ],
+                "body-md": [
+                        "Public Sans"
+                ],
+                "display-lg": [
+                        "Public Sans"
+                ]
+        },
+        "fontSize": {
+                "label-mono": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-sm": [
+                        "18px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-xs-mono": [
+                        "10px",
+                        {
+                                "lineHeight": "12px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .sparkline { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dash 2s linear forwards; }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+        .pulse { animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.2); } }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-sm antialiased h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-on-secondary-fixed text-primary dark:text-primary-fixed-dim text-label-mono font-label-mono hidden md:flex flex-col py-gutter h-screen sticky top-0 docked left-0 w-64 border-r border-outline-variant dark:border-outline flat no shadows">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary/10 flex items-center justify-center shrink-0">
+<img class="object-cover w-full h-full" data-alt="A highly detailed official government seal rendered in a flat, modern vector style. The seal features abstract institutional iconography in primary blue and gold accents, set against a clean white background. The design is authoritative, precise, and optimized for a light-mode corporate dashboard environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPZRcBLwkn1o9F2CXlmnsVm2ZIpKa1cN30PzIA6c9tJuDX5Gt62wY2Zhgk2TQPf55iG5V1i3VkMcAbmPCVBtchEdVsVU1EuMngvy-XuoNqqAsZQ7YzNmzA1Cc_bO2bW7SjroNI4vUB2_MKogtDITtLKrOAjevJlNfHj93fK62H1-QKRlUbDkX8ZhtowIB71H4UfQoUhteFGvhJpAqlna1PCcrIZrtoWXr4FlQaefxGXeL-scb7ox_Kbaq_TRD68mgqB5gNiqWTe1s"/>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-black text-primary dark:text-primary-fixed-dim tracking-tight">SIMMAGANG</h1>
+<p class="text-[10px] text-secondary uppercase tracking-widest mt-0.5">Institutional Portal</p>
+</div>
+</div>
+<ul class="flex-1 px-4 space-y-1">
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">work</span>Internship Management</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">group</span>User Directory</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">assessment</span>Reports</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">analytics</span>Evaluation</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg translate-x-1 duration-200" href="#"><span class="material-symbols-outlined text-[20px]">security</span>Security</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg group" href="#"><span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">school</span>Alumni</a></li>
+</ul>
+<ul class="px-4 pb-4 space-y-1 mt-auto border-t border-outline-variant/30 pt-4">
+<li><a class="flex items-center gap-3 px-4 py-2 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#"><span class="material-symbols-outlined text-[18px]">settings</span>Settings</a></li>
+<li><a class="flex items-center gap-3 px-4 py-2 text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#"><span class="material-symbols-outlined text-[18px]">help</span>Support</a></li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin-desktop h-16 shrink-0 z-10">
+<div class="flex items-center gap-4 flex-1">
+<!-- Search on left -->
+<div class="relative w-64 md:w-80 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container text-body-sm font-body-sm text-on-surface rounded border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 transition-all placeholder:text-secondary" placeholder="Search logs, IDs, anomalies..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container dark:hover:bg-surface-variant transition-colors scale-95 duration-150 ease-in-out relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-container-lowest pulse"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container dark:hover:bg-surface-variant transition-colors scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full hover:bg-surface-container transition-colors">
+<div class="text-right hidden md:block">
+<div class="text-label-mono font-label-mono text-on-surface">Admin_SecOps</div>
+<div class="text-[10px] text-secondary">Level 4 Clearance</div>
+</div>
+<span class="material-symbols-outlined text-[32px] text-tertiary">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 overflow-y-auto p-gutter md:p-margin-desktop bg-surface-bright">
+<div class="max-w-[1440px] mx-auto space-y-6">
+<!-- Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Security &amp; Integrity Monitor</h2>
+<p class="text-body-sm font-body-sm text-secondary mt-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success-nominal inline-block pulse"></span> System Nominal. Monitoring active.
+                        </p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-secondary text-label-mono font-label-mono uppercase rounded hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Audit
+                        </button>
+<button class="px-4 py-2 bg-primary text-on-primary text-label-mono font-label-mono uppercase rounded hover:bg-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span> Force Key Rotation
+                        </button>
+</div>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Threat Overview (Spans 8) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-error-container/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span> Active Anomalies
+                                </h3>
+<p class="text-body-sm font-body-sm text-secondary mt-1">Detected in the last 24 hours</p>
+</div>
+<div class="px-3 py-1 bg-error/10 text-error text-label-mono font-label-mono rounded-full border border-error/20 flex items-center gap-1">
+                                3 Critical
+                            </div>
+</div>
+<div class="space-y-3 relative z-10">
+<!-- Anomaly Item -->
+<div class="flex items-center justify-between p-3 border-l-4 border-error bg-surface-container rounded-r-lg">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">login</span>
+<div>
+<div class="text-label-mono font-label-mono text-on-surface">Multiple Failed Authentications</div>
+<div class="text-[11px] text-secondary mt-0.5">IP: 192.168.1.45 • Target: Administrator Account</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-label-mono font-label-mono text-secondary">2m ago</div>
+<button class="text-[10px] uppercase text-primary font-bold hover:underline mt-1">Investigate</button>
+</div>
+</div>
+<!-- Anomaly Item -->
+<div class="flex items-center justify-between p-3 border-l-4 border-error bg-surface-container rounded-r-lg">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">description</span>
+<div>
+<div class="text-label-mono font-label-mono text-on-surface">TTE Signature Verification Failed</div>
+<div class="text-[11px] text-secondary mt-0.5">Doc ID: CERT-2023-0891 • Hashes mismatch</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-label-mono font-label-mono text-secondary">15m ago</div>
+<button class="text-[10px] uppercase text-primary font-bold hover:underline mt-1">Investigate</button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Health Monitor (Spans 4) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-1">System Health</h3>
+<p class="text-label-mono font-label-mono text-secondary mb-6">Uptime: 99.98%</p>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-label-mono font-label-mono mb-1">
+<span class="text-secondary">Database Encryption</span>
+<span class="text-success-nominal">AES-256</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-success-nominal w-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-mono font-label-mono mb-1">
+<span class="text-secondary">Network Traffic (Secure)</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-mono font-label-mono mb-1">
+<span class="text-secondary">Firewall Rules Active</span>
+<span class="text-primary">1,204</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Document Integrity (Spans 6) -->
+<div class="md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Document Integrity (TTE)</h3>
+<span class="px-2 py-1 bg-surface-container text-secondary text-[10px] uppercase font-bold rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> BSrE Validated
+                            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 text-label-mono font-label-mono text-secondary">
+<th class="pb-3 font-medium">Document ID</th>
+<th class="pb-3 font-medium">Type</th>
+<th class="pb-3 font-medium">Hash Status</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<tr class="border-b border-outline-variant/30 hover:bg-surface/50 transition-colors">
+<td class="py-3 text-on-surface font-mono text-[13px]">CERT-23-441</td>
+<td class="py-3 text-secondary">Certificate</td>
+<td class="py-3">
+<span class="inline-flex items-center gap-1.5 text-success-nominal text-label-mono font-label-mono">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Intact
+                                            </span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/30 hover:bg-surface/50 transition-colors">
+<td class="py-3 text-on-surface font-mono text-[13px]">REP-Q3-992</td>
+<td class="py-3 text-secondary">Final Report</td>
+<td class="py-3">
+<span class="inline-flex items-center gap-1.5 text-success-nominal text-label-mono font-label-mono">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Intact
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-3 text-on-surface font-mono text-[13px]">CERT-23-440</td>
+<td class="py-3 text-secondary">Certificate</td>
+<td class="py-3">
+<span class="inline-flex items-center gap-1.5 text-warning-pending text-label-mono font-label-mono">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">pending</span> Verifying...
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Audit Trail (Spans 6) -->
+<div class="md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Recent Audit Trail</h3>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="relative pl-4 border-l border-outline-variant/50 space-y-6">
+<!-- Trail Item -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface"><span class="font-semibold">User Role Modified</span> for Admin_Regional</p>
+<p class="text-label-mono font-label-mono text-secondary mt-1">By: SuperAdmin_01</p>
+</div>
+<span class="text-label-mono font-label-mono text-secondary">10:42 AM</span>
+</div>
+</div>
+<!-- Trail Item -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-tertiary ring-4 ring-surface-container-lowest"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface"><span class="font-semibold">Bulk Export Initiated</span> (User Directory)</p>
+<p class="text-label-mono font-label-mono text-secondary mt-1">By: SecOps_Lead</p>
+</div>
+<span class="text-label-mono font-label-mono text-secondary">09:15 AM</span>
+</div>
+</div>
+<!-- Trail Item -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface"><span class="font-semibold">System Backup</span> Completed Successfully</p>
+<p class="text-label-mono font-label-mono text-secondary mt-1">System Automated Task</p>
+</div>
+<span class="text-label-mono font-label-mono text-secondary">03:00 AM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

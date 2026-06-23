@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Field Supervisor Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-surface-variant": "#45464d",
+                "on-surface": "#0b1c30",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#191c1e",
+                "on-error": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#dbe1ff",
+                "surface-dim": "#cbdbf5",
+                "primary": "#003d9b",
+                "surface-bright": "#f8f9ff",
+                "secondary-container": "#316bf3",
+                "on-tertiary-fixed": "#191c1e",
+                "primary-container": "#131b2e",
+                "surface-container-high": "#dce9ff",
+                "on-secondary-fixed-variant": "#003ea8",
+                "error": "#ba1a1a",
+                "on-secondary-fixed": "#00174b",
+                "inverse-on-surface": "#eaf1ff",
+                "background": "#f8f9ff",
+                "outline-variant": "#c6c6cd",
+                "on-primary-fixed": "#131b2e",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "outline": "#76777d",
+                "inverse-primary": "#bec6e0",
+                "tertiary-fixed": "#e0e3e5",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-container": "#e5eeff",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-primary": "#ffffff",
+                "surface": "#f8f9ff",
+                "on-error-container": "#93000a",
+                "surface-variant": "#d3e4fe",
+                "tertiary": "#000000",
+                "primary-fixed-dim": "#bec6e0",
+                "on-primary-container": "#7c839b",
+                "on-background": "#0b1c30",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed-dim": "#b4c5ff",
+                "secondary": "#0051d5",
+                "primary-fixed": "#dae2fd",
+                "inverse-surface": "#213145",
+                "surface-container-highest": "#d3e4fe",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary-container": "#818486",
+                "surface-tint": "#565e74",
+                "surface-container-low": "#eff4ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "base": "8px",
+                "margin-desktop": "32px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1440px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Public Sans"
+                ],
+                "label-sm": [
+                        "Public Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Public Sans"
+                ],
+                "body-sm": [
+                        "Public Sans"
+                ],
+                "headline-sm": [
+                        "Public Sans"
+                ],
+                "label-md": [
+                        "Public Sans"
+                ],
+                "body-md": [
+                        "Public Sans"
+                ],
+                "body-lg": [
+                        "Public Sans"
+                ],
+                "headline-lg": [
+                        "Public Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-sm": [
+                        "20px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #f8f9ff; color: #0b1c30; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-background">
+<!-- Desktop SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-[280px] bg-primary text-on-primary border-r border-outline-variant flex-shrink-0">
+<!-- Header -->
+<div class="p-6 flex items-center gap-4 border-b border-on-primary-fixed-variant">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">S</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-white">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-blue-200">Gov Internship Portal</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-primary border-l-4 border-white mx-2 rounded-r-lg" href="#">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Mahasiswa Divisi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Approval Logbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">grading</span>
+<span class="font-label-md text-label-md">Penilaian Lapangan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md flex-1">Notifikasi</span>
+<span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">3</span>
+</a>
+</nav>
+<!-- Footer -->
+<div class="p-4 border-t border-blue-800 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-blue-100 hover:bg-blue-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-blue-100 hover:bg-blue-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-4 py-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small circular profile picture of a professional government employee wearing a neat uniform, set against a solid light blue background. High resolution, corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSxpgldOcKh318dpkJoDxc_y76LnB9QdAJO07m4hrJyfp-xcDmalEHwTdVMk2AMpwskN25Wo4lpAP2dexoyBK0BZsPrxd0JXCqU2a3VgzU0BmdRrGjT4mulsGtvgCBTMKrM4HP8gbRU2yFyjYUoKwKN16jyQd_ou4Jpc9kRVqed8AGHvYW6nbASxI6wUWJCpEWmpM7vMDqrLBfkpATwhjhXhApkFWpRolKA9BPj5GVqgtInBaTVhgKzHeB3XqiheIuBvtmWT-BYFI"/>
+<div>
+<p class="font-label-md text-label-md text-white">Budi Santoso</p>
+<p class="font-label-sm text-label-sm text-blue-200">Supervisor IT</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- Mobile TopAppBar -->
+<header class="md:hidden flex justify-between items-center w-full px-4 h-16 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-white">S</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">SIMMAGANG</h1>
+</div>
+<button class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8">
+<header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Supervisor Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Divisi Teknologi Informasi - Pemantauan Harian</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Senin, 24 Okt 2023</p>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Quick Stats (Row 1, Full Width) -->
+<div class="md:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Mahasiswa</h3>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">12</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="material-symbols-outlined text-green-600">how_to_reg</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Hadir Hari Ini</h3>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">10</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="material-symbols-outlined text-orange-600">pending_actions</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Logbook Pending</h3>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">8</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary">grading</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Perlu Penilaian</h3>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">3</p>
+</div>
+</div>
+<!-- Logbook Approval Queue (Row 2, Span 8) -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">fact_check</span> Antrean Approval Logbook
+                        </h3>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="p-0 overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-on-surface-variant border-b border-outline-variant">
+<th class="p-3 font-label-md text-label-md">Mahasiswa</th>
+<th class="p-3 font-label-md text-label-md">Tanggal Kegiatan</th>
+<th class="p-3 font-label-md text-label-md">Aktivitas Utama</th>
+<th class="p-3 font-label-md text-label-md text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-3">
+<div class="font-semibold text-on-surface">Ahmad Rizki</div>
+<div class="text-xs text-on-surface-variant">Universitas Indonesia</div>
+</td>
+<td class="p-3">23 Okt 2023</td>
+<td class="p-3 truncate max-w-[200px]">Setup server testing environment</td>
+<td class="p-3 text-right">
+<button class="px-3 py-1 bg-primary text-white rounded text-xs font-semibold hover:bg-blue-800 transition-colors">Review</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-3">
+<div class="font-semibold text-on-surface">Siti Aminah</div>
+<div class="text-xs text-on-surface-variant">ITB</div>
+</td>
+<td class="p-3">23 Okt 2023</td>
+<td class="p-3 truncate max-w-[200px]">Desain UI untuk modul pelaporan</td>
+<td class="p-3 text-right">
+<button class="px-3 py-1 bg-primary text-white rounded text-xs font-semibold hover:bg-blue-800 transition-colors">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-3">
+<div class="font-semibold text-on-surface">Bintang Prakoso</div>
+<div class="text-xs text-on-surface-variant">UGM</div>
+</td>
+<td class="p-3">22 Okt 2023</td>
+<td class="p-3 truncate max-w-[200px]">Optimasi query database pengguna</td>
+<td class="p-3 text-right">
+<button class="px-3 py-1 bg-primary text-white rounded text-xs font-semibold hover:bg-blue-800 transition-colors">Review</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Attendance Overview (Row 2, Span 4) -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">schedule</span> Kehadiran Hari Ini
+                        </h3>
+</div>
+<div class="p-4 flex-1 overflow-y-auto max-h-[300px]">
+<ul class="space-y-3">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-surface-dim" data-alt="Small circular portrait of a young male student looking professional, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvqzT_AchIb-0c0mowpZ3tZCBqCBSblyi6udeEVjfLybe_Mm_ttNEchHTxq3lE11aXkJdEKpw2UvPnDWYuIn7YuBrrAkODLyu7Hc_s2m6LLb9mWabntY4cJIhPTtp3PLg07G4baQdEcZWtzfE73A_SK8icrDvaaRM7XwvWG6xKRsUu99fFfRilNuQHdr6K7HFk7qFZz97BaoaWXz1vl7Agcw3o21akL7EiTFLAGuHmy-eGCL4G1Px_ZLQwO_bVwVYP3CHyNqPeXXU"/>
+<span class="font-body-sm text-body-sm font-semibold">Ahmad Rizki</span>
+</div>
+<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded border border-green-200">Hadir (07:45)</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center text-xs font-bold text-on-surface-variant">SA</div>
+<span class="font-body-sm text-body-sm font-semibold">Siti Aminah</span>
+</div>
+<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded border border-green-200">Hadir (08:10)</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center text-xs font-bold text-on-surface-variant">BP</div>
+<span class="font-body-sm text-body-sm font-semibold">Bintang P.</span>
+</div>
+<span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded border border-orange-200">Sakit</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-surface-dim" data-alt="Small circular portrait of a young female student with glasses, smiling professionally." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfz5fTiD_EB9HbGuj16VD6gLvZoUcbYhyl35SE5PhlYqGXktQ64yl74M85948xm9yxMrilt-EXrhGk6ecVGFiTPxNutUA7h0te2Xy_MjV1jGzfl2RhHAPr9QowoGWaSeA6VkmGBMKhcHhpp0sL9oVtGwFgel1rR5RpmFBM_jt13r2Ru6ojy5AKhQDBCJgopx2v-z21LPsZiE66sGVmy4bZxIs10qxcfbTo6VxGn-mU0JblBih2HHq-36o6awPXm0b_aeYiD1AyYkU"/>
+<span class="font-body-sm text-body-sm font-semibold">Dian Sastro</span>
+</div>
+<span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded border border-gray-300">Belum Absen</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Division Activity Timeline (Row 3, Full Width) -->
+<div class="md:col-span-12 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-4">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">timeline</span> Timeline Aktivitas Divisi IT
+                    </h3>
+<div class="relative pl-6 border-l-2 border-outline-variant ml-4 space-y-6">
+<div class="relative">
+<span class="absolute -left-[31px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface-container-lowest"></span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">10:00 AM</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Siti Aminah mensubmit Logbook harian.</p>
+</div>
+<div class="relative">
+<span class="absolute -left-[31px] top-1 w-4 h-4 bg-primary-fixed-dim rounded-full border-4 border-surface-container-lowest"></span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">09:30 AM</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Ahmad Rizki memulai sesi diskusi proyek dengan tim backend.</p>
+</div>
+<div class="relative">
+<span class="absolute -left-[31px] top-1 w-4 h-4 bg-primary-fixed-dim rounded-full border-4 border-surface-container-lowest"></span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">08:00 AM</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Daily Standup meeting divisi IT selesai.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

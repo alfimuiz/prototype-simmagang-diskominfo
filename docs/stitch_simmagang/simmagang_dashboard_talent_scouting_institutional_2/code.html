@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Talent Scouting Dashboard | SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed": "#d7e2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#1a1b1f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9df",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary": "#11192c",
+                        "on-tertiary-container": "#8e95ae",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7796d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "inverse-surface": "#2f3034",
+                        "surface": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "secondary": "#505f76",
+                        "background": "#faf9fe",
+                        "outline": "#747781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #faf9fe; color: #1a1b1f; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="flex bg-surface-container-lowest min-h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-6 w-64 h-screen sticky top-0 left-0 border-r border-outline-variant shadow-level-1 bg-surface-container-highest">
+<div class="px-lg pb-md mb-md border-b border-outline-variant">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Management System</p>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-sm">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">work</span>
+                        Internship Programs
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary opacity-90 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined icon-fill">group</span>
+                        Participants
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                        Evaluations
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Reports
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-lg pt-md border-t border-outline-variant">
+<ul class="space-y-sm">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Support
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Logout
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-level-1">
+<div class="flex justify-between items-center h-16 px-lg max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="md:hidden font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SIMMAGANG</h2>
+</div>
+<div class="flex-1 max-w-md ml-lg hidden md:block">
+<div class="relative focus-within:ring-2 focus-within:ring-secondary rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border border-outline-variant rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none" placeholder="Search talents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, professional headshot portrait of a young administrator in a light blue collared shirt, facing forward with a neutral, efficient expression, set against a plain light gray background, high quality lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8t-1I6k1xQMEuNQNAmT5Kyobn7tXgQJMm_hVf010_bpnDkDfIoz-PTtV_UYNMvN_KVV5QKJQlVUEqjVRLVH0QIAMDF10kTwBrX5H1Mmz7B0YPDJXIAdVBZuM32zR3_hJ24ftSUvyh6nBG8aUfhPQkG6NF9zLnfk_Sp8-E_6CQL61qZAMgG9zJiVKCvPpF-rtR4OZqKakGn5eUGcJpcFKIkGkB3JmUYw5ypadCFX8KX5zMCr2X6154QuhffQMz03rqHchkhtVieqM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop overflow-y-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-4">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-background mb-xs">Talent Scouting</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor and recruit top performing interns based on verified skills and logbook activity.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-DEFAULT border border-primary hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">download</span>
+                    Export List
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Filters Column (Left) -->
+<div class="lg:col-span-3 space-y-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">filter_alt</span>
+                            Competency Filters
+                        </h3>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Technical Skills</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm rounded-full border border-primary-fixed-dim cursor-pointer hover:bg-primary-fixed-dim">Data Analysis</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded-full border border-outline-variant cursor-pointer hover:bg-surface-container-high">UI/UX Design</span>
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm rounded-full border border-primary-fixed-dim cursor-pointer hover:bg-primary-fixed-dim">Network Security</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded-full border border-outline-variant cursor-pointer hover:bg-surface-container-high">Web Dev</span>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Logbook Performance Rank</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-sm text-body-sm p-2 focus:ring-2 focus:ring-primary focus:outline-none">
+<option>Top 10%</option>
+<option>Top 25%</option>
+<option>Top 50%</option>
+<option>All Ranks</option>
+</select>
+</div>
+<hr class="border-outline-variant"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Institution Type</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<input checked="" class="form-checkbox text-primary rounded-xs border-outline-variant focus:ring-primary" type="checkbox"/>
+                                        University
+                                    </label>
+<label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<input checked="" class="form-checkbox text-primary rounded-xs border-outline-variant focus:ring-primary" type="checkbox"/>
+                                        Vocational High School
+                                    </label>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg bg-surface text-secondary font-label-md text-label-md py-2 border border-outline-variant rounded-DEFAULT hover:bg-surface-container-low transition-colors">
+                            Reset Filters
+                        </button>
+</div>
+</div>
+<!-- Main Results Area (Right) -->
+<div class="lg:col-span-9 space-y-md">
+<!-- Stats Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total Candidates</p>
+<p class="font-headline-md text-headline-md text-on-background">1,248</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Highly Verified Skills</p>
+<p class="font-headline-md text-headline-md text-on-background">342</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container text-on-tertiary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Avg. Logbook Score</p>
+<p class="font-headline-md text-headline-md text-on-background">88.5</p>
+</div>
+</div>
+</div>
+<!-- Ranking Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-[600px]">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Top Ranked Candidates</h3>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-DEFAULT hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-DEFAULT bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest border-b border-outline-variant z-10">
+<tr>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Rank</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Participant Info</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Verified Skills</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Logbook Metric</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-label-lg font-bold">1</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small, sharp headshot of an earnest male student in a neat white shirt, professional setting, neutral modern lighting, minimal gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwMzBgz0iXaWLdMsukV0KJCE017r5Ejyw_pZipqEsNsXZSFkuBSY9GkdzsEh6MXtcExvcF9vIW_vD45Q_wV3OhDXS9IbqR5y9WeYIr4xdMWu8Qmi3fN_mQvDpBZjpxbF93iqeswdaMcuZ5dAIM-NJ0QQGIYKctrkjM_710FAuso2SzIRj_RG4a8_JRVkl1lSN6-9AY-MX1VGqFM0jq-fRo95nNZLEpVMUs4Rg3kHNEGAU9Fr_LXpW0nBYbOA3CvgyTuYyz3CGYY8Y"/>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Budi Santoso</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Universitas Indonesia • IT Dept</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">Python</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">DataViz</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">SQL</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full w-24">
+<div class="h-full bg-primary rounded-full" style="width: 98%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">98/100</span>
+</div>
+</td>
+<td class="p-4">
+<button class="text-secondary hover:text-primary font-label-md text-label-md border border-outline-variant px-3 py-1 rounded-DEFAULT bg-surface-container-lowest hover:bg-surface-container-low">View Profile</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-lg font-bold">2</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small, sharp headshot of a female intern wearing a hijab and a formal gray blazer, confident expression, neutral modern lighting, minimal light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjniz7XwevW1jIrGAqepKRLPxir-cR5hxO22gkb43P3Q3BslgmbHEtMH3K_I0HtvGMWNvAXTd_0k8e83n8vXS3pbjL9t2igL6tgbuUJ-6Z0L-D88diOxF1i0sn-L4oBsNSty-42hGq8GHp5jUOmnNgMDsS9x2YkRgXQyHw-C7AbRcwz5jXfKVQdW_lVUJP1CUUlFHRR_xraZEbCcjiq5dcv7szui3P3k4IDU4JUhYKMNclvU-BwNywc8nIaup90LzM5_vinKp8EAc"/>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Siti Aminah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SMKN 1 Bandung • Networking</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">Cisco</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">Linux</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full w-24">
+<div class="h-full bg-primary rounded-full" style="width: 95%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">95/100</span>
+</div>
+</td>
+<td class="p-4">
+<button class="text-secondary hover:text-primary font-label-md text-label-md border border-outline-variant px-3 py-1 rounded-DEFAULT bg-surface-container-lowest hover:bg-surface-container-low">View Profile</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-lg font-bold">3</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small, sharp headshot of a young male student in glasses and a dark polo shirt, attentive expression, neutral modern lighting, plain corporate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6LdA6orc7lWffsxyt2L1U5x6aIWDqkQZh_qRPmq2SiobGaiD785YyDt0G778mpRSKaP0NjECzwj4MN2g1njvyXNtLleKyHJKvTiXUAx-JwHfoXTWignZtA4vrSkIZy5K8xgAuHEdHDYy5NXdheRteJ6V4dGcb_KIfDDkFMwZJ9UIkk1CXXAiGmvjpS1E880VbNOHJply7MUtQFyWbv1f8IviZQELPK_SXeqLIS8G8u6xolR6cCYFoXbC_2olF-Y7Bo59J8iKYcdk"/>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Agus Setiawan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Telkom Univ • Infosec</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">PenTest</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-code text-code rounded-DEFAULT text-[11px]">Network Sec</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full w-24">
+<div class="h-full bg-primary rounded-full" style="width: 92%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">92/100</span>
+</div>
+</td>
+<td class="p-4">
+<button class="text-secondary hover:text-primary font-label-md text-label-md border border-outline-variant px-3 py-1 rounded-DEFAULT bg-surface-container-lowest hover:bg-surface-container-low">View Profile</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1-3 of 342 verified candidates</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 border border-outline-variant rounded-DEFAULT text-on-surface-variant opacity-50 cursor-not-allowed font-label-sm text-label-sm">Prev</button>
+<button class="px-3 py-1 border border-outline-variant rounded-DEFAULT bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded-DEFAULT text-on-surface hover:bg-surface-container font-label-sm text-label-sm">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded-DEFAULT text-on-surface hover:bg-surface-container font-label-sm text-label-sm">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-md mt-auto bg-surface-container-low border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant opacity-80 mb-2 md:mb-0">
+                © 2024 SIMMAGANG. Government Internship Management System.
+            </div>
+<div class="flex gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-colors" href="#">Contact</a>
+</div>
+</footer>
+</main>
+</body></html>

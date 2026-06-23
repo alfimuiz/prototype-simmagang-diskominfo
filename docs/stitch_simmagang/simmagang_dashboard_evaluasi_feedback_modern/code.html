@@ -1,0 +1,449 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Evaluation &amp; Feedback</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary": "#006a61",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-fixed": "#e1e0ff",
+                    "on-surface-variant": "#45464d",
+                    "secondary-container": "#86f2e4",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "surface": "#f8f9ff",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#76777d",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary": "#000000",
+                    "on-surface": "#0b1c30",
+                    "tertiary-container": "#07006c",
+                    "on-background": "#0b1c30",
+                    "surface-tint": "#565e74",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#89f5e7",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#006f66",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed": "#07006c",
+                    "surface-container": "#e5eeff",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-container": "#7073ff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "xl": "80px",
+                    "margin-desktop": "40px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Public Sans"],
+                    "title-lg": ["Public Sans"],
+                    "headline-lg": ["Public Sans"],
+                    "code": ["monospace"],
+                    "label-md": ["Public Sans"],
+                    "headline-md": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"],
+                    "body-md": ["Public Sans"],
+                    "title-md": ["Public Sans"],
+                    "display-lg": ["Public Sans"],
+                    "body-lg": ["Public Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for inner areas */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c6c6cd; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #76777d; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden flex h-screen">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface-container-low shadow-md h-screen w-64 fixed left-0 top-0 flex flex-col py-xl z-20">
+<!-- Header -->
+<div class="px-lg mb-lg flex flex-col items-start">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">S</div>
+<span class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Admin Portal</span>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+<!-- Active Tab: Reports (Semantic match for Evaluation & Feedback) -->
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg group" href="#">
+<span class="material-symbols-outlined fill-icon">analytics</span>
+<span class="font-label-md text-label-md font-bold">Reports</span>
+</a>
+</div>
+<!-- CTA & Footer Tabs -->
+<div class="px-lg flex flex-col gap-sm mt-auto">
+<button class="w-full bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-label-md text-label-md rounded-lg py-sm transition-colors shadow-sm mb-sm">
+                Post Internship
+            </button>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 h-full overflow-y-auto bg-background p-margin-desktop">
+<!-- Page Header -->
+<header class="flex justify-between items-end mb-xl">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Performance Intelligence</p>
+<h1 class="font-display-lg text-display-lg text-on-background font-bold tracking-tight">Evaluation &amp; Feedback</h1>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface transition-colors shadow-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-title-md">calendar_month</span>
+                    Last 90 Days
+                    <span class="material-symbols-outlined text-title-md">arrow_drop_down</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-secondary text-on-secondary rounded-lg hover:bg-on-secondary-fixed-variant transition-colors shadow-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-title-md">download</span>
+                    Export Report
+                </button>
+</div>
+</header>
+<!-- Aggregate Statistics (Level 1 Cards) -->
+<section class="grid grid-cols-12 gap-gutter mb-lg">
+<!-- Stat 1 -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-display-lg">mood</span>
+</div>
+<div class="flex flex-col h-full relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant mb-sm">Global Intern Satisfaction</span>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-secondary font-black leading-none">4.8</span>
+<span class="font-title-lg text-title-lg text-on-surface-variant leading-none pb-xs">/ 5.0</span>
+</div>
+<div class="flex items-center gap-xs mt-auto pt-sm border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-secondary text-body-sm">trending_up</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">+0.2 from last cycle</span>
+</div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-display-lg">workspace_premium</span>
+</div>
+<div class="flex flex-col h-full relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant mb-sm">Mentor Effectiveness Index</span>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-background font-black leading-none">92</span>
+<span class="font-title-lg text-title-lg text-on-surface-variant leading-none pb-xs">%</span>
+</div>
+<div class="flex items-center gap-xs mt-auto pt-sm border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant text-body-sm">horizontal_rule</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stable across departments</span>
+</div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-display-lg">assignment_turned_in</span>
+</div>
+<div class="flex flex-col h-full relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant mb-sm">Evaluation Completion Rate</span>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-background font-black leading-none">87</span>
+<span class="font-title-lg text-title-lg text-on-surface-variant leading-none pb-xs">%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-sm mb-auto">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 87%"></div>
+</div>
+<div class="flex items-center gap-xs mt-auto pt-sm border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-error text-body-sm">warning</span>
+<span class="font-body-sm text-body-sm text-error font-semibold">13 pending supervisor reviews</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Analytics Bento Grid -->
+<section class="grid grid-cols-12 gap-gutter mb-lg h-96">
+<!-- Main Chart Area -->
+<div class="col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-md text-title-md text-on-background font-bold">Sentiment Trends</h2>
+<div class="flex gap-sm">
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant"><div class="w-2 h-2 rounded-full bg-secondary"></div> Interns</span>
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant"><div class="w-2 h-2 rounded-full bg-primary-fixed-dim"></div> Supervisors</span>
+</div>
+</div>
+<!-- CSS Simulated Bar Chart for strict structural layout without relying on external charting libs -->
+<div class="flex-1 flex items-end justify-between gap-sm pt-md border-b border-surface-container-high relative">
+<!-- Y Axis Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-surface-container-highest"></div>
+<div class="w-full h-px bg-surface-container-highest"></div>
+<div class="w-full h-px bg-surface-container-highest"></div>
+<div class="w-full h-px bg-surface-container-highest"></div>
+<div class="w-full h-px bg-surface-container-highest"></div>
+</div>
+<!-- Bars -->
+<div class="flex gap-xs items-end h-full w-full justify-center z-10 group relative">
+<div class="w-8 bg-secondary rounded-t-sm transition-all h-[60%] group-hover:opacity-80"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm transition-all h-[55%] group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 font-label-md text-label-md text-on-surface-variant">Jan</span>
+</div>
+<div class="flex gap-xs items-end h-full w-full justify-center z-10 group relative">
+<div class="w-8 bg-secondary rounded-t-sm transition-all h-[65%] group-hover:opacity-80"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm transition-all h-[70%] group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 font-label-md text-label-md text-on-surface-variant">Feb</span>
+</div>
+<div class="flex gap-xs items-end h-full w-full justify-center z-10 group relative">
+<div class="w-8 bg-secondary rounded-t-sm transition-all h-[80%] group-hover:opacity-80"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm transition-all h-[75%] group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 font-label-md text-label-md text-on-surface-variant">Mar</span>
+</div>
+<div class="flex gap-xs items-end h-full w-full justify-center z-10 group relative">
+<div class="w-8 bg-secondary rounded-t-sm transition-all h-[85%] group-hover:opacity-80"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm transition-all h-[82%] group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 font-label-md text-label-md text-on-surface-variant">Apr</span>
+</div>
+<div class="flex gap-xs items-end h-full w-full justify-center z-10 group relative">
+<div class="w-8 bg-secondary rounded-t-sm transition-all h-[95%] group-hover:opacity-80"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm transition-all h-[88%] group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 font-label-md text-label-md text-on-surface-variant">May</span>
+</div>
+</div>
+</div>
+<!-- Sentiment Distribution Breakdown -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col">
+<h2 class="font-title-md text-title-md text-on-background font-bold mb-md">Sentiment Distribution</h2>
+<div class="flex-1 flex flex-col justify-center gap-md">
+<!-- Positive -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs">
+<span class="text-on-background flex items-center gap-xs"><span class="material-symbols-outlined text-secondary text-body-md">sentiment_satisfied</span> Positive</span>
+<span class="font-bold text-secondary">72%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<!-- Neutral -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs">
+<span class="text-on-background flex items-center gap-xs"><span class="material-symbols-outlined text-on-surface-variant text-body-md">sentiment_neutral</span> Neutral</span>
+<span class="font-bold text-on-surface-variant">21%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-outline h-2 rounded-full" style="width: 21%"></div>
+</div>
+</div>
+<!-- Negative -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs">
+<span class="text-on-background flex items-center gap-xs"><span class="material-symbols-outlined text-error text-body-md">sentiment_dissatisfied</span> Needs Improvement</span>
+<span class="font-bold text-error">7%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-error h-2 rounded-full" style="width: 7%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Qualitative Feedback Stream -->
+<section class="mt-lg">
+<div class="flex justify-between items-end mb-md border-b border-outline-variant pb-sm">
+<h2 class="font-headline-md text-headline-md text-on-background font-bold">Recent Qualitative Feedback</h2>
+<div class="flex gap-sm">
+<button class="font-label-md text-label-md text-secondary border-b-2 border-secondary pb-xs px-xs">All Sources</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-background pb-xs px-xs">Interns</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-background pb-xs px-xs">Supervisors</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<!-- Feedback Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a young female intern in a modern, brightly lit office environment, wearing a dark blazer over a crisp white blouse, smiling confidently. Soft depth of field, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZoMn9tuRfItKFEQxmm_EcwpLFfS1gDGsFsRUEBvJSiNbE4eM4POcw2kdV5gWzANjOcVHEHy-Fm2lbtbp97wroAvajrxoCr6whuY0gTBeJ-CZhs23XE700Y7c_P2dOsuezczy2IpJkbK5qQJjMmpjFl5Rpyge9WAK_z7s4tggcLsvJ7JQ1Ur71MpXzWnlKZHurPrdZE05iMCKGcYyYkWq9XOnI1yUzof34y95fMVG9tFAsXIvhun_bC7x8fvFQkgEiUCUdcjYU5rM">
+<div>
+<h3 class="font-title-md text-title-md text-on-background leading-tight">Sarah Jenkins</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Intern, Data Engineering Team</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-body-sm">check_circle</span> Positive
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-background mb-md">
+                        "The onboarding process was incredibly smooth. My mentor, David, provided clear expectations and was always available for questions. I feel like I made a real impact on the Q3 pipeline project."
+                    </p>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Submitted: Oct 24, 2023</span>
+<button class="text-secondary hover:underline flex items-center gap-xs">View Full Evaluation <span class="material-symbols-outlined text-body-sm">arrow_forward</span></button>
+</div>
+</div>
+<!-- Feedback Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center font-bold text-title-md">
+                                MR
+                            </div>
+<div>
+<h3 class="font-title-md text-title-md text-on-background leading-tight">Marcus Reed</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Supervisor, Product Design</p>
+</div>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-body-sm">remove</span> Neutral
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-background mb-md">
+                        "The intern's technical skills were solid, but there is room for improvement in proactive communication during cross-functional meetings. We will focus on presentation skills in the next sprint."
+                    </p>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Submitted: Oct 22, 2023</span>
+<button class="text-secondary hover:underline flex items-center gap-xs">View Full Evaluation <span class="material-symbols-outlined text-body-sm">arrow_forward</span></button>
+</div>
+</div>
+<!-- Feedback Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a middle-aged male supervisor in a modern tech office, wearing a neatly pressed light blue dress shirt. The lighting is bright and even, indicating a clean, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBSlWpS1MDktF4eeVtd9j91KN6VLllYLXrqfsL0ir_CiyJe4m0bS17xi4i3wXisgXkfUkgZ4u1Btx9cN_-O_jIEyneHNQ0z7b1qkALNfT9mzZhVaw-ZcZdM4aMwJkwmrCcr8ftXB8X37D3dgB-NPI3K-ofSX3ihvh_0ksdapzgc1Fuunb-lDV7U814MD5hsM8-9Ajeg-myfc76-AdUQXt-i28y6qUt7Q5yG_NNzwANoCupK9wUTQU4sWtsd-okr6-57kdy6HZsInA">
+<div>
+<h3 class="font-title-md text-title-md text-on-background leading-tight">Dr. Emily Chen</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Supervisor, Research &amp; Dev</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-body-sm">check_circle</span> Positive
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-background mb-md">
+                        "Outstanding performance. They tackled complex algorithms with a high degree of autonomy. Definitely a strong candidate for a return offer next year."
+                    </p>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Submitted: Oct 20, 2023</span>
+<button class="text-secondary hover:underline flex items-center gap-xs">View Full Evaluation <span class="material-symbols-outlined text-body-sm">arrow_forward</span></button>
+</div>
+</div>
+<!-- Feedback Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-title-md">
+                                AT
+                            </div>
+<div>
+<h3 class="font-title-md text-title-md text-on-background leading-tight">Alex Thompson</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Intern, Marketing</p>
+</div>
+</div>
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-body-sm">error</span> Needs Attention
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-background mb-md">
+                        "I felt somewhat isolated during the first few weeks. The project scope wasn't clearly defined initially, leading to some rework. Things improved after the mid-point check-in."
+                    </p>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Submitted: Oct 18, 2023</span>
+<button class="text-secondary hover:underline flex items-center gap-xs">View Full Evaluation <span class="material-symbols-outlined text-body-sm">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom padding for scroll -->
+<div class="h-xl"></div>
+</main>
+</body></html>

@@ -1,0 +1,40 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "SIMMAGANG" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/dashboard
+        - generic [ref=e6]: SM
+      - generic [ref=e15]:
+        - button "Notifikasi" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: Notifikasi
+          - img [ref=e20]
+        - button "A" [ref=e83] [cursor=pointer]:
+          - generic [ref=e25]: A
+        - button "Buka modul" [ref=e84] [cursor=pointer]:
+          - img [ref=e85]
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - paragraph [ref=e57]: Admin Panel
+        - heading "Daftar Pengajuan Magang" [level=2] [ref=e59]
+      - navigation "Breadcrumb" [ref=e60]:
+        - link "Dashboard" [ref=e61] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/dashboard
+        - generic [ref=e62]: /
+        - generic [ref=e63]: Pengajuan
+    - table [ref=e67]:
+      - rowgroup [ref=e68]:
+        - row "Mahasiswa Divisi Periode Berkas Status Aksi" [ref=e69]:
+          - columnheader "Mahasiswa" [ref=e70]
+          - columnheader "Divisi" [ref=e71]
+          - columnheader "Periode" [ref=e72]
+          - columnheader "Berkas" [ref=e73]
+          - columnheader "Status" [ref=e74]
+          - columnheader "Aksi" [ref=e75]
+      - rowgroup [ref=e76]:
+        - row "Belum ada pengajuan." [ref=e77]:
+          - cell "Belum ada pengajuan." [ref=e78]
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]: SIMMAGANG Diskominfo
+      - generic [ref=e82]: Manajemen magang, absensi, laporan, dan penilaian.

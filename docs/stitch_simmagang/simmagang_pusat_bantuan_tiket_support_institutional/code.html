@@ -1,0 +1,408 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Help Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#54647a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#24467c",
+                    "on-tertiary-fixed": "#131b2e",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eeedf2",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#262e42",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary": "#00193c",
+                    "surface": "#faf9fe",
+                    "surface-variant": "#e3e2e7",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#3e5e95",
+                    "inverse-surface": "#2f3034",
+                    "background": "#faf9fe",
+                    "on-primary-fixed": "#001b3f",
+                    "secondary": "#505f76",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "outline": "#747781",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#43474f",
+                    "on-surface": "#1a1b1f",
+                    "on-background": "#1a1b1f",
+                    "secondary-container": "#d0e1fb",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "primary-container": "#002d62",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "surface-container-low": "#f4f3f8",
+                    "inverse-primary": "#abc7ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#0b1c30",
+                    "inverse-on-surface": "#f1f0f5",
+                    "surface-container-high": "#e8e7ed",
+                    "tertiary": "#11192c",
+                    "primary-fixed-dim": "#abc7ff",
+                    "surface-dim": "#dad9df",
+                    "tertiary-fixed": "#dae2fd",
+                    "outline-variant": "#c4c6d1",
+                    "on-tertiary-container": "#8e95ae",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#7796d1",
+                    "primary-fixed": "#d7e2ff",
+                    "surface-bright": "#faf9fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "max-content-width": "1440px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "headline-md": [
+                            "Public Sans"
+                    ],
+                    "code": [
+                            "JetBrains Mono"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "headline-sm": [
+                            "Public Sans"
+                    ],
+                    "headline-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "label-md": [
+                            "Public Sans"
+                    ],
+                    "headline-xl": [
+                            "Public Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "code": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop h-20 shrink-0 sticky top-0 z-50 transition-colors duration-200">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">SIMMAGANG</span>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-on-surface-variant text-on-surface-variant dark:text-secondary-fixed-dim transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Account" class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-on-surface-variant text-on-surface-variant dark:text-secondary-fixed-dim transition-colors duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto w-full bg-background focus:outline-none" tabindex="-1">
+<div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-desktop py-xl space-y-2xl">
+<!-- Hero Section: Search & Title -->
+<section class="flex flex-col items-center text-center space-y-lg py-xl rounded-xl bg-surface-container-low border border-outline-variant relative overflow-hidden">
+<!-- Subtle background pattern via CSS -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(var(--tw-colors-primary) 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="relative z-10 space-y-sm max-w-2xl mx-auto px-md">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">How can we help you today?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Search our knowledge base or check your support tickets.</p>
+</div>
+<div class="relative w-full max-w-2xl mx-auto z-10 px-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant">search</span>
+<input aria-label="Search help articles" class="w-full pl-12 pr-4 py-4 rounded-lg border border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none font-body-lg text-body-lg transition-all duration-200 shadow-sm" placeholder="Search articles, topics, or errors..." type="text">
+<button class="absolute right-2 px-4 py-2 bg-primary text-on-primary rounded-md font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200">Search</button>
+</div>
+</div>
+</section>
+<!-- Help Categories Bento Grid -->
+<section aria-labelledby="categories-heading" class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-primary" id="categories-heading">Knowledge Base</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- General Category Card -->
+<a class="group flex flex-col p-lg rounded-xl bg-surface border border-outline-variant hover:border-primary hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
+<div class="flex items-center gap-sm mb-md">
+<div class="p-3 bg-secondary-container rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined fill">info</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">General</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-1">Platform overview, account management, and basic internship procedures.</p>
+<ul class="space-y-sm">
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Getting Started Guide
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Updating Profile Info
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Password Reset
+                                </li>
+</ul>
+<div class="mt-md pt-md border-t border-outline-variant text-right">
+<span class="font-label-lg text-label-lg text-primary flex items-center justify-end gap-xs group-hover:translate-x-1 transition-transform">View all <span class="material-symbols-outlined text-[18px]">arrow_forward</span></span>
+</div>
+</a>
+<!-- Technical Category Card -->
+<a class="group flex flex-col p-lg rounded-xl bg-surface border border-outline-variant hover:border-primary hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
+<div class="flex items-center gap-sm mb-md">
+<div class="p-3 bg-tertiary-container rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined fill">build</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Technical</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-1">System errors, upload issues, and platform troubleshooting.</p>
+<ul class="space-y-sm">
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Document Upload Errors
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Browser Compatibility
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Clearing Cache
+                                </li>
+</ul>
+<div class="mt-md pt-md border-t border-outline-variant text-right">
+<span class="font-label-lg text-label-lg text-primary flex items-center justify-end gap-xs group-hover:translate-x-1 transition-transform">View all <span class="material-symbols-outlined text-[18px]">arrow_forward</span></span>
+</div>
+</a>
+<!-- Certification Category Card -->
+<a class="group flex flex-col p-lg rounded-xl bg-surface border border-outline-variant hover:border-primary hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
+<div class="flex items-center gap-sm mb-md">
+<div class="p-3 bg-surface-tint text-on-primary rounded-lg">
+<span class="material-symbols-outlined fill">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Certification</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-1">Final reports, evaluation processes, and certificate issuance.</p>
+<ul class="space-y-sm">
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Final Report Guidelines
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Mentor Evaluation Form
+                                </li>
+<li class="flex items-center gap-xs font-body-sm text-body-sm text-primary hover:underline">
+<span class="material-symbols-outlined text-[16px]">article</span> Downloading E-Certificate
+                                </li>
+</ul>
+<div class="mt-md pt-md border-t border-outline-variant text-right">
+<span class="font-label-lg text-label-lg text-primary flex items-center justify-end gap-xs group-hover:translate-x-1 transition-transform">View all <span class="material-symbols-outlined text-[18px]">arrow_forward</span></span>
+</div>
+</a>
+</div>
+</section>
+<!-- Active Support Tickets Section -->
+<section aria-labelledby="tickets-heading" class="space-y-md">
+<div class="flex justify-between items-end border-b border-outline-variant pb-sm">
+<h2 class="font-headline-md text-headline-md text-primary" id="tickets-heading">Active Support Tickets</h2>
+<button class="font-label-lg text-label-lg text-primary hover:text-primary-container flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> New Ticket
+                        </button>
+</div>
+<!-- Tickets Table -->
+<div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-md font-label-lg text-label-lg text-on-surface-variant font-semibold">Ticket ID</th>
+<th class="p-md font-label-lg text-label-lg text-on-surface-variant font-semibold">Subject</th>
+<th class="p-md font-label-lg text-label-lg text-on-surface-variant font-semibold">Status</th>
+<th class="p-md font-label-lg text-label-lg text-on-surface-variant font-semibold">Last Updated</th>
+<th class="p-md font-label-lg text-label-lg text-on-surface-variant font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code text-code text-on-surface-variant">#TKT-2024-089</td>
+<td class="p-md">Error uploading final report PDF</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-secondary-container text-on-secondary-container">
+                                            In Progress
+                                        </span>
+</td>
+<td class="p-md text-on-surface-variant">2 hours ago</td>
+<td class="p-md text-right">
+<button class="font-label-md text-label-md text-primary hover:underline">View</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code text-code text-on-surface-variant">#TKT-2024-072</td>
+<td class="p-md">Question regarding attendance logging</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-surface-container-highest text-on-surface">
+                                            Waiting on User
+                                        </span>
+</td>
+<td class="p-md text-on-surface-variant">Yesterday</td>
+<td class="p-md text-right">
+<button class="font-label-md text-label-md text-primary hover:underline">View</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code text-code text-on-surface-variant">#TKT-2024-015</td>
+<td class="p-md">Mentor assignment correction requested</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-surface-dim text-on-surface-variant">
+                                            Closed
+                                        </span>
+</td>
+<td class="p-md text-on-surface-variant">Oct 12, 2024</td>
+<td class="p-md text-right">
+<button class="font-label-md text-label-md text-primary hover:underline">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-on-surface border-t border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop py-stack-md shrink-0 transition-opacity duration-200 mt-auto min-h-[64px]">
+<div class="font-label-md text-label-md font-bold text-primary">
+            SIMMAGANG
+        </div>
+<div class="font-caption text-caption text-secondary dark:text-secondary-fixed">
+            © 2024 SIMMAGANG Government Internship Portal. All Rights Reserved.
+        </div>
+<div class="flex gap-md font-caption text-caption">
+<a class="text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Accessibility</a>
+<a class="text-primary dark:text-inverse-primary underline hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</body></html>

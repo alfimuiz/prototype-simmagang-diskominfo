@@ -1,0 +1,372 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Alumni Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-secondary-fixed": "#00201d",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-highest": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "on-surface": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#86f2e4",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#07006c",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006a61",
+                        "outline": "#76777d",
+                        "secondary-fixed": "#89f5e7",
+                        "on-primary-container": "#7c839b",
+                        "on-error-container": "#93000a",
+                        "on-background": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-tertiary-fixed": "#07006c",
+                        "inverse-surface": "#213145",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c6c6cd",
+                        "surface-variant": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-container": "#006f66",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#7073ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "margin-desktop": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Public Sans"],
+                        "code": ["monospace"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "title-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "title-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar Shared Component -->
+<nav class="hidden md:flex bg-surface-container-low h-screen w-64 fixed left-0 top-0 shadow-md flex-col h-full py-xl z-50">
+<div class="px-lg mb-xl flex flex-col items-center justify-center">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary text-center tracking-tight">SIMMAGANG</h1>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase mt-xs">Admin Portal</span>
+</div>
+<div class="flex-1 overflow-y-auto w-full">
+<ul class="flex flex-col gap-base w-full px-sm">
+<!-- Dashboard -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<!-- Interns - ACTIVE -->
+<li>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg group-hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md font-bold">Interns</span>
+</a>
+</li>
+<!-- Applications -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+</li>
+<!-- Placements -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+</li>
+<!-- Reports -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group-hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-md mt-auto mb-lg w-full flex justify-center">
+<button class="bg-secondary text-on-secondary font-title-md text-title-md px-md py-sm rounded-lg w-full hover:opacity-90 transition-opacity">
+                Post Internship
+            </button>
+</div>
+<div class="w-full px-sm pb-md">
+<ul class="flex flex-col gap-base">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar Shared Component -->
+<header class="bg-surface-container-lowest w-full top-0 sticky shadow-sm z-40 border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-desktop py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-md md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary tracking-tight">SIMMAGANG</h1>
+</div>
+<div class="hidden md:flex items-center relative max-w-md w-full ml-lg">
+<span class="material-symbols-outlined absolute left-sm text-outline" data-icon="search">search</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all font-body-md text-body-md text-on-surface" placeholder="Search directory..." type="text">
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden ml-sm border border-outline-variant cursor-pointer">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an administrator in a well-lit, modern office setting. The lighting is soft and flattering, creating a high-key, clean aesthetic. The subject is wearing business casual attire. The background is slightly blurred." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqDMw-Y0FwMin6HjXFwHeb2zRYVEVe6RbyGiVqDpcLkzsCwbYpkGXTVdi1XwxgX9KC-5ZVCZDXJJmsDwBEuSz7pmpEukQjTPAPosZB2u1-g1CueJfy5bWrNajELB-IppfM15RxpgXgvMv-KSiBJGDsp6Y-_u4jBrbMFTpsw2hvEjwHFmxupaPWL0kXp9d7oBjQARkyrOGlqYpWf-XddWD7eDajgaTZ7xK-4FputoMsvndgFLjlA5d7yQ_1ACbbjaiabZ7hDSKPyA8">
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-surface max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-lg">
+<h2 class="font-display-lg text-display-lg text-on-surface">Alumni Directory</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm max-w-2xl">Access verified digital portfolios, skills, and placement histories of our former interns.</p>
+</div>
+<!-- Filters & Actions -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md mb-xl flex flex-col md:flex-row gap-md items-end md:items-center justify-between">
+<div class="flex flex-col md:flex-row gap-md w-full md:w-auto">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Batch / Year</label>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+<option>All Years</option>
+<option>2023 Fall</option>
+<option>2023 Summer</option>
+<option>2022</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Division</label>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+<option>All Divisions</option>
+<option>Engineering</option>
+<option>Design</option>
+<option>Data Science</option>
+</select>
+</div>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-md py-sm rounded-lg font-title-md text-title-md hover:bg-surface-container-low transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+                        More Filters
+                    </button>
+<button class="bg-secondary text-on-secondary px-md py-sm rounded-lg font-title-md text-title-md hover:opacity-90 transition-opacity flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Export List
+                    </button>
+</div>
+</div>
+<!-- Directory Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col hover:shadow-md transition-shadow">
+<div class="flex items-start gap-md mb-md">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a young female software engineer looking confidently at the camera. The setting is a bright, modern tech office with blurred glass walls in the background. The aesthetic is clean, light, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA051Gdu8s_sC4_CK3HPTFEKbTeB3NSep9kPHuwopg5TORvC-pbHGJ5MPz4qdKMySDvlrbptEivgNqlHrMjVQRN2V-iXJZn1KU1B0D4biXRHXTAOHI0TSiIYFvrRacuDpK41YKMmXPUG9qnpIpdcw0xkJ-cpUV6pylSuh9m3bXUw9giE0kzlyoeLobcW98pfHHvLIpzmG_90jqtjBsu5Gp_A3g1zL_Hb6RUzF-f80lISXjC7OFk1SlWUvFBM-5AgUDyC-7CZbncNw">
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Sarah Jenkins</h3>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Software Engineering Intern</p>
+<div class="flex items-center gap-xs mt-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Batch: Summer 2023</span>
+</div>
+</div>
+</div>
+<div class="mb-md flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-wider">Certified Skills</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">React</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">Node.js</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">TypeScript</span>
+</div>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="LinkedIn">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="GitHub">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</button>
+</div>
+<button class="text-secondary border border-secondary px-sm py-xs rounded-lg font-title-md text-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col hover:shadow-md transition-shadow">
+<div class="flex items-start gap-md mb-md">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young male UX designer in a creative studio setting. The lighting is natural and inviting, highlighting a thoughtful expression. The background features subtle design mockups pinned to a board. The overall tone is modern and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMNSvRZpDAVeSnpbZO_92C8UWx72hdutexrEiMIzpwZx4a_x1GR7CyMjbxaQXoQaj6dZv_reg1rbFbfXSem-yaIL-IZ5cwIZvkxEUG4Yqh1Qq2NGmaKUOo-V9yxATMGPq4ZwrXYlRdvhLuVgCAyLyooUFVwbow0cz3a2GwIdRQE4PeOwejjbGxuheca50I2bObFC-lok-Zs7FKlZhllnQ_AgsdvEGEF1hm_eVOUCfE16IW4nte_i2ZxOrXLKn1OQs-65rd82pR09I">
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">David Chen</h3>
+<p class="font-body-sm text-body-sm text-secondary font-medium">UX Research Intern</p>
+<div class="flex items-center gap-xs mt-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Batch: Fall 2023</span>
+</div>
+</div>
+</div>
+<div class="mb-md flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-wider">Certified Skills</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">User Testing</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">Figma</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">Prototyping</span>
+</div>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="Portfolio">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+</div>
+<button class="text-secondary border border-secondary px-sm py-xs rounded-lg font-title-md text-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col hover:shadow-md transition-shadow">
+<div class="flex items-start gap-md mb-md">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female data science intern with a confident smile. She is in a minimalist, bright office environment with soft white walls. The style is sharp, clean, and forward-looking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC3vTvuN_d_-eeIKRPhoTJphJC_f6vSG6E7te--L0egVihn9tIPCmN0RShaNjA4oOZ-48QpeZAOO7jB8N3KrCc70uqRwmwIGImyx3E1WY4Rf-hFmD93KYAnSbDZjFuWBrDjY3p9X1NciLfdaw3Ys0gMiyPrQxjs6PE2lMC0hb8tgkrT1z07zxIa2aiGW918flGS8Abf9i8mk-ehHkmYv-bWLlRy4xFmM0ZYY01BG23elG4uZ8Ay_mZjJdq2g68ZMwWDjlIrLFTZ80">
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Elena Rodriguez</h3>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Data Science Intern</p>
+<div class="flex items-center gap-xs mt-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Batch: Summer 2022</span>
+</div>
+</div>
+</div>
+<div class="mb-md flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-wider">Certified Skills</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">Python</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">SQL</span>
+<span class="bg-surface-container-low text-on-surface px-sm py-[2px] rounded-full font-label-md text-label-md">Machine Learning</span>
+</div>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="GitHub">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</button>
+</div>
+<button class="text-secondary border border-secondary px-sm py-xs rounded-lg font-title-md text-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+                            View Portfolio
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

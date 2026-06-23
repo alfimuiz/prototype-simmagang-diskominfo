@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelola Pengajuan &amp; Penempatan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-primary-container": "#7c839b",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#89f5e7",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#07006c",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005049",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00201d",
+                        "on-secondary-container": "#006f66",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-tertiary-container": "#7073ff",
+                        "outline": "#76777d",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#86f2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "base": "8px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "title-lg": ["Public Sans"],
+                        "code": ["monospace"],
+                        "title-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; } /* Fluid Grid Background Level 0 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 1px 3px rgba(15, 23, 42, 0.08);
+        }
+        .kanban-column {
+            min-height: 500px;
+        }
+        
+        /* Scrollbar styling for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar (from JSON) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest shadow-md h-screen w-64 fixed left-0 top-0 flex flex-col py-xl z-20">
+<div class="px-gutter mb-lg">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Admin Portal</p>
+</div>
+<div class="px-gutter mb-md">
+<button class="w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-label-md text-label-md py-sm rounded-lg transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Post Internship
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto mt-md">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span>Interns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span>Applications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-on-secondary-fixed-variant border-l-4 border-secondary rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+<span>Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">analytics</span>
+<span>Reports</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">help</span>
+<span>Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">logout</span>
+<span>Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col h-screen overflow-hidden bg-[#F8FAFC]">
+<!-- TopNavBar (from JSON, modified for inner canvas context) -->
+<header class="bg-surface-container-lowest dark:bg-surface-container w-full top-0 sticky border-b border-outline-variant dark:border-outline shadow-sm z-10">
+<div class="flex justify-between items-center px-margin-desktop py-md w-full max-w-container-max mx-auto">
+<div class="flex-1 flex items-center gap-md">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold tracking-tight">Kelola Pengajuan &amp; Penempatan</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-[36px] pr-sm py-xs border border-[#CBD5E1] rounded-lg font-body-sm text-body-sm w-64 focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/20 transition-all bg-white" placeholder="Search applicants..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover ml-xs" data-alt="A professional headshot of a young asian woman in a modern corporate setting, soft studio lighting, representing a system administrator profile picture. Professional tech-forward modern governance style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1Tjhv2pPSN-YKdo8PDP06zt2TA3401DS4A8Ql2Zut68XXV1jIrnjn5wZw65Ct00BrOmBDwcNIrsUC6eGdoAcNwWeTEdDdYUlvAyNRTKWB8UOxR_c7V62lSZZzuSePswD7ahkDR5phZHIyTO_adpTKrZXeINkjTbV5TqNKDk2y31Ra2wi5RuBgFsThSaIix2La5ZmXdWVnPBq8rwdP9Guua3ILufReRd6-GL3lrokn5VOR_3pmdtu9VySqkPkPVkqqbH2Qzr0ht-I"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden p-gutter">
+<!-- Filters & Controls Row -->
+<div class="flex justify-between items-center mb-md min-w-[1000px]">
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-sm py-xs bg-white border border-[#CBD5E1] rounded-lg font-label-md text-label-md text-on-surface-variant hover:border-[#0D9488] hover:text-[#0D9488] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                        Filters
+                    </button>
+<button class="flex items-center gap-xs px-sm py-xs bg-white border border-[#CBD5E1] rounded-lg font-label-md text-label-md text-on-surface-variant hover:border-[#0D9488] hover:text-[#0D9488] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+                        Sort by: Date
+                    </button>
+</div>
+<div class="flex bg-white rounded-lg border border-[#CBD5E1] p-xs shadow-sm">
+<button class="px-sm py-xs bg-surface-container-low text-secondary rounded font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">view_kanban</span>
+                        Board
+                    </button>
+<button class="px-sm py-xs text-on-surface-variant hover:bg-surface-container-low rounded font-label-md text-label-md flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">list</span>
+                        List
+                    </button>
+</div>
+</div>
+<!-- Kanban Board Area -->
+<div class="flex gap-gutter h-[calc(100%-60px)] pb-md overflow-x-auto min-w-[1000px]">
+<!-- Column: Applied -->
+<div class="flex flex-col w-[320px] shrink-0">
+<div class="flex items-center justify-between mb-sm px-xs">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                            Applied
+                            <span class="bg-[#F1F5F9] text-on-surface-variant text-[12px] py-[2px] px-sm rounded-full font-semibold">12</span>
+</h3>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column bg-[#F1F5F9] rounded-lg p-sm space-y-sm overflow-y-auto border border-[#E2E8F0]">
+<!-- Card 1 -->
+<div class="glass-card rounded-lg p-sm cursor-grab active:cursor-grabbing hover:border-[#0D9488] transition-colors group">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">IT Dept</span>
+<span class="text-on-surface-variant text-[12px]">2d ago</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Budi Santoso</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Universitas Indonesia • Software Engineering</p>
+<div class="flex items-center justify-between mt-sm pt-sm border-t border-[#E2E8F0]">
+<div class="flex -space-x-2">
+<!-- Placeholder for reviewers/mentors -->
+<div class="w-6 h-6 rounded-full bg-[#E2E8F0] border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">?</div>
+</div>
+<button class="text-[#0D9488] font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-lg p-sm cursor-grab active:cursor-grabbing hover:border-[#0D9488] transition-colors group">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Marketing</span>
+<span class="text-on-surface-variant text-[12px]">3d ago</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Siti Aminah</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">ITB • Digital Communications</p>
+<div class="flex items-center justify-between mt-sm pt-sm border-t border-[#E2E8F0]">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#E2E8F0] border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">?</div>
+</div>
+<button class="text-[#0D9488] font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Interview -->
+<div class="flex flex-col w-[320px] shrink-0">
+<div class="flex items-center justify-between mb-sm px-xs">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                            Interview
+                            <span class="bg-surface-container-high text-tertiary-container text-[12px] py-[2px] px-sm rounded-full font-semibold">4</span>
+</h3>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column bg-[#F1F5F9] rounded-lg p-sm space-y-sm overflow-y-auto border border-[#E2E8F0]">
+<!-- Card 3 -->
+<div class="glass-card rounded-lg p-sm cursor-grab active:cursor-grabbing hover:border-[#0D9488] transition-colors group">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">IT Dept</span>
+<span class="text-amber-600 bg-amber-50 font-label-md text-[10px] px-2 py-1 rounded-full">Today 14:00</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Ahmad Ridwan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">UGM • Data Science</p>
+<div class="flex items-center justify-between mt-sm pt-sm border-t border-[#E2E8F0]">
+<div class="flex -space-x-2">
+<img alt="Mentor" class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Small circular avatar of an indonesian male tech lead mentor with glasses, smiling lightly. Professional modern corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgUEnKNTX0piXvYj9GZgElYPcaLxEt2rUbO-jrdxTfzE33s7nuxdtn-OFBb5Q_OBZfp9t166mY2wJoH_I1zjw_q5ZqjpA28gB6fGC6QWE8ovJ0eIi2JP13aHmvq88CPDlRJyQtg044TNk1R9aW4W0u2Qe5efNf-0M8WHMQSWSldcAjObe2fqbasJTt5G52X-WxB7-ITaAJpuQoFnhdRT34CHZoYDvq2Ezl2KMCLyZsP4OAoUUer9y_TLGIhUUqARBSyyy927LkC2o"/>
+</div>
+<button class="text-[#0D9488] font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Placed (Action Focus) -->
+<div class="flex flex-col w-[320px] shrink-0 relative">
+<!-- Subtle highlight to show focus area for the prompt's request -->
+<div class="absolute -inset-2 bg-gradient-to-b from-[#0D9488]/5 to-transparent rounded-xl -z-10 border border-[#0D9488]/10"></div>
+<div class="flex items-center justify-between mb-sm px-xs">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                            Placed
+                            <span class="bg-[#ECFDF5] text-[#065F46] text-[12px] py-[2px] px-sm rounded-full font-semibold">8</span>
+</h3>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column bg-[#F1F5F9] rounded-lg p-sm space-y-sm overflow-y-auto border border-[#0D9488]/30 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+<!-- Card 4: Needs Mentor Assignment -->
+<div class="bg-white rounded-lg p-sm border-l-4 border-amber-400 shadow-[0px_2px_8px_-2px_rgba(15,23,42,0.12)] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Finance</span>
+<span class="text-emerald-600 bg-emerald-50 font-label-md text-[10px] px-2 py-1 rounded-full">Accepted</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Dewi Lestari</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">UNPAD • Accounting</p>
+<!-- Quick Action Panel: Assign Mentor -->
+<div class="mt-sm bg-[#F8FAFC] rounded border border-[#E2E8F0] p-xs">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-amber-500">warning</span>
+                                    Mentor Required
+                                </p>
+<button class="w-full py-xs px-sm bg-white border border-[#0D9488] text-[#0D9488] hover:bg-[#0D9488] hover:text-white transition-colors rounded text-sm font-semibold flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+                                    Assign Mentor
+                                </button>
+</div>
+</div>
+<!-- Card 5: Assigned -->
+<div class="glass-card rounded-lg p-sm cursor-grab active:cursor-grabbing hover:border-[#0D9488] transition-colors group">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">IT Dept</span>
+<span class="text-emerald-600 bg-emerald-50 font-label-md text-[10px] px-2 py-1 rounded-full">Onboarding</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Rizky Pratama</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Binus • Cyber Security</p>
+<div class="flex items-center justify-between mt-sm pt-sm border-t border-[#E2E8F0]">
+<div class="flex items-center gap-xs">
+<img alt="Mentor" class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Small circular avatar of an indonesian female manager in her 30s, professional attire, soft office lighting background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCguM-8i3B3wnnEd3YlGH3jiNKWGO620yIUrTs_IIdiBfkQvaaOhh0Fe7a9t3ejREGZIMXjKJz5fCL5kmKQIEwZd43PSPV8dbIUiJfdED5iN1XE-PeFYgQZ7_AT3FQNsFLCsOZ9r0u_93C2LOZsutxj-D69uTFYEMEVmXHRO0z_XO_IgYPLrFhDVMVWn13u8w0yv4Dih2hGYtqPuuE8ey2xEE6XLZYtGOT3MzApUJaGpUSzqpl0YW8IGNeakS1k3u-Qup3K2UrAKR0"/>
+<span class="text-[12px] text-on-surface-variant">Assigned to Dian R.</span>
+</div>
+<button class="text-[#0D9488] font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">Manage</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Rejected -->
+<div class="flex flex-col w-[320px] shrink-0 opacity-80">
+<div class="flex items-center justify-between mb-sm px-xs">
+<h3 class="font-title-md text-title-md text-on-surface-variant flex items-center gap-xs">
+                            Rejected
+                            <span class="bg-gray-200 text-gray-600 text-[12px] py-[2px] px-sm rounded-full font-semibold">24</span>
+</h3>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column bg-[#F8FAFC] rounded-lg p-sm space-y-sm overflow-y-auto border border-[#E2E8F0] border-dashed">
+<!-- Card 6 -->
+<div class="bg-white rounded-lg p-sm border border-[#E2E8F0] opacity-70">
+<div class="flex justify-between items-start mb-xs">
+<span class="bg-gray-100 text-gray-500 font-label-md text-[10px] px-2 py-1 rounded-full uppercase">HR Dept</span>
+</div>
+<h4 class="font-title-md text-title-md text-gray-500 mb-xs">Maya Sari</h4>
+<p class="font-body-sm text-body-sm text-gray-400">Archived 5d ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

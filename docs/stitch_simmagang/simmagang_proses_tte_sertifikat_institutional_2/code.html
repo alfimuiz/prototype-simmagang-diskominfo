@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Penandatanganan Sertifikat Digital | SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed": "#d7e2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#1a1b1f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9df",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary": "#11192c",
+                        "on-tertiary-container": "#8e95ae",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7796d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "inverse-surface": "#2f3034",
+                        "surface": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "secondary": "#505f76",
+                        "background": "#faf9fe",
+                        "outline": "#747781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for preview area */
+        .pdf-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .pdf-scroll::-webkit-scrollbar-track {
+            background: #f1f0f5; 
+        }
+        .pdf-scroll::-webkit-scrollbar-thumb {
+            background: #c4c6d1; 
+            border-radius: 4px;
+        }
+        .pdf-scroll::-webkit-scrollbar-thumb:hover {
+            background: #747781; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- TopNavBar (Mobile Only) -->
+<header class="w-full sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-level-1 md:hidden flex justify-between items-center h-16 px-margin-mobile">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SIMMAGANG</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="notifications">notifications</span>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional headshot of a government official or administrator, set against a neutral gray background. The lighting is bright and even, reflecting a corporate institutional style typical of government ID photos. The subject is wearing formal business attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdc1tTW_ib66HFMwY0RSXu3Q54n_z5zQ6pZtI2Y99Su9kvs_fm71cWsujeCZYcbDVbnGisg9QuTAHjZz6-Zh-FcsMPQXbCEfASyMMkhSmhEodvMB8eqrYm1EDxm1xqinZjxLCN-EhAVxxgb6D1sbCYu58o-Qor85Ly-4NrWJrW6pjIZVdAlvbiyq2NOOx_WDHLz8CJDoMULZf5Yhzkx3XaoF53MaDmt918VcKr2Jc4pn6kkVDdRZj8hehVE9z0OcOiVulYUEzQJNQ"/>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex w-64 h-screen sticky top-0 left-0 bg-surface-container-highest border-r border-outline-variant shadow-level-1 flex-col py-6 z-30">
+<div class="px-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Management System</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="font-label-md text-label-md">Internship Programs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Participants</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md">Evaluations</span>
+</a>
+<!-- Active State based on context (Reports/Certificates) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r transition-all opacity-90" href="#">
+<span class="material-symbols-outlined fill" data-icon="analytics" data-weight="fill">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="px-2 mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-h-screen bg-surface">
+<!-- Desktop Top App Bar Area (Contextual) -->
+<div class="hidden md:flex justify-between items-center h-16 px-margin-desktop bg-surface-container-lowest border-b border-outline-variant w-full">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Reports</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Penandatanganan Sertifikat Batch #2024-A</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-surface-container-high rounded transition-colors focus-within:ring-2 focus-within:ring-secondary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover cursor-pointer hover:ring-2 hover:ring-secondary" data-alt="A small, professional headshot of a government official or administrator, set against a neutral gray background. The lighting is bright and even, reflecting a corporate institutional style typical of government ID photos. The subject is wearing formal business attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-LHhF8ocAcpMptA4FY4wtSafX4IoCGwWVYOcwRll8cjLirRdi9lCOp6Y7MF1fqbGTgtl2Qt3URYeIhGhD7_peAqtoLKXmdBIqU-OGr7zsUWIFk0HiDlwE-gtm623qMGJexOLyZ65N05qv8LukYl5clmfAUEmnS8rVi_UJyorYvVfWMoTl4G8U0iu7grOch592FD1HGI-bkU-cb6kVcc1wLgehG7fLilWCGuT-MI6TKyZk8wgAdZTn3sOuwLpinUWv0yBQ-llQfcU"/>
+</div>
+</div>
+<!-- Page Header -->
+<div class="px-margin-mobile md:px-margin-desktop py-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Penandatanganan TTE (Tanda Tangan Elektronik)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pratinjau dan terapkan stempel QR Code TTE untuk 45 sertifikat kelulusan peserta magang secara kolektif.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Certificate Preview (8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col h-[calc(100vh-200px)] min-h-[600px]">
+<!-- Toolbar -->
+<div class="bg-surface-container-low border-b border-outline-variant p-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="font-label-lg text-label-lg text-on-surface">Pratinjau Dokumen (1/45)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded border border-transparent hover:border-outline-variant transition-all" title="Zoom Out">
+<span class="material-symbols-outlined text-sm">zoom_out</span>
+</button>
+<span class="font-code text-code text-on-surface-variant w-12 text-center">85%</span>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded border border-transparent hover:border-outline-variant transition-all" title="Zoom In">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Canvas Area -->
+<div class="flex-1 bg-surface-dim p-8 overflow-auto pdf-scroll relative flex justify-center items-start">
+<!-- Simulated PDF Page -->
+<div class="w-full max-w-[800px] aspect-[1.414/1] bg-white shadow-md border border-outline-variant relative flex flex-col p-12">
+<!-- Certificate Content Mockup -->
+<div class="text-center mb-8 border-b-2 border-primary pb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-widest">Pemerintah Provinsi Jawa Timur</h3>
+<h4 class="font-label-lg text-label-lg text-on-surface-variant mt-1">Dinas Komunikasi dan Informatika</h4>
+</div>
+<div class="text-center flex-1 flex flex-col justify-center">
+<h1 class="font-headline-xl text-headline-xl text-tertiary mb-6">Sertifikat Magang</h1>
+<p class="font-body-md text-body-md mb-2">Diberikan kepada:</p>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface border-b border-outline-variant inline-block mx-auto px-8 pb-1 mb-6">Budi Santoso, S.Kom</h2>
+<p class="font-body-sm text-body-sm max-w-[600px] mx-auto text-on-surface-variant leading-relaxed">
+                                Telah menyelesaikan program magang di bidang Pengembangan Sistem Informasi Manajemen Pemerintahan selama 3 (tiga) bulan, terhitung sejak 1 Januari 2024 hingga 31 Maret 2024 dengan predikat <strong>SANGAT BAIK</strong>.
+                            </p>
+</div>
+<!-- Signatures Area -->
+<div class="mt-auto flex justify-between items-end pt-8">
+<div class="text-center">
+<p class="font-label-md text-label-md mb-16">Mengetahui,<br/>Kepala Sub Bagian Kepegawaian</p>
+<p class="font-label-lg text-label-lg border-b border-on-surface pb-1">Dra. Siti Aminah, M.Si</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">NIP. 19700101 199503 2 001</p>
+</div>
+<!-- Interactive TTE Dropzone -->
+<div class="relative group cursor-pointer" title="Area Penempatan TTE (Drag to adjust)">
+<div class="w-32 h-32 border-2 border-dashed border-primary bg-primary-fixed-dim/20 rounded flex flex-col items-center justify-center transition-all group-hover:bg-primary-fixed-dim/40 group-hover:border-solid">
+<span class="material-symbols-outlined text-primary mb-1">qr_code_2</span>
+<span class="font-label-md text-label-md text-primary text-center px-2">Posisi TTE<br/>(Otomatis)</span>
+</div>
+<!-- Drag Handle Indicator -->
+<div class="absolute -top-2 -right-2 w-6 h-6 bg-primary rounded-full text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[14px]">open_with</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Document Navigation -->
+<div class="bg-surface-container-lowest border-t border-outline-variant p-3 flex justify-between items-center">
+<button class="px-3 py-1.5 flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+<span class="font-label-md text-label-md">Sebelumnya</span>
+</button>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Dokumen 1 dari 45</div>
+<button class="px-3 py-1.5 flex items-center gap-1 text-primary hover:text-primary-container transition-colors">
+<span class="font-label-md text-label-md">Selanjutnya</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Settings & Progress (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter h-full">
+<!-- Batch Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Informasi Batch</h3>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">ID Batch</span>
+<span class="font-code text-code text-on-surface font-semibold">BCH-2024-A-09</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Dokumen</span>
+<span class="font-label-lg text-label-lg text-on-surface">45 Sertifikat</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Penandatangan</span>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-on-surface block">Dr. H. Ahmad Fauzi, M.MT</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Kepala Dinas</span>
+</div>
+</div>
+</div>
+</div>
+<!-- TTE Settings Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+                        Pengaturan TTE
+                    </h3>
+<form class="flex flex-col gap-6">
+<!-- Visual Configuration -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-2">Tampilan Visual (QR Code)</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="border border-primary bg-primary-fixed/30 rounded p-3 cursor-pointer flex flex-col items-center gap-2 ring-1 ring-primary">
+<input checked="" class="hidden" name="visual_type" type="radio" value="qr_only"/>
+<span class="material-symbols-outlined text-primary text-3xl">qr_code_2</span>
+<span class="font-label-md text-label-md text-primary">QR Saja</span>
+</label>
+<label class="border border-outline-variant hover:border-outline rounded p-3 cursor-pointer flex flex-col items-center gap-2 bg-surface">
+<input class="hidden" name="visual_type" type="radio" value="qr_text"/>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">qr_code_2</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">notes</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">QR + Teks Info</span>
+</label>
+</div>
+</div>
+<!-- Passphrase Input -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-2" for="passphrase">Passphrase Sertifikat Elektronik</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">key</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded text-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="passphrase" placeholder="Masukkan passphrase BSrE Anda" type="password"/>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 hidden" id="passphrase-error">Passphrase wajib diisi untuk melanjutkan.</p>
+</div>
+<!-- Progress Section (Initially hidden or showing ready state) -->
+<div class="mt-auto bg-surface-container p-4 rounded border border-outline-variant/50">
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Status: Siap diproses</span>
+<span class="font-label-md text-label-md text-primary font-bold">0%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full w-0 transition-all duration-500" id="progress-bar"></div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-3 mt-4">
+<button class="flex-1 px-4 py-2 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-lg text-label-lg rounded hover:bg-surface-container-low transition-colors" type="button">
+                                Batal
+                            </button>
+<button class="flex-[2] px-4 py-2 bg-primary text-on-primary font-label-lg text-label-lg rounded hover:bg-primary-container transition-colors flex justify-center items-center gap-2 shadow-sm" id="btn-sign" type="button">
+<span class="material-symbols-outlined text-sm">draw</span>
+                                Proses TTE (45 Dokumen)
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-md mt-auto bg-surface-container-low border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant opacity-80 mb-2 md:mb-0">
+                © 2024 SIMMAGANG. Government Internship Management System.
+            </div>
+<div class="flex gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant opacity-80 hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+</footer>
+</main>
+<!-- Lightweight interaction script -->
+<script>
+        document.getElementById('btn-sign').addEventListener('click', function() {
+            const passInput = document.getElementById('passphrase');
+            const errMsg = document.getElementById('passphrase-error');
+            const progressBar = document.getElementById('progress-bar');
+            
+            if(passInput.value === '') {
+                errMsg.classList.remove('hidden');
+                passInput.classList.add('border-error', 'focus:border-error', 'focus:ring-error');
+                passInput.classList.remove('focus:border-primary', 'focus:ring-primary');
+            } else {
+                errMsg.classList.add('hidden');
+                passInput.classList.remove('border-error', 'focus:border-error', 'focus:ring-error');
+                passInput.classList.add('focus:border-primary', 'focus:ring-primary');
+                
+                // Simulate progress
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Memproses...';
+                this.disabled = true;
+                this.classList.add('opacity-70', 'cursor-not-allowed');
+                
+                let progress = 0;
+                const statusText = document.querySelector('.bg-surface-container .text-on-surface-variant');
+                const percentText = document.querySelector('.bg-surface-container .text-primary');
+                
+                statusText.innerText = "Status: Memproses TTE...";
+                
+                const interval = setInterval(() => {
+                    progress += Math.floor(Math.random() * 15) + 5;
+                    if(progress > 100) progress = 100;
+                    
+                    progressBar.style.width = `${progress}%`;
+                    percentText.innerText = `${progress}%`;
+                    
+                    if(progress === 100) {
+                        clearInterval(interval);
+                        statusText.innerText = "Status: Selesai!";
+                        statusText.classList.add('text-[#0f766e]'); // Custom success color
+                        percentText.classList.add('text-[#0f766e]');
+                        progressBar.classList.replace('bg-primary', 'bg-[#0f766e]');
+                        
+                        this.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span> Selesai';
+                        this.classList.replace('bg-primary', 'bg-[#0f766e]');
+                        this.classList.replace('hover:bg-primary-container', 'hover:bg-[#115e59]');
+                        this.classList.remove('opacity-70', 'cursor-not-allowed');
+                    }
+                }, 400);
+            }
+        });
+
+        // Simple visual toggle logic for Radio buttons
+        const radioLabels = document.querySelectorAll('input[name="visual_type"]');
+        radioLabels.forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Reset all
+                document.querySelectorAll('input[name="visual_type"]').forEach(r => {
+                    const label = r.closest('label');
+                    label.className = "border border-outline-variant hover:border-outline rounded p-3 cursor-pointer flex flex-col items-center gap-2 bg-surface";
+                    if(label.querySelector('.text-primary')) {
+                        label.querySelectorAll('.text-primary').forEach(el => {
+                            el.classList.replace('text-primary', 'text-on-surface-variant');
+                        });
+                    }
+                });
+                
+                // Set active
+                if(this.checked) {
+                    const activeLabel = this.closest('label');
+                    activeLabel.className = "border border-primary bg-primary-fixed/30 rounded p-3 cursor-pointer flex flex-col items-center gap-2 ring-1 ring-primary";
+                    activeLabel.querySelectorAll('.text-on-surface-variant').forEach(el => {
+                        el.classList.replace('text-on-surface-variant', 'text-primary');
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>

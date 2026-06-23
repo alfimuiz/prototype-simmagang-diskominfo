@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hasil Verifikasi - Gagal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#505f76",
+                        "outline": "#747783",
+                        "secondary-fixed": "#d4e3ff",
+                        "success-nominal": "#16a34a",
+                        "on-secondary-fixed-variant": "#39485e",
+                        "on-background": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fb",
+                        "tertiary": "#252d41",
+                        "surface-bright": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#a8b0c9",
+                        "on-secondary-container": "#56657c",
+                        "on-surface-variant": "#434652",
+                        "tertiary-fixed": "#dae2fc",
+                        "primary-fixed": "#dae2ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#3e465c",
+                        "on-primary-fixed-variant": "#08409e",
+                        "secondary-fixed-dim": "#b8c7e2",
+                        "surface-container-highest": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#2f59b7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#3b4358",
+                        "secondary-container": "#d4e3ff",
+                        "inverse-primary": "#b2c5ff",
+                        "error-critical": "#ba1a1a",
+                        "on-primary-container": "#91afff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c4c6d4",
+                        "surface-container-low": "#f2f4f6",
+                        "warning-pending": "#d97706",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-secondary-fixed": "#0c1c30",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#003d9b",
+                        "on-primary-fixed": "#001848",
+                        "primary": "#00296d",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "label-xs-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-xs-mono": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+<!-- Header / Branding (Minimal for public portal) -->
+<header class="mb-8 flex items-center gap-3 fade-in-up" style="animation-delay: 0.1s;">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary">Portal Verifikasi Publik</h1>
+<p class="font-label-xs-mono text-label-xs-mono text-secondary uppercase tracking-wider">SIMMAGANG TTE Engine</p>
+</div>
+</header>
+<!-- Main Result Card -->
+<main class="w-full max-w-[720px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden fade-in-up" style="animation-delay: 0.2s;">
+<!-- Hero Warning Section -->
+<div class="bg-error-container border-b border-error/20 p-8 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full bg-error flex items-center justify-center mb-6 shadow-sm ring-4 ring-error-container">
+<span class="material-symbols-outlined text-on-error text-[40px]" data-icon="gpp_bad" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-error-critical mb-2">Dokumen Tidak Valid</h2>
+<p class="font-body-md text-body-md text-on-error-container max-w-lg mx-auto">
+                Integritas dokumen terganggu. Sertifikat yang Anda unggah gagal melewati protokol verifikasi keamanan dan diduga telah mengalami modifikasi ilegal.
+            </p>
+</div>
+<!-- Failure Details (Bento Grid) -->
+<div class="p-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 border-b border-surface-variant pb-2">Laporan Kegagalan Sistem</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Hash Mismatch -->
+<div class="p-4 rounded-lg bg-surface border border-outline-variant flex gap-4 items-start col-span-1 md:col-span-2">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="code_blocks" style="font-variation-settings: 'FILL' 1;">code_blocks</span>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Integritas Hash Tidak Cocok</h4>
+<p class="font-body-sm text-body-sm text-secondary mb-2">Nilai checksum dari dokumen yang diunggah tidak sesuai dengan rekam jejak digital asli di server.</p>
+<div class="bg-surface-container-high p-2 rounded border border-outline-variant flex items-center gap-2">
+<span class="font-label-xs-mono text-label-xs-mono text-secondary">EXPECTED:</span>
+<span class="font-label-mono text-label-mono text-on-surface truncate flex-1">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+</div>
+</div>
+</div>
+<!-- Unknown Signature -->
+<div class="p-4 rounded-lg bg-surface border border-outline-variant flex gap-4 items-start">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="signature" style="font-variation-settings: 'FILL' 1;">signature</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Tanda Tangan Ditolak</h4>
+<p class="font-body-sm text-body-sm text-secondary">Sertifikat elektronik penandatangan tidak terdaftar dalam root CA yang dipercaya atau telah dicabut.</p>
+</div>
+</div>
+<!-- Illegal Modification -->
+<div class="p-4 rounded-lg bg-surface border border-outline-variant flex gap-4 items-start">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="edit_calendar" style="font-variation-settings: 'FILL' 1;">edit_calendar</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Modifikasi Ilegal</h4>
+<p class="font-body-sm text-body-sm text-secondary">Terdeteksi metadata yang menunjukkan perubahan struktural file setelah tanggal penandatanganan.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="bg-surface p-6 border-t border-outline-variant flex flex-col-reverse sm:flex-row justify-end gap-3">
+<button class="px-6 py-2.5 rounded border border-outline text-secondary font-label-mono text-label-mono uppercase hover:bg-surface-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="report">report</span>
+                Laporkan Anomali
+            </button>
+<button class="px-6 py-2.5 rounded bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload_file">upload_file</span>
+                Unggah Ulang Dokumen
+            </button>
+</div>
+</main>
+<!-- Footer Note -->
+<p class="mt-8 font-body-sm text-body-sm text-secondary text-center max-w-md fade-in-up" style="animation-delay: 0.3s;">
+        Sistem verifikasi ini mematuhi standar kriptografi nasional. Jika Anda merasa ini adalah kesalahan sistem, harap hubungi administrator instansi penerbit.
+    </p>
+</body></html>

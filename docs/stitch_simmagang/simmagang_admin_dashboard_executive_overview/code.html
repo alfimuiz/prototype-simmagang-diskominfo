@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin Dashboard - Executive Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c6cd",
+                        "surface-bright": "#f8f9ff",
+                        "primary-fixed-dim": "#bcc7de",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#45474c",
+                        "on-primary-fixed": "#111c2d",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-tint": "#545f73",
+                        "surface-container-low": "#eff4ff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "secondary": "#855300",
+                        "outline": "#75777d",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#121515",
+                        "on-primary-container": "#8590a6",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#684000",
+                        "tertiary-container": "#272929",
+                        "secondary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#8f9090",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "primary-fixed": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fea619",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1e293b",
+                        "primary": "#091426",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "max-width": "1280px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Public Sans"],
+                        "label-sm": ["Atkinson Hyperlegible Next"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md font-body-md flex h-screen overflow-hidden antialiased">
+<!-- SideNavBar (JSON Component) -->
+<aside class="bg-surface h-screen w-64 fixed left-0 top-0 border-r border-outline-variant flex flex-col py-8 px-4 gap-4 z-20">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-8 px-2">
+<img alt="Government Seal" class="w-10 h-10 object-cover rounded-full bg-surface-container-low" data-alt="A clean, minimalist government seal or emblem suitable for an official admin console. The design is modern, utilizing subtle gradients and a professional color palette, avoiding complex details for high legibility at small sizes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD1PGtZdv0INv9Zpi-X0Z9hJIkCCBayoVwqZyyWotOy-O60IQX7azHIKP71qBgFlCNvTKpvoaqD4eYuhAy_XypoPM_y-Plm5qHUjoipbkFowHeXHDRAk2oHUNTCEoQfrS5DOgBPHfRuN6v7wo4pxC7FJzRfITp7WOG-DcahxvukAKpU3Kh2XA8jWT0s9nNXsHGBo7NR6R3MFSPF24w7H6lw9HlQburfRtEFrBRbBhUAk9tth-R1IuZOLSRkdE_wATZxATYDKu3ZB8">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary m-0">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant m-0">Admin Console</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-1">
+<!-- Active Tab: Dashboard -->
+<a class="text-primary font-bold bg-surface-container-high border-r-4 border-secondary transition-all duration-150 ease-in-out hover:bg-surface-container-low hover:text-primary py-3 px-4 rounded-l-DEFAULT flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant font-medium transition-all duration-150 ease-in-out hover:bg-surface-container-low hover:text-primary py-3 px-4 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+<a class="text-on-surface-variant font-medium transition-all duration-150 ease-in-out hover:bg-surface-container-low hover:text-primary py-3 px-4 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+<a class="text-on-surface-variant font-medium transition-all duration-150 ease-in-out hover:bg-surface-container-low hover:text-primary py-3 px-4 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="text-on-surface-variant font-medium transition-all duration-150 ease-in-out hover:bg-surface-container-low hover:text-primary py-3 px-4 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col h-screen overflow-y-auto relative bg-background">
+<!-- TopNavBar (JSON Component - adapted for top area within content) -->
+<header class="bg-surface text-primary font-body-md text-body-md w-full h-16 border-b border-outline-variant flex justify-between items-center px-margin-desktop sticky top-0 z-10">
+<!-- Search Bar Area -->
+<div class="flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-DEFAULT py-2 pl-10 pr-4 focus:outline-none focus:border-secondary focus:ring-0 transition-colors" placeholder="Search..." type="text">
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="px-margin-desktop py-12 max-w-max-width mx-auto w-full flex flex-col gap-12">
+<!-- Page Heading -->
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight m-0">Strategic Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">High-level metrics for government internship placements.</p>
+</div>
+<!-- KPIs Section (Bento style grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- KPI 1: Total Interns -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Interns</span>
+<span class="material-symbols-outlined text-primary bg-surface-container-low p-2 rounded-lg">group</span>
+</div>
+<div class="mt-auto">
+<h3 class="font-headline-lg text-headline-lg text-on-surface m-0">12,450</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +5.2% from last quarter
+                        </p>
+</div>
+<!-- Decorative Sparkline (SVG) -->
+<svg class="absolute bottom-0 right-0 w-32 h-16 opacity-20 pointer-events-none group-hover:opacity-40 transition-opacity" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path class="text-secondary" d="M0,50 L20,30 L40,40 L60,10 L80,20 L100,5" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- KPI 2: Active Placements -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Placements</span>
+<span class="material-symbols-outlined text-primary bg-surface-container-low p-2 rounded-lg">assignment_turned_in</span>
+</div>
+<div class="mt-auto">
+<h3 class="font-headline-lg text-headline-lg text-on-surface m-0">8,920</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12% from last quarter
+                        </p>
+</div>
+<!-- Decorative Sparkline (SVG) -->
+<svg class="absolute bottom-0 right-0 w-32 h-16 opacity-20 pointer-events-none group-hover:opacity-40 transition-opacity" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path class="text-secondary" d="M0,50 L10,40 L30,45 L50,20 L70,30 L100,10" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- KPI 3: Success Rate -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Success Rate</span>
+<span class="material-symbols-outlined text-primary bg-surface-container-low p-2 rounded-lg">done_all</span>
+</div>
+<div class="mt-auto">
+<h3 class="font-headline-lg text-headline-lg text-on-surface m-0">94.2%</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_flat</span> Stable trajectory
+                        </p>
+</div>
+<!-- Decorative Sparkline (SVG) -->
+<svg class="absolute bottom-0 right-0 w-32 h-16 opacity-20 pointer-events-none group-hover:opacity-40 transition-opacity" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path class="text-secondary" d="M0,50 L20,20 L40,25 L60,15 L80,18 L100,10" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- KPI 4: Partner Institutions -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Partners</span>
+<span class="material-symbols-outlined text-primary bg-surface-container-low p-2 rounded-lg">domain</span>
+</div>
+<div class="mt-auto">
+<h3 class="font-headline-lg text-headline-lg text-on-surface m-0">342</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +15 new partners
+                        </p>
+</div>
+<!-- Decorative Sparkline (SVG) -->
+<svg class="absolute bottom-0 right-0 w-32 h-16 opacity-20 pointer-events-none group-hover:opacity-40 transition-opacity" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path class="text-secondary" d="M0,50 L15,45 L35,30 L55,35 L75,10 L100,5" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Central Chart Area -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col h-96 relative">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface m-0">Placement Trajectory</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Monthly internship allocations across key sectors.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-primary font-label-sm text-label-sm rounded-full border border-outline-variant">Q1-Q3 2024</span>
+<button class="text-secondary hover:text-on-secondary-container transition-colors font-label-md text-label-md flex items-center gap-1">
+                            Export <span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+<!-- Chart Placeholder Visual -->
+<div class="flex-1 border-t border-b border-surface-container-high relative w-full h-full flex items-end justify-between pt-8 pb-4">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-on-surface-variant font-label-sm text-label-sm py-4">
+<span>10k</span>
+<span>8k</span>
+<span>6k</span>
+<span>4k</span>
+<span>2k</span>
+<span>0</span>
+</div>
+<!-- Chart Content Area (Abstract Line Chart Representation) -->
+<div class="ml-10 w-full h-full relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between border-l border-surface-container-high">
+<div class="border-b border-surface-container-high w-full flex-1"></div>
+<div class="border-b border-surface-container-high w-full flex-1"></div>
+<div class="border-b border-surface-container-high w-full flex-1"></div>
+<div class="border-b border-surface-container-high w-full flex-1"></div>
+<div class="w-full flex-1"></div>
+</div>
+<!-- Data Line (SVG) -->
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+<!-- Subtle Background fill -->
+<path class="text-surface-container-low opacity-50" d="M0,100 L0,70 Q25,40 50,60 T100,20 L100,100 Z" fill="currentColor"></path>
+<!-- Main Line -->
+<path class="text-primary" d="M0,70 Q25,40 50,60 T100,20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<!-- Secondary Line -->
+<path class="text-secondary opacity-60" d="M0,80 Q20,60 40,75 T100,40" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<!-- Data Points -->
+<div class="absolute w-3 h-3 bg-white border-2 border-primary rounded-full" style="left: 0%; top: 70%; transform: translate(-50%, -50%);"></div>
+<div class="absolute w-3 h-3 bg-white border-2 border-primary rounded-full" style="left: 25%; top: 40%; transform: translate(-50%, -50%);"></div>
+<div class="absolute w-3 h-3 bg-white border-2 border-primary rounded-full" style="left: 50%; top: 60%; transform: translate(-50%, -50%);"></div>
+<div class="absolute w-3 h-3 bg-white border-2 border-primary rounded-full" style="left: 75%; top: 40%; transform: translate(-50%, -50%);"></div>
+<div class="absolute w-3 h-3 bg-white border-2 border-primary rounded-full" style="left: 100%; top: 20%; transform: translate(-50%, -50%);"></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between w-full ml-10 mt-2 text-on-surface-variant font-label-sm text-label-sm px-2">
+<span>Jan</span>
+<span>Mar</span>
+<span>May</span>
+<span>Jul</span>
+<span>Sep</span>
+<span>Nov</span>
+</div>
+</div>
+</div>
+<!-- Footer (JSON Component) -->
+<footer class="bg-surface text-on-surface-variant w-full py-6 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop mt-auto shrink-0 font-label-sm text-label-sm">
+<div class="mb-4 md:mb-0">
+                © 2024 SIMMAGANG Government Internship Management System. All rights reserved.
+            </div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Support</a>
+</div>
+</footer>
+</main>
+</body></html>

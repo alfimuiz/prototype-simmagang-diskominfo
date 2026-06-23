@@ -1,0 +1,325 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Executive Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-fill {
+            font-family: 'Material Symbols Outlined';
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#111c2d",
+                    "on-primary-fixed-variant": "#574500",
+                    "surface-container-lowest": "#070e1d",
+                    "outline": "#99907c",
+                    "on-secondary": "#2f3131",
+                    "tertiary": "#c3cee6",
+                    "on-background": "#dce2f8",
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#e9c349",
+                    "on-tertiary": "#263143",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#c6c6c7",
+                    "primary": "#f2ca50",
+                    "error-container": "#93000a",
+                    "secondary-container": "#454747",
+                    "on-primary-fixed": "#241a00",
+                    "inverse-primary": "#735c00",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-tertiary-container": "#3a4559",
+                    "surface-container-low": "#151b2b",
+                    "surface-container-highest": "#2e3545",
+                    "surface": "#0c1322",
+                    "on-primary-container": "#554300",
+                    "surface-bright": "#32394a",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "primary-container": "#d4af37",
+                    "outline-variant": "#4d4635",
+                    "surface-container": "#191f2f",
+                    "inverse-on-surface": "#293041",
+                    "surface-dim": "#0c1322",
+                    "primary-fixed": "#ffe088",
+                    "on-secondary-fixed-variant": "#454747",
+                    "surface-tint": "#e9c349",
+                    "on-surface-variant": "#d0c5af",
+                    "background": "#0c1322",
+                    "surface-variant": "#2e3545",
+                    "on-surface": "#dce2f8",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#dce2f8",
+                    "tertiary-container": "#a8b3ca",
+                    "tertiary-fixed": "#d8e3fb",
+                    "on-primary": "#3c2f00",
+                    "surface-container-high": "#232a3a",
+                    "secondary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "16px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk", "sans-serif"],
+                    "headline-md": ["Hanken Grotesk", "sans-serif"],
+                    "headline-sm": ["Hanken Grotesk", "sans-serif"],
+                    "body-md": ["Hanken Grotesk", "sans-serif"],
+                    "body-lg": ["Hanken Grotesk", "sans-serif"],
+                    "label-md": ["Hanken Grotesk", "sans-serif"],
+                    "label-sm": ["Hanken Grotesk", "sans-serif"],
+                    "display-lg-mobile": ["Hanken Grotesk", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex bg-surface-container-low text-primary font-label-md text-label-md h-screen w-64 fixed left-0 top-0 border-r border-white/5 shadow-2xl flex-col h-full py-8 z-50">
+<!-- Header -->
+<div class="px-gutter mb-8 flex items-center gap-4">
+<img alt="Organization Logo" class="w-12 h-12 rounded-full border border-primary/20 object-cover" data-alt="A highly detailed and sophisticated abstract geometric logo representing a global intelligence and strategy firm. The mark features intersecting crystalline structures glowing with a luxurious gold hue against a deep midnight black background, shot with macro depth of field to emphasize the premium, polished corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRNtpmf11xyv87hwqnPcZKrivBKks3ct130DWZSlPcMJkFTroacLhOCQg5-QUBOSpd0fdQDvIWRO2mQ1GiO3LsVfewuZQtWe1kgBlFwMpIJekjhow2Sy-2EiFkJUtN6sfgfAiJ7UJZWq3p59qW1UAl_TqoCmp2Uxf-aYErlmD_ULWkrJ9ChcMwpfNRIJJdSfQI8DWpRRSiCQ4Jv5O6ZOZalwczh8dRa3x9K5Za319yHLZkY3iJ2jhwrIx8Al3HjQOTATZi785ccJE">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Global Vision</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Strategic Control</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 px-base space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="bg-primary-container/20 text-primary border-r-4 border-primary flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-container-highest transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">language</span>
+<span>Global Markets</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">shield_with_house</span>
+<span>Risk Assessment</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Forecasts</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span>Operations</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span>Audit Logs</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="px-gutter mt-auto space-y-4">
+<button class="w-full py-2 bg-primary-container text-on-primary-container font-label-md text-label-md rounded shadow-[0_0_15px_rgba(212,175,55,0.15)] hover:bg-primary-fixed transition-colors active:scale-95">
+                Generate Executive Summary
+            </button>
+<div class="space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest transition-all active:translate-x-1 flex items-center gap-3 px-3 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 flex-1 flex flex-col min-h-screen relative">
+<!-- Background Ambient Glow -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-container/5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-tertiary-container/5 blur-[150px] rounded-full"></div>
+</div>
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-xl text-primary font-headline-sm text-headline-sm w-full top-0 sticky border-b border-white/10 shadow-[0_0_15px_rgba(212,175,55,0.15)] flex justify-between items-center px-margin-desktop py-4 w-full z-40">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">Executive Strategic Command</h2>
+</div>
+<!-- Nav Links (Hidden on Mobile) -->
+<div class="hidden lg:flex items-center gap-8 font-label-md text-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95" href="#">Portfolio</a>
+<a class="text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300 active:scale-95" href="#">Strategy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95" href="#">Risk</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95" href="#">AI Insights</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-6">
+<button class="hidden md:flex items-center gap-2 text-on-surface hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Download Report</span>
+</button>
+<div class="flex items-center gap-4 border-l border-white/10 pl-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Executive User Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover ml-2 shadow-[0_0_10px_rgba(212,175,55,0.2)]" data-alt="A high-end, professionally lit portrait of a corporate executive. The subject is wearing a sharply tailored dark suit, shot against a deep moody grey studio background with a rim light highlighting the silhouette. The image conveys authority, confidence, and modern corporate elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwYdYG9XLlm4qb8RnSDpBGgKN4GCjdlGPDRb4mjHvgs6OP2bT0bXF36frr7rs76w454fptvWWGb0HUCL-uoE5eVGc8i9ckuRuYoOWfZP-44h3xbxST8e038JJoIqqxxDjZiHrsastrJiKZ-X5Etiq0wq8_RgtPPjWLaNhlmSihN7lMVu9ArAPJrOnyjp0vwJ0V6VxZrA3YfPf_p_wbGnqudRMc_7nTphtA-xwfcpOZFv7-xCmez2z_skk4h4HSUSlt1jeLLDyoU0A">
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="relative z-10 flex-1 px-margin-mobile md:px-margin-desktop py-8 md:py-12 w-full max-w-[1440px] mx-auto">
+<!-- Welcome Header -->
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<p class="font-label-md text-label-md text-primary tracking-widest uppercase mb-2">SIMMAGANG Oversight</p>
+<h3 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Global Telemetry</h3>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-high px-4 py-2 rounded-lg border border-white/5">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(212,175,55,0.8)] animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-surface">System Integrity: 99.9%</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter md:gap-6 auto-rows-min">
+<!-- KPI Card 1: Revenue -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-low border border-white/5 rounded-xl p-container-padding shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">AUM / Total Assets</span>
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">$8.42B</div>
+<div class="flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-label-md text-label-md">+4.2% QoQ</span>
+</div>
+</div>
+<!-- KPI Card 2: Risk Index -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-low border border-white/5 rounded-xl p-container-padding shadow-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Global Risk Index</span>
+<span class="material-symbols-outlined text-tertiary">warning</span>
+</div>
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Low</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full w-1/4"></div>
+</div>
+</div>
+<!-- KPI Card 3: AI Confidence -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-low border border-white/5 rounded-xl p-container-padding shadow-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">AI Forecast Confidence</span>
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">94.8%</div>
+<div class="flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="font-label-md text-label-md">Optimal Matrix</span>
+</div>
+</div>
+<!-- Main Chart / Spatial View -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-low border border-white/5 rounded-xl p-container-padding shadow-lg relative overflow-hidden min-h-[400px] flex flex-col">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Strategic Asset Allocation</h4>
+<button class="font-label-sm text-label-sm text-primary uppercase border border-primary/30 px-3 py-1.5 rounded hover:bg-primary/10 transition-colors">View Deep Dive</button>
+</div>
+<!-- Placeholder for Chart Image -->
+<div class="flex-1 w-full bg-surface-container-highest/30 rounded-lg border border-white/5 relative flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-60" data-alt="A sophisticated data visualization dashboard chart displayed on a dark, glossy screen. The chart features a complex networking web and a highly stylized multi-layered line graph glowing in brilliant gold, silver, and deep azure blue. The visual style mimics high-end financial software with sharp gridlines, subtle data points, and an overall cyber-corporate executive aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5sWfKFILHRmGEod8u3HCPtw4TSEWhDlSsYS14SHs2b2dgBjFP7X0NXhetuQVkL4H3Lk9r01-Wsxip-vhwA704KV9hZtk_OlXyyjPemUwRgOp_YjNtIBPcRxwBiVE2jAC71gI1jApCD2DfMoEBQERtogT1RS8nptSOEekkROP6lCXl0LJx_uuYGgcXdjpgeYI4NbIr3jY0n7vrHy-bcGHs5AUV0nx5M7ZJb2i3hQEbi_T17VNSiuO0XAWj7QcH_ehlpzZQd73c2n8')"></div>
+<!-- UI Overlay on Chart -->
+<div class="absolute bottom-4 left-4 right-4 flex gap-4">
+<div class="bg-surface/80 backdrop-blur-md px-4 py-2 border border-white/10 rounded">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Equities</p>
+<p class="font-headline-sm text-headline-sm text-primary">42.5%</p>
+</div>
+<div class="bg-surface/80 backdrop-blur-md px-4 py-2 border border-white/10 rounded">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Fixed Income</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">31.2%</p>
+</div>
+<div class="bg-surface/80 backdrop-blur-md px-4 py-2 border border-white/10 rounded">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Alternatives</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">26.3%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Intelligence Feed -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-low border border-white/5 rounded-xl p-container-padding shadow-lg relative overflow-hidden flex flex-col">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-6">Live Intelligence</h4>
+<div class="flex-1 space-y-4 overflow-y-auto pr-2">
+<!-- Feed Item 1 -->
+<div class="flex gap-4 items-start pb-4 border-b border-white/5">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shadow-[0_0_5px_rgba(212,175,55,0.5)]"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Algorithmic Rebalancing Executed</p>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Matrix alpha adjusted EMEA portfolios based on new latency models.</p>
+<p class="font-label-sm text-label-sm text-primary/60 mt-2">12 mins ago</p>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex gap-4 items-start pb-4 border-b border-white/5">
+<div class="mt-1 w-2 h-2 rounded-full bg-tertiary"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Macro Event Detected</p>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Central bank policy shift logged in Tokyo sector. Risk models unaffected.</p>
+<p class="font-label-sm text-label-sm text-primary/60 mt-2">1 hr ago</p>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="flex gap-4 items-start pb-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-white/30"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Executive Brief Generated</p>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Weekly compliance and synergy report archived to secure vault.</p>
+<p class="font-label-sm text-label-sm text-primary/60 mt-2">3 hrs ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-white/10 text-on-surface-variant font-label-md text-label-md rounded hover:bg-white/5 transition-colors">
+                        View Full Logs
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

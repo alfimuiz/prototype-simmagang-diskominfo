@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Repository - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#3e5e95",
+                      "surface-container-low": "#f4f3f8",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-variant": "#e3e2e7",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#dae2fd",
+                      "surface-dim": "#dad9df",
+                      "primary": "#00193c",
+                      "inverse-primary": "#abc7ff",
+                      "tertiary": "#11192c",
+                      "surface-container-highest": "#e3e2e7",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "surface-container-high": "#e8e7ed",
+                      "on-secondary-container": "#54647a",
+                      "on-primary-container": "#7796d1",
+                      "on-surface": "#1a1b1f",
+                      "background": "#faf9fe",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#abc7ff",
+                      "primary-container": "#002d62",
+                      "on-primary-fixed-variant": "#24467c",
+                      "surface": "#faf9fe",
+                      "on-surface-variant": "#43474f",
+                      "on-error-container": "#93000a",
+                      "on-background": "#1a1b1f",
+                      "on-tertiary-container": "#8e95ae",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001b3f",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#f1f0f5",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#faf9fe",
+                      "on-tertiary-fixed": "#131b2e",
+                      "secondary": "#505f76",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "secondary-container": "#d0e1fb",
+                      "surface-container": "#eeedf2",
+                      "inverse-surface": "#2f3034",
+                      "outline-variant": "#c4c6d1",
+                      "tertiary-container": "#262e42",
+                      "outline": "#747781",
+                      "on-tertiary-fixed-variant": "#3f465c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "max-content-width": "1440px",
+                      "base": "4px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "gutter": "24px",
+                      "margin-desktop": "32px",
+                      "2xl": "48px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Public Sans"],
+                      "body-lg": ["Public Sans"],
+                      "label-lg": ["Public Sans"],
+                      "headline-md": ["Public Sans"],
+                      "label-md": ["Public Sans"],
+                      "headline-sm": ["Public Sans"],
+                      "body-sm": ["Public Sans"],
+                      "headline-lg": ["Public Sans"],
+                      "body-md": ["Public Sans"],
+                      "headline-lg-mobile": ["Public Sans"],
+                      "code": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #faf9fe; color: #1a1b1f; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col z-50 bg-surface-container-low border-r border-outline-variant h-screen w-64 left-0 shrink-0">
+<div class="p-6 flex flex-col gap-2 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm">S</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="flex flex-col gap-1">
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> <span class="font-body-md text-body-md">Dashboard</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="group">group</span> <span class="font-body-md text-body-md">Intern Management</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span> <span class="font-body-md text-body-md">Placements</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="domain">domain</span> <span class="font-body-md text-body-md">Institutions</span></a></li>
+<!-- Document Repository replaces Evaluation Reports conceptually here for the active state demo -->
+<li><a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform" href="#"><span class="material-symbols-outlined" data-icon="folder_open" data-weight="fill" style="font-variation-settings: 'FILL' 1;">folder_open</span> <span class="font-body-md text-body-md">Document Repository</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span> <span class="font-body-md text-body-md">Security Logs</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span> <span class="font-body-md text-body-md">System Settings</span></a></li>
+</ul>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full py-2 px-4 bg-primary text-on-primary font-label-lg text-label-lg rounded hover:bg-primary-container transition-colors mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="download">download</span> Export System Logs
+            </button>
+<ul class="flex flex-col gap-1">
+<li><a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="help">help</span> <span class="font-body-md text-body-md">Support</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined" data-icon="logout">logout</span> <span class="font-body-md text-body-md">Sign Out</span></a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Button -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-sm text-headline-sm font-bold text-primary md:hidden">SIMMAGANG</div>
+<!-- Search -->
+<div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant rounded px-3 py-1.5 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface w-64 placeholder:text-on-surface-variant" placeholder="Search documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="ml-4 w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an administrator in a formal office setting. Bright, clear lighting, modern corporate style, light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSkWg0sJHxngACQCInnKWoRpXW6h5oNXDViMoE__zg3zWHBdKYqkNDpy_Mf3KA6oAWcDRkPcKgN9yQ-k-qQYW65FR9kuSqnZbdNW-zZTRD8m8Ss3za_mAdCIVLSjgANu8GEPvregPZ6Pl-lWfILnRPpIdPMnEJynXbnne_0QUyBXsXmhsJX6K8JwWVKFWFNmSVMcnLZU7gxC_53ms0ApK0uYEGi_OS7yNRINLhd7aHdRPmX9fOVml4qgJf--uaYAQE7MK2wHw-UW8"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface-container-lowest">
+<div class="max-w-[max-content-width] mx-auto flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant pb-6">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Document Repository</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Centralized storage for institutional guidelines and decrees.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface text-primary border border-outline-variant rounded font-label-lg text-label-lg hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="create_new_folder">create_new_folder</span> New Folder
+                        </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded font-label-lg text-label-lg hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload_file">upload_file</span> Upload File
+                        </button>
+</div>
+</div>
+<!-- Breadcrumb & Filters -->
+<div class="flex flex-wrap justify-between items-center gap-4 bg-surface-container-low p-3 rounded border border-outline-variant">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<a class="hover:text-primary transition-colors flex items-center" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="home">home</span></a>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Root</a>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-medium">2024 Guidelines</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-variant rounded transition-colors" title="Grid View">
+<span class="material-symbols-outlined text-[20px]" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-1.5 text-primary bg-surface-variant rounded transition-colors" title="List View">
+<span class="material-symbols-outlined text-[20px]" data-icon="view_list">view_list</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-1"></div>
+<button class="flex items-center gap-1 px-2 py-1 text-on-surface-variant hover:bg-surface-variant rounded transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span> Filter
+                        </button>
+</div>
+</div>
+<!-- File Manager Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Sidebar Context (Folders) -->
+<div class="md:col-span-3 flex flex-col gap-4">
+<div class="bg-surface border border-outline-variant rounded p-4">
+<h3 class="font-label-lg text-label-lg text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="folder_open">folder_open</span> Directory
+                            </h3>
+<ul class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<li>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 hover:bg-surface-container rounded text-left transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="folder">folder</span> Official Decrees
+                                    </button>
+</li>
+<li>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 hover:bg-surface-container rounded text-left transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="folder">folder</span> University MoUs
+                                    </button>
+</li>
+<li>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 bg-secondary-container text-on-secondary-container rounded text-left font-medium transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="folder_open">folder_open</span> 2024 Guidelines
+                                    </button>
+<ul class="ml-6 mt-1 flex flex-col gap-1 border-l border-outline-variant pl-2">
+<li><button class="w-full text-left px-2 py-1 hover:bg-surface-container rounded transition-colors">Drafts</button></li>
+<li><button class="w-full text-left px-2 py-1 hover:bg-surface-container rounded transition-colors">Published</button></li>
+</ul>
+</li>
+<li>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 hover:bg-surface-container rounded text-left transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="folder_shared">folder_shared</span> Mentor Templates
+                                    </button>
+</li>
+</ul>
+</div>
+<!-- Storage Info Widget -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-4">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-wider">Storage Usage</h4>
+<div class="w-full bg-surface-variant rounded-full h-2 mb-2">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">45 GB of 100 GB used</p>
+</div>
+</div>
+<!-- Main File List -->
+<div class="md:col-span-9">
+<div class="bg-surface border border-outline-variant rounded overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<tr>
+<th class="p-3 font-semibold"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="p-3 font-semibold">Name</th>
+<th class="p-3 font-semibold hidden sm:table-cell">Date Modified</th>
+<th class="p-3 font-semibold hidden md:table-cell">Size</th>
+<th class="p-3 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="p-3"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-medium group-hover:text-primary transition-colors">Internship_Handbook_v2.pdf</span>
+</td>
+<td class="p-3 text-on-surface-variant hidden sm:table-cell">Oct 24, 2024</td>
+<td class="p-3 text-on-surface-variant hidden md:table-cell">2.4 MB</td>
+<td class="p-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="p-3"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<span class="font-medium group-hover:text-primary transition-colors">Evaluation_Rubric_Template.docx</span>
+</td>
+<td class="p-3 text-on-surface-variant hidden sm:table-cell">Oct 20, 2024</td>
+<td class="p-3 text-on-surface-variant hidden md:table-cell">145 KB</td>
+<td class="p-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="p-3"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="table_chart">table_chart</span>
+<span class="font-medium group-hover:text-primary transition-colors">Placement_Quotas_Q4.xlsx</span>
+</td>
+<td class="p-3 text-on-surface-variant hidden sm:table-cell">Oct 15, 2024</td>
+<td class="p-3 text-on-surface-variant hidden md:table-cell">890 KB</td>
+<td class="p-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="p-3"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-medium group-hover:text-primary transition-colors">Decree_No_45_2024.pdf</span>
+</td>
+<td class="p-3 text-on-surface-variant hidden sm:table-cell">Sep 01, 2024</td>
+<td class="p-3 text-on-surface-variant hidden md:table-cell">1.1 MB</td>
+<td class="p-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

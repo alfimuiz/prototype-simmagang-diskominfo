@@ -1,0 +1,378 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>System Settings - Configuration - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#002d62",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#dad9df",
+                        "surface": "#faf9fe",
+                        "primary-fixed": "#d7e2ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747781",
+                        "primary": "#00193c",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c4c6d1",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-container-low": "#f4f3f8",
+                        "secondary": "#505f76",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-container": "#7796d1",
+                        "on-surface-variant": "#43474f",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#54647a",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ed",
+                        "surface-container-highest": "#e3e2e7",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-container": "#8e95ae",
+                        "tertiary": "#11192c",
+                        "inverse-on-surface": "#f1f0f5",
+                        "tertiary-container": "#262e42",
+                        "on-background": "#1a1b1f",
+                        "on-surface": "#1a1b1f",
+                        "surface-variant": "#e3e2e7",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-tint": "#3e5e95",
+                        "on-primary-fixed-variant": "#24467c",
+                        "background": "#faf9fe",
+                        "inverse-primary": "#abc7ff",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "max-content-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "label-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Form Field Styles */
+        .form-input-admin {
+            @apply w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-on-surface font-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all duration-200;
+        }
+        .form-label-admin {
+            @apply block text-on-surface font-label-md mb-1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant hidden md:flex">
+<!-- Header -->
+<div class="p-lg border-b border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-on-primary-container" data-weight="fill">shield_person</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Administrative Portal</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 overflow-y-auto py-md flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Intern Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+                Institutions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Evaluation Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+                Security Logs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+                System Settings
+            </a>
+</div>
+<!-- Footer Actions -->
+<div class="p-md border-t border-outline-variant flex flex-col gap-2">
+<button class="w-full bg-surface border border-outline-variant text-primary font-label-lg py-2 rounded flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Export System Logs
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-error font-medium hover:bg-error-container hover:text-on-error-container transition-all rounded" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-64 min-w-0">
+<!-- TopAppBar (Mobile Only) -->
+<header class="flex justify-between items-center h-16 px-margin-mobile w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant md:hidden">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</span>
+</div>
+</header>
+<!-- Page Header -->
+<div class="px-margin-desktop py-lg border-b border-outline-variant bg-surface sticky top-0 md:top-0 z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Configuration</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage administrative divisions and internship periods.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface border border-outline-variant text-primary font-label-lg rounded hover:bg-surface-container-high transition-colors">Discard Changes</button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-lg rounded hover:bg-primary/90 transition-colors shadow-sm">Save Configuration</button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1200px] mx-auto w-full flex flex-col gap-lg pb-24">
+<!-- Global Settings Alert -->
+<div class="bg-primary-fixed/20 border border-primary-fixed-dim rounded p-4 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div>
+<h4 class="font-label-lg text-primary">Global Configuration Active</h4>
+<p class="font-body-sm text-on-surface-variant mt-1">Changes made here will affect all active and upcoming internship periods. Proceed with caution.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Periods -->
+<div class="lg:col-span-5 flex flex-col gap-lg">
+<!-- Internship Periods Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                                Internship Periods
+                            </h3>
+<button class="text-primary hover:text-primary/80 font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Period
+                            </button>
+</div>
+<div class="p-md flex flex-col gap-6">
+<!-- Current Period Entry -->
+<div class="relative border border-primary/20 rounded p-4 bg-primary-fixed/5">
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="px-2 py-0.5 bg-primary text-on-primary rounded font-label-md text-[10px]">ACTIVE</span>
+</div>
+<h4 class="font-label-lg text-on-surface mb-4">Period Q3 2024</h4>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<label class="form-label-admin">Start Date</label>
+<input class="form-input-admin" type="date" value="2024-07-01">
+</div>
+<div>
+<label class="form-label-admin">End Date</label>
+<input class="form-input-admin" type="date" value="2024-09-30">
+</div>
+</div>
+<div>
+<label class="form-label-admin">Registration Deadline</label>
+<input class="form-input-admin" type="date" value="2024-06-15">
+</div>
+</div>
+<hr class="border-outline-variant border-dashed">
+<!-- Upcoming Period Entry -->
+<div class="relative border border-outline-variant rounded p-4">
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded font-label-md text-[10px]">DRAFT</span>
+</div>
+<h4 class="font-label-lg text-on-surface mb-4">Period Q4 2024</h4>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<label class="form-label-admin">Start Date</label>
+<input class="form-input-admin" type="date" value="2024-10-01">
+</div>
+<div>
+<label class="form-label-admin">End Date</label>
+<input class="form-input-admin" type="date" value="2024-12-31">
+</div>
+</div>
+<div>
+<label class="form-label-admin">Registration Deadline</label>
+<input class="form-input-admin" type="date" value="2024-09-15">
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Divisions & Quotas -->
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Divisions Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                                Department Quotas (Active Period)
+                            </h3>
+<button class="text-primary hover:text-primary/80 font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync</span> Sync with HRIS
+                            </button>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase tracking-wider">Division Name</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase tracking-wider w-24">Quota</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase tracking-wider w-24">Status</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase tracking-wider w-16"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-4 py-3">
+<div class="font-body-md text-on-surface">Information Technology</div>
+<div class="font-body-sm text-on-surface-variant">Code: DIV-IT-01</div>
+</td>
+<td class="px-4 py-3">
+<input class="form-input-admin w-full text-center" min="0" type="number" value="15">
+</td>
+<td class="px-4 py-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value="">
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-4 py-3">
+<div class="font-body-md text-on-surface">Public Relations</div>
+<div class="font-body-sm text-on-surface-variant">Code: DIV-PR-02</div>
+</td>
+<td class="px-4 py-3">
+<input class="form-input-admin w-full text-center" min="0" type="number" value="5">
+</td>
+<td class="px-4 py-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value="">
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-container-low/30 opacity-75">
+<td class="px-4 py-3">
+<div class="font-body-md text-on-surface">Data Analytics</div>
+<div class="font-body-sm text-on-surface-variant">Code: DIV-DA-03</div>
+</td>
+<td class="px-4 py-3">
+<input class="form-input-admin w-full text-center" disabled="" min="0" type="number" value="0">
+</td>
+<td class="px-4 py-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value="">
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 border-t border-outline-variant bg-surface flex justify-between items-center">
+<span class="font-label-md text-on-surface-variant">Total Active Quota: 20</span>
+<button class="text-primary font-label-md hover:underline">View Historical Quotas</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

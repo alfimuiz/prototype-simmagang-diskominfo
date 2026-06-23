@@ -1,0 +1,324 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Authentication</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#002d62",
+                    "secondary-container": "#d0e1fb",
+                    "surface-dim": "#dad9df",
+                    "surface": "#faf9fe",
+                    "primary-fixed": "#d7e2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#747781",
+                    "primary": "#00193c",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c4c6d1",
+                    "on-primary-fixed": "#001b3f",
+                    "surface-container-low": "#f4f3f8",
+                    "secondary": "#505f76",
+                    "tertiary-fixed": "#dae2fd",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-primary-container": "#7796d1",
+                    "on-surface-variant": "#43474f",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#54647a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "inverse-surface": "#2f3034",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e7ed",
+                    "surface-container-highest": "#e3e2e7",
+                    "surface-container": "#eeedf2",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-tertiary-container": "#8e95ae",
+                    "tertiary": "#11192c",
+                    "inverse-on-surface": "#f1f0f5",
+                    "tertiary-container": "#262e42",
+                    "on-background": "#1a1b1f",
+                    "on-surface": "#1a1b1f",
+                    "surface-variant": "#e3e2e7",
+                    "primary-fixed-dim": "#abc7ff",
+                    "surface-tint": "#3e5e95",
+                    "on-primary-fixed-variant": "#24467c",
+                    "background": "#faf9fe",
+                    "inverse-primary": "#abc7ff",
+                    "surface-bright": "#faf9fe",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "max-content-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Public Sans"],
+                    "headline-xl": ["Public Sans"],
+                    "label-lg": ["Public Sans"],
+                    "body-sm": ["Public Sans"],
+                    "headline-lg": ["Public Sans"],
+                    "code": ["JetBrains Mono"],
+                    "label-md": ["Public Sans"],
+                    "body-lg": ["Public Sans"],
+                    "headline-sm": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"],
+                    "body-md": ["Public Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom styles for precise focus ring overriding Tailwind's default */
+        .inst-input:focus {
+            outline: none;
+            border-width: 2px;
+            border-color: #00193c; /* primary */
+            padding-left: calc(1rem - 1px); /* adjust padding to prevent layout shift */
+            padding-right: calc(1rem - 1px);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md min-h-screen relative overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Decorative subtle background elements to reinforce institutional depth without clutter -->
+<div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-surface-container to-transparent -z-10 pointer-events-none"></div>
+<main class="min-h-screen w-full flex flex-col md:flex-row items-center justify-center p-margin-mobile md:p-margin-desktop max-w-max-content-width mx-auto gap-xl md:gap-2xl">
+<!-- Left Panel: Branding & Identity (Visible primarily on desktop) -->
+<section aria-labelledby="brand-title" class="flex-1 w-full flex flex-col justify-center items-start md:pr-xl hidden md:flex">
+<div class="mb-lg">
+<img alt="Government Institutional Seal" class="w-24 h-24 object-contain" data-alt="A highly detailed, professional digital rendering of a fictional government institutional seal or emblem. The design is authoritative and modern, utilizing a color palette of deep navy blue and subtle gold accents. It features clean geometric lines and minimal ornamentation, set against a pure white background in a brightly lit, sterile studio environment to emphasize transparency and official capacity. The style is strictly corporate and vector-like, evoking a sense of trust and established bureaucracy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3IGhShuquWFDh8l6U9ByonQlOqbD3x1eRBR3ihKyiL7y4Gj_HL2mQoIFq15xc0mz66pRROFoa65Fhs4QQS-rhTJ1zEdLKbI2YLmALxx4udohsexYKHhGBFogGlGLe2w210Hc5WQGfFE9sbkLGKQeIVXbT1oIQApibgZVpt1DicOfc4hgqBvPtOyRa4X9Uy0qfwAEl9ba-m-8Oh62YRu7rBcqkyzFmWzc06fsClCj1tFQvTBHdXTmZcXcxiqsb5Z03MGbLsBItwqw">
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight mb-sm" id="brand-title">
+                SIMMAGANG
+            </h1>
+<p class="font-headline-sm text-headline-sm text-primary mb-md">
+                Administrative Portal
+            </p>
+<div class="w-16 h-1 bg-primary mb-lg rounded-full"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                Sistem Informasi Manajemen Magang Terpadu. Access restricted to authorized personnel, students, and affiliated institutional representatives. Ensure secure connection before authenticating.
+            </p>
+</section>
+<!-- Right Panel: Authentication Canvas -->
+<section class="w-full max-w-md flex-shrink-0">
+<!-- Mobile Brand Header (Visible only on mobile) -->
+<div class="md:hidden flex flex-col items-center text-center mb-lg">
+<img alt="Government Institutional Seal" class="w-16 h-16 object-contain mb-sm" data-alt="A highly detailed, professional digital rendering of a fictional government institutional seal or emblem. The design is authoritative and modern, utilizing a color palette of deep navy blue and subtle gold accents. It features clean geometric lines and minimal ornamentation, set against a pure white background in a brightly lit, sterile studio environment to emphasize transparency and official capacity. The style is strictly corporate and vector-like, evoking a sense of trust and established bureaucracy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvICapKzoFyrj-Ucy0Bs34Pevzk1IhWUOQPuwPa4wuqdKt_beG877ckRwdZWXnyeD8QPrfhQC5Kfww-Tb75rvdG7pwZuoDXqg_36V-bBuB5vDD3b8ZB4861QVqOcgsUs60nuN5JKjIsUvGOpdB-CRaSs6nTOBzAhdLALdf6Ggy9E94bmsOtdZOfTTx6w6ajvXPRaaWnJ3LwWSZF9n1TxwuJgEvD-18RQNjJoLpuFEVtuDm2ubCNkE7gcv2gjIts2zitt9QhtfKDHQ">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">SIMMAGANG</h1>
+</div>
+<!-- Main Auth Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden relative z-10">
+<!-- Top Accent Line -->
+<div class="h-2 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-lg md:p-xl mt-2">
+<!-- Tab Navigation -->
+<div class="flex border-b border-outline-variant mb-lg" role="tablist">
+<button aria-selected="true" class="flex-1 pb-sm font-label-lg text-label-lg text-primary border-b-2 border-primary transition-colors text-center" id="tab-login" onclick="switchTab('login')" role="tab">
+                            Sign In
+                        </button>
+<button aria-selected="false" class="flex-1 pb-sm font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-primary hover:border-outline transition-colors text-center" id="tab-register" onclick="switchTab('register')" role="tab">
+                            Register Request
+                        </button>
+</div>
+<!-- LOGIN VIEW -->
+<div class="block animate-fade-in" id="view-login">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Secure Access</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enter your credentials to access the system.</p>
+</div>
+<form class="space-y-md" onsubmit="event.preventDefault();">
+<div class="space-y-base">
+<label class="block font-label-md text-label-md text-on-surface" for="login-id">Identification Number (NIM/NIP)</label>
+<input class="inst-input w-full bg-surface border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-id" placeholder="Enter ID Number" required="" type="text">
+</div>
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<label class="block font-label-md text-label-md text-on-surface" for="login-pwd">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<input class="inst-input w-full bg-surface border border-outline-variant rounded px-4 py-3 pr-10 font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-pwd" placeholder="Enter Password" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<div class="pt-sm">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-3 rounded hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2" type="submit">
+                                    Authenticate
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- REGISTER VIEW -->
+<div class="hidden animate-fade-in" id="view-register">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Entity Registration</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select your institutional role to begin the registration process.</p>
+</div>
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<!-- Role Selection (Bento-style tight grid) -->
+<div class="space-y-sm">
+<span class="block font-label-md text-label-md text-on-surface">Select Role Classification</span>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Student -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="role" type="radio" value="student">
+<div class="border border-outline-variant rounded p-3 flex flex-col items-center gap-2 bg-surface hover:bg-surface-container transition-colors peer-checked:border-primary peer-checked:bg-secondary-container/30 peer-checked:ring-1 peer-checked:ring-primary">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">school</span>
+<span class="font-label-md text-label-md text-on-surface">Student</span>
+</div>
+</label>
+<!-- Lecturer -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="role" type="radio" value="lecturer">
+<div class="border border-outline-variant rounded p-3 flex flex-col items-center gap-2 bg-surface hover:bg-surface-container transition-colors peer-checked:border-primary peer-checked:bg-secondary-container/30 peer-checked:ring-1 peer-checked:ring-primary">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">local_library</span>
+<span class="font-label-md text-label-md text-on-surface">Lecturer</span>
+</div>
+</label>
+<!-- Supervisor -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="role" type="radio" value="supervisor">
+<div class="border border-outline-variant rounded p-3 flex flex-col items-center gap-2 bg-surface hover:bg-surface-container transition-colors peer-checked:border-primary peer-checked:bg-secondary-container/30 peer-checked:ring-1 peer-checked:ring-primary">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">business_center</span>
+<span class="font-label-md text-label-md text-on-surface">Supervisor</span>
+</div>
+</label>
+<!-- Admin -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="role" type="radio" value="admin">
+<div class="border border-outline-variant rounded p-3 flex flex-col items-center gap-2 bg-surface hover:bg-surface-container transition-colors peer-checked:border-primary peer-checked:bg-secondary-container/30 peer-checked:ring-1 peer-checked:ring-primary">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">admin_panel_settings</span>
+<span class="font-label-md text-label-md text-on-surface">Admin</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Basic Inputs -->
+<div class="space-y-md">
+<div class="space-y-base">
+<label class="block font-label-md text-label-md text-on-surface" for="reg-name">Full Legal Name</label>
+<input class="inst-input w-full bg-surface border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-name" placeholder="As per official documents" required="" type="text">
+</div>
+<div class="space-y-base">
+<label class="block font-label-md text-label-md text-on-surface" for="reg-id">Identification Number (NIM/NIP)</label>
+<input class="inst-input w-full bg-surface border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-id" required="" type="text">
+</div>
+</div>
+<div class="pt-sm">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-3 rounded hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2" type="submit">
+                                    Submit Request
+                                    <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-sm">
+                                    Registration requires administrative approval.
+                                </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- System Status Footer -->
+<div class="mt-lg flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+<span class="font-code text-code">System Operational v2.4.1</span>
+</div>
+</section>
+</main>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+<script>
+        function switchTab(tab) {
+            const loginView = document.getElementById('view-login');
+            const registerView = document.getElementById('view-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginView.classList.remove('hidden');
+                registerView.classList.add('hidden');
+                
+                tabLogin.classList.replace('text-on-surface-variant', 'text-primary');
+                tabLogin.classList.replace('border-transparent', 'border-primary');
+                tabLogin.setAttribute('aria-selected', 'true');
+                
+                tabRegister.classList.replace('text-primary', 'text-on-surface-variant');
+                tabRegister.classList.replace('border-primary', 'border-transparent');
+                tabRegister.setAttribute('aria-selected', 'false');
+            } else {
+                registerView.classList.remove('hidden');
+                loginView.classList.add('hidden');
+                
+                tabRegister.classList.replace('text-on-surface-variant', 'text-primary');
+                tabRegister.classList.replace('border-transparent', 'border-primary');
+                tabRegister.setAttribute('aria-selected', 'true');
+                
+                tabLogin.classList.replace('text-primary', 'text-on-surface-variant');
+                tabLogin.classList.replace('border-primary', 'border-transparent');
+                tabLogin.setAttribute('aria-selected', 'false');
+            }
+        }
+    </script>
+</body></html>

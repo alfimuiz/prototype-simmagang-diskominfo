@@ -1,0 +1,454 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Manajemen Kuota &amp; Alokasi - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#00193c",
+                      "on-tertiary-fixed": "#131b2e",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-background": "#1a1b1f",
+                      "tertiary-container": "#262e42",
+                      "background": "#faf9fe",
+                      "secondary": "#505f76",
+                      "surface-tint": "#3e5e95",
+                      "outline-variant": "#c4c6d1",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001b3f",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eeedf2",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#e3e2e7",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#abc7ff",
+                      "surface-variant": "#e3e2e7",
+                      "surface-dim": "#dad9df",
+                      "tertiary": "#11192c",
+                      "surface-container-low": "#f4f3f8",
+                      "surface-bright": "#faf9fe",
+                      "surface": "#faf9fe",
+                      "secondary-fixed": "#d3e4fe",
+                      "surface-container-high": "#e8e7ed",
+                      "primary-fixed-dim": "#abc7ff",
+                      "outline": "#747781",
+                      "primary-fixed": "#d7e2ff",
+                      "on-primary-fixed-variant": "#24467c",
+                      "inverse-surface": "#2f3034",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#8e95ae",
+                      "on-primary-container": "#7796d1",
+                      "on-surface": "#1a1b1f",
+                      "on-secondary-container": "#54647a",
+                      "secondary-container": "#d0e1fb",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f1f0f5",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "primary-container": "#002d62",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#dae2fd",
+                      "on-surface-variant": "#43474f",
+                      "on-secondary-fixed": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "max-content-width": "1440px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ],
+                      "label-md": [
+                              "Public Sans"
+                      ],
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "code": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "label-lg": [
+                              "Public Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Public Sans"
+                      ],
+                      "headline-xl": [
+                              "Public Sans"
+                      ],
+                      "headline-md": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+      </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- Top Navigation (Mobile Only) -->
+<header class="flex justify-between items-center h-16 px-margin-mobile w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm md:hidden border-b border-outline-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 duration-150" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 duration-150" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Side Navigation (Desktop Only) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-low border-r border-outline-variant">
+<div class="p-6 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-1">SIMMAGANG</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Administrative Portal</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Intern Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined fill" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+                Institutions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Evaluation Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+                Security Logs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+                System Settings
+            </a>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg py-2 px-4 rounded hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                Export System Logs
+            </button>
+<div class="mt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-2 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all rounded" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-2 py-2 text-error font-medium hover:bg-error-container transition-all rounded" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+                    Sign Out
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop bg-background w-full max-w-max-content-width mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg md:font-headline-xl md:text-headline-xl text-primary mb-2">Manajemen Kuota &amp; Alokasi</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Pantau dan kelola kapasitas magang di seluruh instansi dan departemen.</p>
+</div>
+<div class="mt-4 md:mt-0 flex gap-4">
+<button class="bg-surface text-primary border border-outline-variant font-label-lg text-label-lg px-4 py-2 rounded flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                     Filter
+                </button>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2 rounded flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Alokasi Baru
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Overall Capacity Card (Col Span 4) -->
+<div class="md:col-span-4 bg-surface rounded-xl border border-outline-variant p-6 flex flex-col justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Kapasitas Total Instansi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Periode Q3 2024</p>
+<div class="flex justify-between items-end mb-2">
+<span class="font-headline-lg text-headline-lg text-primary">342<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">/ 500</span></span>
+<span class="font-label-lg text-label-lg text-secondary">68.4% Terisi</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high rounded-full h-3 mb-4">
+<div class="bg-primary h-3 rounded-full" style="width: 68.4%"></div>
+</div>
+</div>
+<div class="mt-4 flex items-start gap-3 p-4 bg-secondary-container/30 rounded-lg">
+<span class="material-symbols-outlined text-primary-container" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm text-on-secondary-container">Kapasitas mendekati batas maksimum. Pertimbangkan untuk meninjau ulang alokasi pada departemen dengan utilisasi rendah.</p>
+</div>
+</div>
+<!-- Form: Update Quota (Col Span 8) -->
+<div class="md:col-span-8 bg-surface rounded-xl border border-outline-variant p-6">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6">Pembaruan Kuota Departemen</h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="department">Departemen</label>
+<select class="bg-surface border border-outline-variant rounded p-2 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface" id="department">
+<option>Dinas Komunikasi dan Informatika</option>
+<option>Dinas Kesehatan</option>
+<option>Dinas Pendidikan</option>
+<option>Badan Perencanaan Pembangunan Daerah</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="role">Posisi / Peran</label>
+<select class="bg-surface border border-outline-variant rounded p-2 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface" id="role">
+<option>Software Engineer Intern</option>
+<option>Data Analyst Intern</option>
+<option>Network Administrator Intern</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="current_quota">Kuota Saat Ini</label>
+<input class="bg-surface-container border border-outline-variant rounded p-2 font-body-md text-body-md text-on-surface-variant cursor-not-allowed" disabled="" id="current_quota" type="number" value="15">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="new_quota">Penyesuaian Kuota (+/-)</label>
+<input class="bg-surface border border-outline-variant rounded p-2 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface" id="new_quota" placeholder="Masukkan angka" type="number">
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="notes">Catatan Penyesuaian</label>
+<textarea class="bg-surface border border-outline-variant rounded p-2 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface" id="notes" placeholder="Alasan penambahan/pengurangan kuota..." rows="2"></textarea>
+</div>
+<div class="md:col-span-2 flex justify-end gap-3 mt-2">
+<button class="bg-surface text-primary border border-outline-variant font-label-lg text-label-lg px-4 py-2 rounded hover:bg-surface-container transition-colors" type="button">Batal</button>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2 rounded hover:opacity-90 transition-opacity" type="submit">Simpan Perubahan</button>
+</div>
+</form>
+</div>
+<!-- Allocation Table (Col Span 12) -->
+<div class="md:col-span-12 bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h2 class="font-headline-sm text-headline-sm text-primary">Rincian Alokasi per Departemen</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="pl-9 pr-4 py-2 border border-outline-variant rounded bg-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" placeholder="Cari departemen..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Departemen / Instansi</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Kuota Tersedia</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Terisi</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Sisa Kuota</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Tingkat Utilisasi</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-medium text-primary">Dinas Komunikasi dan Informatika</td>
+<td class="p-4">120</td>
+<td class="p-4">115</td>
+<td class="p-4"><span class="text-error font-bold">5</span></td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="font-code text-code text-secondary">95%</span>
+<div class="w-24 bg-surface-container-high rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container p-1 rounded hover:bg-surface-container transition-colors" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors bg-surface-bright">
+<td class="p-4 font-medium text-primary">Dinas Kesehatan</td>
+<td class="p-4">80</td>
+<td class="p-4">45</td>
+<td class="p-4">35</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="font-code text-code text-secondary">56%</span>
+<div class="w-24 bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 56%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container p-1 rounded hover:bg-surface-container transition-colors" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-medium text-primary">Dinas Pendidikan</td>
+<td class="p-4">150</td>
+<td class="p-4">130</td>
+<td class="p-4">20</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="font-code text-code text-secondary">86%</span>
+<div class="w-24 bg-surface-container-high rounded-full h-1.5">
+<div class="bg-surface-tint h-1.5 rounded-full" style="width: 86%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container p-1 rounded hover:bg-surface-container transition-colors" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-bright">
+<td class="p-4 font-medium text-primary">Badan Perencanaan Pembangunan Daerah</td>
+<td class="p-4">50</td>
+<td class="p-4">12</td>
+<td class="p-4">38</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="font-code text-code text-secondary">24%</span>
+<div class="w-24 bg-surface-container-high rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container p-1 rounded hover:bg-surface-container transition-colors" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

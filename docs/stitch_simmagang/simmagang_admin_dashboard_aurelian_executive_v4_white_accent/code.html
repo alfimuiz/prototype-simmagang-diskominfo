@@ -1,0 +1,335 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin - Security &amp; Audit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#b4b2b2",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-container": "#454544",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#c6c6c7",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary": "#2f3131",
+                        "outline": "#99907c",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#241a00",
+                        "primary-container": "#d4af37",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#d0cdcd",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["\"Source Serif 4\""],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .gold-glow {
+            box-shadow: 0 4px 20px rgba(242, 202, 80, 0.1);
+        }
+        .executive-border {
+            border: 1px solid #333333;
+        }
+        .executive-border:hover {
+            border-color: #ffffff;
+        }
+        .executive-border:focus-within {
+            border-color: #f2ca50;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface h-screen w-64 fixed left-0 top-0 border-r border-outline-variant flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-12">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary tracking-tight">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mt-1">Elite Oversight</p>
+</div>
+<ul class="flex flex-col gap-2 flex-grow px-2">
+<li>
+<a class="flex items-center gap-4 py-3 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 py-3 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 py-3 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Logistics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 py-3 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface dark:text-on-surface border-l-2 border-primary pl-4 font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="security" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md text-white">Security</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 py-3 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="px-6 mb-8 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-DEFAULT gold-glow hover:bg-primary-fixed transition-colors">
+                Generate Report
+            </button>
+</div>
+<ul class="flex flex-col gap-2 px-2 mt-auto border-t border-outline-variant pt-6">
+<li>
+<a class="flex items-center gap-4 py-2 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 py-2 rounded-DEFAULT hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</li>
+</ul>
+<div class="flex items-center gap-3 px-6 mt-6">
+<img alt="Executive Admin Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a high-ranking executive administrator with a stern expression, set against a dark, moody background with subtle gold rim lighting. The image exudes authority and precision, fitting a high-stakes midnight executive design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsaK65DAG1nmfoOm-RWC2723GckMAPLgcdXgozL3O29PETR-i-VfFumyF7QZXqC5mJ1BjfThh278tcOIbiwBTA-IU0-1B9krFGzvCWH0Uuj8TuE8MHY7hTtzaGDrfmrjguh6ieJN96MnuRfjq5hcMU7GqXBiTeq_tviax-soFuxFv69pWdRXEfFi2eH-fKx9EZN4TJnR7hCmYOb8iBPNCitSxtVO7ZLV9pUoXzYktYgs1FiMv9yPUwJjAvWmQKOK6SSn8itvzjzqE">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Chief Admin</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Access Level 5</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen relative overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface fixed top-0 right-0 w-[calc(100%-16rem)] h-16 border-b border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-6 w-1/3">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface whitespace-nowrap">SIMMAGANG Admin</h2>
+<div class="relative w-full max-w-md executive-border rounded-DEFAULT flex items-center bg-[#0F0F0F] px-3 py-2 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body-md w-full placeholder:text-on-surface-variant outline-none" placeholder="Search logs, threats, or personnel..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<img alt="Chief Executive Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A portrait of a chief executive officer in a dark, tailored suit. The lighting is dramatic, high-contrast, with deep shadows and a stark white key light. The mood is serious and professional, perfectly matching a midnight elite dashboard theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYaOBNSoXCZ5iI4bYj_abkYMAhzqI5ntUbBfV2KCBtTPes1wfqKamuXD9lm7Tb9Fzw8DON_BaAM9ZkixNfXW4ml3NzMyC2B-T2QiFXF4w7scoyFYWzca82WBaDMwwCH-qeP5-YK42i2IAo0XFTtGHnU6c16FYUfBNHXUT_3worf86OsTxWCEznVeNkKg1iFqVNNSsGJ3BkbEpppWmg72bzpdrMr3kL9zA11kimmh8GadXHzz6aWXIrRTKjmD4KodeAEbktUSXAugE">
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="flex-1 mt-16 p-margin-desktop max-w-container-max mx-auto w-full z-10">
+<header class="mb-12">
+<h1 class="font-headline-xl text-headline-xl text-white mb-2">Security &amp; Audit</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Real-time threat assessment and comprehensive system oversight. Monitoring active protocols across all high-security zones.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Threat Level Panel -->
+<div class="col-span-12 lg:col-span-4 bg-[#1A1A1A] executive-border rounded-lg p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-error opacity-10 rounded-full blur-3xl"></div>
+<div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-white">System Status</h3>
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+</div>
+<div class="flex items-end gap-3 mb-2">
+<span class="font-headline-xl text-headline-xl text-error leading-none">ELEVATED</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Active monitoring required. 3 anomalies detected in the last hour.</p>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Firewall Integrity</span>
+<span class="font-label-md text-label-md text-white">99.9%</span>
+</div>
+<div class="w-full bg-[#0F0F0F] h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[99.9%]"></div>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Intrusion Attempts</span>
+<span class="font-label-md text-label-md text-error">42</span>
+</div>
+<div class="w-full bg-[#0F0F0F] h-1 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[15%]"></div>
+</div>
+</div>
+</div>
+<!-- Live Geo-Tracking Map -->
+<div class="col-span-12 lg:col-span-8 bg-[#1A1A1A] executive-border rounded-lg p-6 relative">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-white">Active Node Surveillance</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Live Feed</span>
+</div>
+</div>
+<div class="w-full h-[300px] bg-[#0F0F0F] rounded executive-border relative overflow-hidden" data-location="Global">
+<!-- Dark Map Placeholder -->
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="A highly stylized, dark-mode abstract world map. The continents are rendered in deep charcoal (#131313) with subtle glowing gold (#F2CA50) points connecting via thin, bright white laser-like lines indicating data traffic. The aesthetic is extremely high-tech, elite executive, reminiscent of a command center display." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEcji77jA6Ca3TMwyNusqp_i2lUnjPFiQAJD3X1_mGGhDOq1Mn9g7O-qKe81W_rilIcc-z7edXe4NcXldPDxj-1TQ8Qvq_f_5PDbv7W4qAIBQqhaQRnjINx_OYvsiElmiXCCBK64nzh80_6_U5kEj7kvzMcDt5qtpnRzShWAxlKU_AiJOmyvw-ZvwpPnCZ-TVpnwQ4ZepWGRYy9Yy9or2SesfYgHUUn9vLVk-6rjpaoy5BT4uPorlpJn9D7Dl3JF4EC-22RkKLbNY')"></div>
+<!-- Overlay Markers -->
+<div class="absolute top-1/3 left-1/4 w-3 h-3 bg-primary rounded-full shadow-[0_0_15px_rgba(242,202,80,0.8)]"></div>
+<div class="absolute top-1/2 left-1/2 w-4 h-4 border-2 border-error rounded-full animate-ping"></div>
+<div class="absolute top-1/2 left-1/2 w-2 h-2 bg-error rounded-full"></div>
+<div class="absolute top-2/3 right-1/4 w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+<!-- Recent Audit Logs -->
+<div class="col-span-12 bg-[#1A1A1A] executive-border rounded-lg overflow-hidden">
+<div class="p-6 border-b border-[#333333] flex justify-between items-center bg-[#131313]">
+<h3 class="font-headline-md text-headline-md text-white">Executive Audit Trail</h3>
+<button class="font-label-md text-label-md text-primary hover:text-white transition-colors flex items-center gap-2">
+                            Export Logs <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#0F0F0F] border-b border-[#333333]">
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-48">Timestamp</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Event / Action</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-48">Operator</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-32 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md">
+<tr class="border-b border-[#333333] hover:bg-[#201f1f] transition-colors group relative">
+<td class="py-4 px-6 text-on-surface-variant">2023-10-27 14:32:01</td>
+<td class="py-4 px-6 text-white font-medium">Mainframe Access Granted: Sector Alpha</td>
+<td class="py-4 px-6 text-on-surface-variant">S. Vance [ID: 0942]</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-sm border border-outline-variant bg-[#131313] text-white text-xs">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Validated
+                                        </span>
+</td>
+<!-- Hover highlight bar -->
+<td class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></td>
+</tr>
+<tr class="border-b border-[#333333] hover:bg-[#201f1f] transition-colors group relative">
+<td class="py-4 px-6 text-on-surface-variant">2023-10-27 14:15:44</td>
+<td class="py-4 px-6 text-white font-medium">Protocol Override Initiated</td>
+<td class="py-4 px-6 text-on-surface-variant">E. Cross [ID: 0112]</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-sm border border-outline-variant bg-[#131313] text-white text-xs">
+<span class="w-1.5 h-1.5 bg-white rounded-full"></span> Approved
+                                        </span>
+</td>
+<td class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></td>
+</tr>
+<tr class="border-b border-[#333333] hover:bg-[#201f1f] transition-colors bg-[#2a1111] group relative">
+<td class="py-4 px-6 text-error">2023-10-27 13:59:12</td>
+<td class="py-4 px-6 text-error font-medium">Unauthorized Decryption Attempt</td>
+<td class="py-4 px-6 text-error">UNKNOWN ORIGIN</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-sm border border-error bg-[#131313] text-error text-xs">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span> Blocked
+                                        </span>
+</td>
+<td class="absolute left-0 top-0 bottom-0 w-0.5 bg-error opacity-100"></td>
+</tr>
+<tr class="border-b border-[#333333] hover:bg-[#201f1f] transition-colors group relative">
+<td class="py-4 px-6 text-on-surface-variant">2023-10-27 12:30:00</td>
+<td class="py-4 px-6 text-white font-medium">Daily Security Audit Completed</td>
+<td class="py-4 px-6 text-on-surface-variant">System Automated</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-sm border border-outline-variant bg-[#131313] text-white text-xs">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Nominal
+                                        </span>
+</td>
+<td class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

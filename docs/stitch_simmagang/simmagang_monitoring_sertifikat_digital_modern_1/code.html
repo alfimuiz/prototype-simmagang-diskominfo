@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monitoring &amp; Sertifikat Digital - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-primary-container": "#7c839b",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#89f5e7",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#07006c",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005049",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00201d",
+                        "on-secondary-container": "#006f66",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-tertiary-container": "#7073ff",
+                        "outline": "#76777d",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#86f2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "base": "8px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "title-lg": ["Public Sans"],
+                        "code": ["monospace"],
+                        "title-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low shadow-md py-xl z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-secondary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Admin Portal</p>
+</div>
+<div class="px-lg mb-lg">
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-sm rounded-lg hover:bg-on-secondary-container transition-colors shadow-sm">
+                Post Internship
+            </button>
+</div>
+<ul class="flex-1 flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span class="font-label-md text-label-md">Interns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary rounded-r-lg group hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+</ul>
+<ul class="mt-auto flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden w-full top-0 sticky bg-surface-container-lowest border-b border-outline-variant shadow-sm z-40">
+<div class="flex justify-between items-center px-margin-mobile py-md w-full">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-secondary tracking-tight">SIMMAGANG</h1>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 p-xs rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 p-xs rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-surface">
+<header class="mb-xl">
+<h2 class="font-display-lg text-display-lg text-on-background mb-xs">Monitoring &amp; Sertifikat Digital</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Track intern progress, verify digital signatures, and manage final certificate generation.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Progress Tracker (Span 8) -->
+<section class="md:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)]">
+<h3 class="font-title-lg text-title-lg text-on-background mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+                        Internship Milestones
+                    </h3>
+<div class="relative pl-md border-l-2 border-surface-container-high space-y-xl">
+<!-- Milestone 1 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-0 w-4 h-4 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex justify-between items-start mb-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-background">Onboarding &amp; Orientation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Completed on Oct 12, 2023</p>
+</div>
+<span class="bg-surface-container-high text-on-surface px-sm py-xs rounded-full font-label-md text-label-md">100%</span>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-0 w-4 h-4 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex justify-between items-start mb-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-background">Mid-Term Evaluation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Completed on Nov 15, 2023</p>
+</div>
+<span class="bg-surface-container-high text-on-surface px-sm py-xs rounded-full font-label-md text-label-md">100%</span>
+</div>
+</div>
+<!-- Milestone 3 (Active) -->
+<div class="relative">
+<div class="absolute -left-[31px] top-0 w-5 h-5 rounded-full bg-surface-container-lowest border-4 border-secondary shadow-[0_0_0_2px_rgba(13,148,136,0.2)]"></div>
+<div class="flex justify-between items-start mb-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-background">Final Project Submission</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Due Dec 20, 2023</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-md text-label-md">In Progress</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-sm">
+<div class="bg-secondary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<!-- Milestone 4 (Pending) -->
+<div class="relative">
+<div class="absolute -left-[29px] top-0 w-4 h-4 rounded-full bg-surface-container-high ring-4 ring-surface-container-lowest border border-outline-variant"></div>
+<div class="flex justify-between items-start mb-xs opacity-60">
+<div>
+<h4 class="font-title-md text-title-md text-on-background">Certificate Issuance</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pending final approval</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded-full font-label-md text-label-md">Pending</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Digital Signature Status (Span 4) -->
+<section class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)] flex flex-col">
+<h3 class="font-title-lg text-title-lg text-on-background mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+                        Digital Signature
+                    </h3>
+<div class="bg-surface-container-low rounded-lg p-md mb-md flex-1 flex flex-col justify-center items-center text-center border border-outline-variant border-dashed">
+<span class="material-symbols-outlined text-[48px] text-outline mb-sm">fingerprint</span>
+<h4 class="font-title-md text-title-md text-on-background mb-xs">Awaiting Supervisor Sig</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Final project review required before digital signing can commence.</p>
+</div>
+<button class="w-full bg-transparent text-tertiary-container font-label-md text-label-md py-sm rounded-lg border border-tertiary-container hover:bg-surface-container-low transition-colors">
+                        Send Reminder
+                    </button>
+</section>
+<!-- Certificate Generation Preview (Span 12) -->
+<section class="md:col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-[0px_1px_3px_rgba(15,23,42,0.08)]">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-lg text-title-lg text-on-background flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">workspace_premium</span>
+                            Certificate Preview
+                        </h3>
+<div class="flex gap-sm">
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors px-sm py-xs">
+                                Edit Template
+                            </button>
+<button class="bg-secondary text-on-secondary font-label-md text-label-md px-md py-xs rounded-lg hover:bg-on-secondary-container transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+                                Generate Certificate
+                            </button>
+</div>
+</div>
+<div class="w-full bg-surface-container-low aspect-[16/9] md:aspect-[21/9] rounded-lg border border-outline-variant overflow-hidden relative group flex items-center justify-center">
+<div class="absolute inset-0 bg-cover bg-center opacity-50 grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A highly detailed, professional digital certificate template mockup displayed on a clean white background. The certificate features elegant, modern typography, a sophisticated geometric border in subtle teal and navy tones, and placeholder text for 'Certificate of Internship Completion'. The lighting is soft and studio-quality, emphasizing a premium, authoritative, and trustworthy aesthetic suitable for government or high-end enterprise use." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD92Tr1Cqa8OZoiM4DDH8DaoYLAcgYVyA_RLVlRZm-eIUHd3plRdEFRQSq3jpGYBCogZoNV4N1mXw60VJCEjfTAk_LW7Wqq5VI91X00Mtt0scqfmGGwypAGxQ7e9nJNQ3jYJt03_ovkXTQCjGlAPV5KoHkskbwPq1pFmHZqcPY3YFX9DiWEixh-razmqH0FcQVpgsk-Vwvf9ZSuCOqjkqx2DzJPX_oLwZ-L0Xrygt8NPVnbSjs7SZr7uR6pwQhh_sKIdiObf7Urrj8')"></div>
+<div class="relative z-10 text-center bg-surface-container-lowest/90 backdrop-blur-sm p-lg rounded-xl border border-outline-variant shadow-lg max-w-md">
+<span class="material-symbols-outlined text-[40px] text-outline mb-sm">lock</span>
+<h4 class="font-title-md text-title-md text-on-background mb-xs">Preview Locked</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Complete all milestones and secure digital signatures to unlock the final certificate generation.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

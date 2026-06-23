@@ -1,0 +1,46 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - link "SM SIMMAGANG Diskominfo" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public
+        - generic [ref=e6]: SM
+        - generic [ref=e7]: SIMMAGANG Diskominfo
+      - generic [ref=e8]:
+        - link "Login" [ref=e9] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/login
+        - link "Daftar" [ref=e10] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/register
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]: SIMMAGANG Diskominfo
+        - heading "Portal layanan magang yang rapi, transparan, dan terdokumentasi." [level=1] [ref=e15]
+        - paragraph [ref=e16]: Masuk untuk mengelola pengajuan, absensi, logbook, laporan, penilaian, notifikasi, dan audit sesuai peran Anda.
+      - generic [ref=e17]:
+        - generic [ref=e18]: Validasi role dan akses data
+        - generic [ref=e19]: Absensi GPS dan laporan PDF
+        - generic [ref=e20]: Notifikasi dan audit aktivitas
+    - generic [ref=e22]:
+      - link "SM SIMMAGANG Diskominfo Portal autentikasi" [ref=e23] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public
+        - generic [ref=e24]: SM
+        - generic [ref=e25]:
+          - generic [ref=e26]: SIMMAGANG Diskominfo
+          - generic [ref=e27]: Portal autentikasi
+      - generic [ref=e28]:
+        - heading "Masuk" [level=2] [ref=e29]
+        - paragraph [ref=e30]: Gunakan akun SIMMAGANG sesuai role Anda.
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic [ref=e33]: Email
+          - textbox "Email" [active] [ref=e34]
+        - generic [ref=e35]:
+          - generic [ref=e36]: Password
+          - textbox "Password" [ref=e37]
+        - generic [ref=e39]:
+          - checkbox "Remember me" [ref=e40]
+          - generic [ref=e41]: Remember me
+        - generic [ref=e42]:
+          - link "Lupa password?" [ref=e43] [cursor=pointer]:
+            - /url: http://localhost/simmagang/public/forgot-password
+          - button "Masuk" [ref=e44] [cursor=pointer]

@@ -1,0 +1,114 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "SIMMAGANG" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/admin/dashboard
+        - generic [ref=e6]: SM
+      - generic [ref=e8]:
+        - button "Notifikasi" [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]: Notifikasi
+          - img [ref=e13]
+        - button "A" [ref=e17] [cursor=pointer]:
+          - generic [ref=e18]: A
+        - button "Buka modul" [ref=e19] [cursor=pointer]:
+          - img [ref=e20]
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - paragraph [ref=e25]: Admin Panel
+        - generic [ref=e26]: Pusat Kendali
+      - navigation "Breadcrumb" [ref=e27]:
+        - link "Dashboard" [ref=e28] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/dashboard
+        - generic [ref=e29]: /
+        - generic [ref=e30]: Dashboard
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: Pusat Kendali
+          - heading "Dashboard Admin" [level=1] [ref=e37]
+          - paragraph [ref=e38]: Pantau ritme operasional magang dan tindak lanjuti pekerjaan yang memerlukan perhatian.
+        - generic [ref=e39]: Monday, 22 June 2026
+      - region "Ringkasan" [ref=e41]:
+        - generic [ref=e42]:
+          - paragraph [ref=e44]: Total Mahasiswa
+          - paragraph [ref=e45]: "3"
+          - generic [ref=e46]: "01"
+        - generic [ref=e47]:
+          - paragraph [ref=e49]: Pengajuan Pending
+          - paragraph [ref=e50]: "0"
+          - generic [ref=e51]: "02"
+        - generic [ref=e52]:
+          - paragraph [ref=e54]: Magang Aktif
+          - paragraph [ref=e55]: "0"
+          - generic [ref=e56]: "03"
+        - generic [ref=e57]:
+          - paragraph [ref=e59]: Divisi Tersedia
+          - paragraph [ref=e60]: "8"
+          - generic [ref=e61]: "04"
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - generic [ref=e66]:
+                - paragraph [ref=e67]: Status langsung
+                - heading "Informasi Operasional" [level=2] [ref=e68]
+              - generic [ref=e69]: Diperbarui hari ini
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - term [ref=e72]: Absensi Hari Ini
+                - definition [ref=e73]: "0"
+              - generic [ref=e74]:
+                - term [ref=e75]: Logbook Pending
+                - definition [ref=e76]: "1"
+              - generic [ref=e77]:
+                - term [ref=e78]: Laporan Pending
+                - definition [ref=e79]: "0"
+              - generic [ref=e80]:
+                - term [ref=e81]: Notifikasi Belum Dibaca
+                - definition [ref=e82]: "0"
+          - generic [ref=e83]:
+            - generic [ref=e84]: —
+            - paragraph [ref=e85]: Ruang kerja masih bersih
+            - paragraph [ref=e86]: Item yang perlu ditinjau akan muncul otomatis di bagian ini.
+        - complementary [ref=e87]:
+          - generic [ref=e88]:
+            - paragraph [ref=e89]: Langkah berikutnya
+            - heading "Aksi Kontekstual" [level=2] [ref=e90]
+            - generic [ref=e91]:
+              - link "Review Pengajuan ↗" [ref=e92] [cursor=pointer]:
+                - /url: http://localhost/simmagang/public/admin/pengajuan
+                - generic [ref=e93]: Review Pengajuan
+                - generic [ref=e94]: ↗
+              - link "Review Logbook ↗" [ref=e95] [cursor=pointer]:
+                - /url: http://localhost/simmagang/public/admin/logbook
+                - generic [ref=e96]: Review Logbook
+                - generic [ref=e97]: ↗
+              - link "Review Laporan ↗" [ref=e98] [cursor=pointer]:
+                - /url: http://localhost/simmagang/public/admin/laporan
+                - generic [ref=e99]: Review Laporan
+                - generic [ref=e100]: ↗
+              - link "Lihat Audit Log ↗" [ref=e101] [cursor=pointer]:
+                - /url: http://localhost/simmagang/public/admin/audit-log
+                - generic [ref=e102]: Lihat Audit Log
+                - generic [ref=e103]: ↗
+          - generic [ref=e104]:
+            - paragraph [ref=e105]: Jejak sistem
+            - heading "Aktivitas Terbaru" [level=2] [ref=e106]
+            - generic [ref=e108]:
+              - generic [ref=e109]: —
+              - paragraph [ref=e110]: Belum ada aktivitas
+              - paragraph [ref=e111]: Aktivitas penting akan muncul di lini masa ini.
+          - link "Notifikasi 0 dari 0 pesan Buka pusat notifikasi →" [ref=e112] [cursor=pointer]:
+            - /url: http://localhost/simmagang/public/notifications
+            - paragraph [ref=e113]: Notifikasi
+            - generic [ref=e114]:
+              - strong [ref=e115]: "0"
+              - generic [ref=e116]: dari 0 pesan
+            - paragraph [ref=e118]:
+              - text: Buka pusat notifikasi
+              - generic [ref=e119]: →
+  - contentinfo [ref=e120]:
+    - generic [ref=e121]:
+      - generic [ref=e122]: SIMMAGANG Diskominfo
+      - generic [ref=e123]: Manajemen magang, absensi, laporan, dan penilaian.

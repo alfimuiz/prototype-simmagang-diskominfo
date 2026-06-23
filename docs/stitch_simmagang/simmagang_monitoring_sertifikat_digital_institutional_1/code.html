@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Dashboard - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#002d62",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#dad9df",
+                        "surface": "#faf9fe",
+                        "primary-fixed": "#d7e2ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747781",
+                        "primary": "#00193c",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c4c6d1",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-container-low": "#f4f3f8",
+                        "secondary": "#505f76",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-container": "#7796d1",
+                        "on-surface-variant": "#43474f",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#54647a",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ed",
+                        "surface-container-highest": "#e3e2e7",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-container": "#8e95ae",
+                        "tertiary": "#11192c",
+                        "inverse-on-surface": "#f1f0f5",
+                        "tertiary-container": "#262e42",
+                        "on-background": "#1a1b1f",
+                        "on-surface": "#1a1b1f",
+                        "surface-variant": "#e3e2e7",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-tint": "#3e5e95",
+                        "on-primary-fixed-variant": "#24467c",
+                        "background": "#faf9fe",
+                        "inverse-primary": "#abc7ff",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "max-content-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Public Sans"],
+                        "headline-xl": ["Public Sans"],
+                        "label-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "label-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .bento-item {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.outline-variant');
+            border-radius: theme('borderRadius.DEFAULT');
+            padding: theme('spacing.lg');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low hidden md:flex border-r border-outline-variant">
+<div class="p-6 border-b border-outline-variant">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Administrative Portal</p>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<!-- Active Item: Dashboard -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container font-bold translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<!-- Inactive Items -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Intern Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-body-md text-body-md">Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-body-md text-body-md">Institutions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Evaluation Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="font-body-md text-body-md">Security Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-body-md text-body-md">System Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-2 rounded flex justify-center items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Export System Logs
+            </button>
+<ul class="mt-4 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                        Support
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                        Sign Out
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-0 md:ml-64 h-full overflow-hidden">
+<!-- TopAppBar (Mobile primarily, but adaptable for desktop layout if needed, hiding here per instruction to use SideNav on Desktop, but we'll include a top bar for the main content area) -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center md:hidden">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</h1>
+</div>
+<div class="hidden md:flex items-center">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Dashboard Overview</h2>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:bg-surface-container p-2 rounded-full transition-colors opacity-80 hover:opacity-100 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container p-2 rounded-full transition-colors opacity-80 hover:opacity-100 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional headshot photo of an administrator, featuring a well-lit face against a neutral gray background. The subject is wearing business casual attire. The image is circular and clean, fitting a modern corporate administrative dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7X72DL35EyAUKsJ6Syn9VHsujNYFbKD1h8zLSmTcg0a0XPHeTETBE-OBFIhpGPB5OYWL_k3jZJ-sQUmV2TS3jYjHLDS-p6adGkzw6nYHw2EsJq5ISniTD4PCiASgtN2TzHWzSXuaGkq4g5YfG3S0ZNY5TgsVI8h038CtwpuSkDBGg8S91ThzCY7lqkPANg5u5HQynjbJij-yR2vDBE5VJWe7qGu6Sas0siYMuI_auzm3HGU7ciXtuxvXzGCOtMWN7X1YB2dHiXms">
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface-container-lowest">
+<div class="max-w-[1440px] mx-auto space-y-2xl">
+<!-- Bento Grid for High-Density Info -->
+<div class="bento-grid">
+<!-- KPI Card 1 -->
+<div class="bento-item col-span-12 md:col-span-3 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Active Interns</span>
+<span class="material-symbols-outlined text-secondary">groups</span>
+</div>
+<div>
+<div class="font-headline-xl text-headline-xl text-primary">248</div>
+<div class="font-body-sm text-body-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#006A60]">trending_up</span>
+<span class="text-[#006A60] font-medium">+12%</span> vs last month
+                            </div>
+</div>
+</div>
+<!-- KPI Card 2 -->
+<div class="bento-item col-span-12 md:col-span-3 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Pending Validations</span>
+<span class="material-symbols-outlined text-secondary">fact_check</span>
+</div>
+<div>
+<div class="font-headline-xl text-headline-xl text-primary">34</div>
+<div class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+                                Requires attention
+                            </div>
+</div>
+</div>
+<!-- Progress Tracking Card -->
+<div class="bento-item col-span-12 md:col-span-6 row-span-2 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cohort Progress</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="space-y-6 flex-1">
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-2">
+<span class="font-medium">Engineering Dept (Q3)</span>
+<span class="text-on-surface-variant">85% Completed</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-2">
+<span class="font-medium">Public Relations (Q3)</span>
+<span class="text-on-surface-variant">42% Completed</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-2">
+<span class="font-medium">Data Analytics (Q3)</span>
+<span class="text-on-surface-variant">98% Completed</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 98%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Certificate Status Card -->
+<div class="bento-item col-span-12 md:col-span-6 flex flex-col justify-between">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Certificate Issuance</h3>
+<span class="material-symbols-outlined text-secondary">workspace_premium</span>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 bg-surface-container p-4 rounded text-center">
+<div class="font-headline-md text-headline-md text-primary">1,024</div>
+<div class="font-label-md text-label-md text-on-surface-variant">ISSUED</div>
+</div>
+<div class="flex-1 bg-surface-container p-4 rounded text-center">
+<div class="font-headline-md text-headline-md text-primary">12</div>
+<div class="font-label-md text-label-md text-on-surface-variant">PROCESSING</div>
+</div>
+</div>
+</div>
+<!-- Validation Logs Table -->
+<div class="bento-item col-span-12 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Validation Logs</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded font-label-md text-label-md bg-surface text-on-surface hover:bg-surface-container transition-colors">Filter</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<th class="py-3 px-4 font-semibold">Timestamp</th>
+<th class="py-3 px-4 font-semibold">Intern Name</th>
+<th class="py-3 px-4 font-semibold">Action Type</th>
+<th class="py-3 px-4 font-semibold">Validated By</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="border-b border-surface-variant hover:bg-surface-container-lowest transition-colors">
+<td class="py-3 px-4 font-code">2023-10-27 14:32</td>
+<td class="py-3 px-4 font-medium text-primary">Budi Santoso</td>
+<td class="py-3 px-4">Final Evaluation</td>
+<td class="py-3 px-4 text-on-surface-variant">Admin_Rina</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-[#e6f4ea] text-[#137333] font-label-md text-[10px]">APPROVED</span>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-lowest transition-colors">
+<td class="py-3 px-4 font-code">2023-10-27 13:15</td>
+<td class="py-3 px-4 font-medium text-primary">Siti Aminah</td>
+<td class="py-3 px-4">Logbook Entry #45</td>
+<td class="py-3 px-4 text-on-surface-variant">Mentor_Joko</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-[#fef7e0] text-[#b06000] font-label-md text-[10px]">PENDING</span>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container-lowest transition-colors">
+<td class="py-3 px-4 font-code">2023-10-27 11:05</td>
+<td class="py-3 px-4 font-medium text-primary">Ahmad Fauzi</td>
+<td class="py-3 px-4">Certificate Request</td>
+<td class="py-3 px-4 text-on-surface-variant">System_Auto</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-[#e6f4ea] text-[#137333] font-label-md text-[10px]">PROCESSED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-3 px-4 font-code">2023-10-27 09:40</td>
+<td class="py-3 px-4 font-medium text-primary">Dewi Lestari</td>
+<td class="py-3 px-4">Profile Update</td>
+<td class="py-3 px-4 text-on-surface-variant">Admin_Rina</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-[#fce8e6] text-[#c5221f] font-label-md text-[10px]">REJECTED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

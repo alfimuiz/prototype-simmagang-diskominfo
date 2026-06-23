@@ -1,0 +1,94 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "SIMMAGANG" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/dosen/dashboard
+        - generic [ref=e6]: SM
+        - generic [ref=e8]:
+          - strong [ref=e9]: SIMMAGANG
+          - generic [ref=e10]: Diskominfo
+      - generic [ref=e12]:
+        - paragraph [ref=e13]: Portal Dosen
+        - paragraph [ref=e14]: Pembimbing Akademik
+      - generic [ref=e15]:
+        - button "Notifikasi" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: Notifikasi
+          - img [ref=e20]
+        - button "D Dosen Pembimbing Demo" [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]: D
+          - generic [ref=e26]: Dosen Pembimbing Demo
+          - img [ref=e27]
+    - navigation "Modul aplikasi" [ref=e30]:
+      - link "D Dashboard" [ref=e31] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/dosen/dashboard
+        - generic [ref=e32]: D
+        - text: Dashboard
+      - link "LP Laporan" [ref=e34] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/dosen/laporan
+        - generic [ref=e35]: LP
+        - text: Laporan
+      - link "NL Penilaian" [ref=e36] [cursor=pointer]:
+        - /url: http://localhost/simmagang/public/dosen/penilaian
+        - generic [ref=e37]: NL
+        - text: Penilaian
+  - main [ref=e38]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - paragraph [ref=e41]: Portal Dosen
+        - generic [ref=e42]: Ruang Monitoring
+      - navigation "Breadcrumb" [ref=e43]:
+        - link "Dashboard" [ref=e44] [cursor=pointer]:
+          - /url: http://localhost/simmagang/public/dashboard
+        - generic [ref=e45]: /
+        - generic [ref=e46]: Dashboard
+    - generic [ref=e47]:
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: Ruang Monitoring
+          - heading "Dashboard Dosen Pembimbing" [level=1] [ref=e53]
+          - paragraph [ref=e54]: Fokus pada mahasiswa, pekerjaan review, dan penilaian yang perlu diselesaikan.
+        - generic [ref=e55]: Monday, 22 June 2026
+      - region "Ringkasan" [ref=e57]:
+        - generic [ref=e58]:
+          - paragraph [ref=e60]: Mahasiswa Bimbingan
+          - paragraph [ref=e61]: "0"
+          - generic [ref=e62]: "01"
+        - generic [ref=e63]:
+          - paragraph [ref=e65]: Laporan Pending
+          - paragraph [ref=e66]: "0"
+          - generic [ref=e67]: "02"
+        - generic [ref=e68]:
+          - paragraph [ref=e70]: Penilaian Belum Selesai
+          - paragraph [ref=e71]: "0"
+          - generic [ref=e72]: "03"
+      - generic [ref=e73]:
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - generic [ref=e77]:
+                - paragraph [ref=e78]: Status langsung
+                - heading "Informasi Operasional" [level=2] [ref=e79]
+              - generic [ref=e80]: Diperbarui hari ini
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - term [ref=e83]: Penempatan Aktif
+                - definition [ref=e84]: "0"
+              - generic [ref=e85]:
+                - term [ref=e86]: Sudah Dinilai
+                - definition [ref=e87]: "0"
+          - generic [ref=e88]:
+            - generic [ref=e89]: —
+            - paragraph [ref=e90]: Ruang kerja masih bersih
+            - paragraph [ref=e91]: Item yang perlu ditinjau akan muncul otomatis di bagian ini.
+        - complementary [ref=e92]:
+          - generic [ref=e93]:
+            - paragraph [ref=e94]: Langkah berikutnya
+            - heading "Aksi Kontekstual" [level=2] [ref=e95]
+            - link "Input Penilaian ↗" [ref=e97] [cursor=pointer]:
+              - /url: http://localhost/simmagang/public/dosen/penilaian
+              - generic [ref=e98]: Input Penilaian
+              - generic [ref=e99]: ↗
+  - contentinfo [ref=e100]:
+    - generic [ref=e101]:
+      - generic [ref=e102]: SIMMAGANG Diskominfo
+      - generic [ref=e103]: Manajemen magang, absensi, laporan, dan penilaian.

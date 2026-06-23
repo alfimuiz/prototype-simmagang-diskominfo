@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Digital Certificate - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#54647a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-tertiary-fixed": "#131b2e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeedf2",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#262e42",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary": "#00193c",
+                        "surface": "#faf9fe",
+                        "surface-variant": "#e3e2e7",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#3e5e95",
+                        "inverse-surface": "#2f3034",
+                        "background": "#faf9fe",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary": "#505f76",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "outline": "#747781",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474f",
+                        "on-surface": "#1a1b1f",
+                        "on-background": "#1a1b1f",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "primary-container": "#002d62",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f4f3f8",
+                        "inverse-primary": "#abc7ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "inverse-on-surface": "#f1f0f5",
+                        "surface-container-high": "#e8e7ed",
+                        "tertiary": "#11192c",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-dim": "#dad9df",
+                        "tertiary-fixed": "#dae2fd",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-container": "#8e95ae",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7796d1",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-bright": "#faf9fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "max-content-width": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "code": ["JetBrains Mono"],
+                        "body-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .guilloche-pattern {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(116, 119, 129, 0.05) 10px, rgba(116, 119, 129, 0.05) 20px), repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(116, 119, 129, 0.05) 10px, rgba(116, 119, 129, 0.05) 20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation (Mobile Only, since this is a detailed view, side nav is used for desktop) -->
+<nav class="md:hidden bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant flat no shadows transition-colors duration-200 flex justify-between items-center w-full px-margin-mobile h-20">
+<div class="font-headline-md text-headline-md font-bold text-primary">SIMMAGANG</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors">account_circle</span>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- Side Navigation (Desktop) -->
+<aside class="hidden md:flex bg-surface-container-low text-primary font-label-md text-label-md docked left-0 h-full w-64 border-r border-outline-variant flat no shadows transition-all duration-300 ease-in-out flex flex-col fixed left-0 top-0 pt-20 pb-stack-lg z-10">
+<div class="px-6 py-4 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-1">SIMMAGANG</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Administrative Portal</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-2 px-4">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                            Dashboard
+                        </a>
+</li>
+<li>
+<!-- Active State for Interns context -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+                            Interns
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                            Applications
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+                            Institutions
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                            Settings
+                        </a>
+</li>
+</ul>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-2 rounded-lg hover:bg-primary-container transition-colors duration-200 shadow-sm">New Internship</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop overflow-y-auto flex justify-center items-start pt-24 md:pt-12">
+<div class="max-w-4xl w-full">
+<!-- Action Bar -->
+<div class="flex justify-between items-center mb-8">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Back to Intern Profile
+                    </button>
+<div class="flex gap-4">
+<button class="px-4 py-2 border border-outline rounded text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">download</span> Download PDF
+                        </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded font-label-lg text-label-lg hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">print</span> Print
+                        </button>
+</div>
+</div>
+<!-- Certificate Canvas -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden relative min-h-[600px] flex flex-col justify-center items-center p-12 text-center guilloche-pattern">
+<!-- Official Seal Placeholder -->
+<div class="absolute top-12 left-12 opacity-20">
+<img class="w-32 h-32 object-contain" data-alt="A highly detailed vector illustration of a formal government seal, featuring a crest with an eagle or star motif, rendered in subtle monochromatic greys with fine linework suitable for a security watermark in a light-mode corporate design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqe9lmPiOc6vieN8c65CjJy5ovLOrOAsqn8oVjKXgX8JMItnvej8gJX5DVTxBsIKhM9weiGCghWyMK27CqO6arYyg_MebSOUwGDdLNPseqyVD-gyjkHKlWL7gW3d3BSXuuSktsgKdwhvAz8PlhDLIJNzIgW9AWv1IxOi6BBHc2HpY76hE8WQcajhUczw7WV_XrZCMigr7x1nMoFIfzoeu9UWaPTzIRBLMBtDofU63H_k6ovx2rIeb9hPwqnxH8PL3gxu5jqPLwOVo">
+</div>
+<!-- Certificate Header -->
+<div class="mb-12 relative z-10">
+<h1 class="font-headline-xl text-headline-xl text-primary uppercase tracking-widest mb-4">Certificate of Completion</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">This certifies that the following individual has successfully completed the government internship program under SIMMAGANG.</p>
+</div>
+<!-- Intern Details -->
+<div class="mb-16 relative z-10">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">Sarah Jane Smith</h2>
+<div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+<div class="grid grid-cols-2 gap-x-12 gap-y-4 text-left max-w-lg mx-auto">
+<div class="text-right font-label-lg text-label-lg text-on-surface-variant uppercase">Institution</div>
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">University of Technology</div>
+<div class="text-right font-label-lg text-label-lg text-on-surface-variant uppercase">Batch</div>
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">2023 - Q4 (Autumn)</div>
+<div class="text-right font-label-lg text-label-lg text-on-surface-variant uppercase">Duration</div>
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Oct 1 - Dec 15, 2023</div>
+<div class="text-right font-label-lg text-label-lg text-on-surface-variant uppercase">Department</div>
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Information Systems</div>
+</div>
+</div>
+<!-- Signatures & Verification -->
+<div class="w-full flex justify-between items-end px-12 relative z-10 mt-auto">
+<!-- Signatures -->
+<div class="flex gap-12">
+<div class="text-center">
+<div class="w-48 h-16 border-b border-outline mb-2 flex items-end justify-center pb-2">
+<span class="font-cursive text-2xl text-on-surface opacity-80">Director</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface">Dr. Alan Grant</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Program Director</div>
+</div>
+<div class="text-center">
+<div class="w-48 h-16 border-b border-outline mb-2 flex items-end justify-center pb-2">
+<span class="font-cursive text-2xl text-on-surface opacity-80">Mentor</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface">Elena Rostova</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Department Head</div>
+</div>
+</div>
+<!-- QR Code Verification -->
+<div class="flex flex-col items-center">
+<div class="bg-surface p-2 border border-outline-variant rounded mb-2">
+<img class="w-24 h-24 object-cover" data-alt="A crisp, high-contrast black and white QR code image, perfectly square, designed for scanning and verification in a modern corporate web application. The design is simple, flat, and highly functional, aligning with an institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlfMNTMxhUJ2s72QF5MzeOdFJe3p2RSdzye0Tb_3CEKNzG7TnOGEpu0ynN6Oq9gytOw3jktWvj4CyuFHvsP5OIPJ73qdD4mYvU7RQNJbDjQNNDabsNqgUwN2I-UFo9JHgZVM58AVF-UES6mv9Hw-MP40RLDKNNqyj7JJTNIfHJgZ3Hcrfbek8sTH_XAEU2xJazIm07qZJzQ1FzPMpmXJrmOtuQCxa4cNyee89fYgS1AeZUqVTJAkQYSUCEmQ5mCgDNEnvWLJOIwas">
+</div>
+<span class="font-code text-code text-on-surface-variant">Verify: CERT-2023-894A</span>
+</div>
+</div>
+</div>
+<!-- Security Note -->
+<div class="mt-4 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+                         This document is digitally secured. Scan the QR code to verify authenticity.
+                     </p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

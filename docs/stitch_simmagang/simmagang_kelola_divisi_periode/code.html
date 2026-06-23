@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG - Kelola Divisi &amp; Periode Magang</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Public+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2d3133",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#54647a",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d0e1fb",
+                        "on-background": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#505f76",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#43474f",
+                        "outline-variant": "#c4c6d1",
+                        "primary-container": "#002d62",
+                        "on-tertiary-fixed-variant": "#743417",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-dim": "#d8dadc",
+                        "primary": "#00193c",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-primary-fixed": "#001b3f",
+                        "on-primary-fixed-variant": "#24467c",
+                        "tertiary": "#330e00",
+                        "on-tertiary-container": "#d4815d",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#abc7ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-container": "#541d02",
+                        "on-primary-container": "#7796d1",
+                        "surface-tint": "#3e5e95",
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#747781",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Public Sans"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Public Sans"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Public Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar-fill {
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-64 border-r border-outline-variant bg-surface-container z-50">
+<div class="p-lg flex items-center gap-md">
+<img alt="Diskominfo Logo" class="w-10 h-10 rounded-lg object-cover" data-alt="A clean, modern corporate logo for a government IT department (Diskominfo) featuring subtle geometric shapes in navy blue and silver, reflecting reliability, technology, and professionalism in a light mode setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFYG9XjL-21q-s6tts3a9MMaqlCzAunf6qy9XLlY9NHdFY8_f6yD8JmzWN5-l2ZU2obh06ns4Ixh02MfbsmRk40QE8Ofa0WC4ahXsI2rr81ArtwSk8ypFHq3Z88f8-wWxYc3GfSosd7pIwusF5Vpa31Iu3rHpHPv_3qXkKvNT-voAdsgkc7rJ14RzrAXMA09iuu3CPRDCxvT41ZApunUaMYl5W-Nz8rbzq6RWMHhs3wKy8c3qIHoDUB-6Zv7OvvEesM3Mk7IMJFCQ"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">SIMMAGANG</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Management System</p>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary text-on-primary py-sm rounded-xl font-label-caps text-label-caps hover:bg-on-primary-fixed-variant transition-colors duration-fast flex justify-center items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+                New Application
+            </button>
+</div>
+<div class="flex-1 px-sm overflow-y-auto space-y-sm">
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Interns</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps">Applications</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-xl p-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-caps text-label-caps">Kelola Divisi</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-label-caps text-label-caps">Mentors</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-caps text-label-caps">Reports</span>
+</a>
+</div>
+<div class="p-sm mt-auto border-t border-outline-variant">
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant p-md hover:bg-surface-container-highest transition-all duration-fast rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden fixed top-0 right-0 left-0 z-40 flex justify-between items-center px-gutter h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant p-sm">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">SIMMAGANG</span>
+</div>
+<div class="flex items-center gap-md text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-xs rounded-full transition-colors duration-fast" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-xs rounded-full transition-colors duration-fast" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-caps cursor-pointer">
+                AD
+            </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 pt-16 md:pt-0 p-gutter lg:p-xl max-w-container-max mx-auto overflow-x-hidden">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-xl gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Kelola Divisi &amp; Periode</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Atur kuota peserta magang dan kelola timeline periode pelaksanaan.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm bg-surface-container border border-outline-variant text-on-surface rounded-lg font-label-caps text-label-caps hover:bg-surface-container-high transition-colors duration-fast flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                    Periode Baru
+                </button>
+<button class="px-md py-sm bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:bg-on-primary-fixed-variant transition-colors duration-fast flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_business</span>
+                    Tambah Divisi
+                </button>
+</div>
+</div>
+<!-- Filters & Stats Overview (Bento Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-md mb-xl">
+<!-- Filter Card -->
+<div class="glass-panel p-md rounded-xl lg:col-span-1 flex flex-col justify-center">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Filter Data</h3>
+<div class="space-y-sm">
+<div>
+<select class="w-full bg-surface border border-outline-variant text-on-surface rounded-lg px-sm py-xs font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+<option>Tahun: 2024</option>
+<option>Tahun: 2023</option>
+</select>
+</div>
+<div>
+<select class="w-full bg-surface border border-outline-variant text-on-surface rounded-lg px-sm py-xs font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+<option>Semua Departemen</option>
+<option>IT &amp; Jaringan</option>
+<option>Humas &amp; Publikasi</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Active Period Widget -->
+<div class="bg-surface border border-outline-variant p-md rounded-xl lg:col-span-2 relative overflow-hidden flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md relative z-10">
+<div>
+<span class="inline-block px-2 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-md font-label-caps text-[10px] mb-xs border border-primary-fixed-dim">AKTIF</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Periode Ganjil 2024</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 1 Sep 2024 - 31 Des 2024
+                        </p>
+</div>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant mb-xs">
+<span>Timeline Pelaksanaan</span>
+<span>45 Hari Tersisa</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full progress-bar-fill" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+<!-- Total Quota Stat -->
+<div class="bg-secondary-container text-on-secondary-container p-md rounded-xl lg:col-span-1 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-[32px] mb-xs opacity-80" style="font-variation-settings: 'FILL' 1;">groups</span>
+<h4 class="font-label-caps text-label-caps opacity-80">Total Kuota Terisi</h4>
+<div class="font-display-lg text-display-lg mt-xs">42<span class="text-[24px] opacity-60">/60</span></div>
+</div>
+</div>
+<!-- Division Quota List -->
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Kuota Divisi</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Division Card 1 -->
+<div class="bg-surface border border-outline-variant p-md rounded-xl hover:shadow-sm transition-shadow duration-fast group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">router</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-primary">Infrastruktur Jaringan</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Bidang IT</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-md">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-display-lg text-[32px] leading-none text-primary font-bold">12</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant mb-1">/ 15 Peserta</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-xs">
+<div class="bg-surface-tint h-1.5 rounded-full progress-bar-fill" style="width: 80%;"></div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant text-right">Tersisa 3 slot</p>
+</div>
+</div>
+<!-- Division Card 2 -->
+<div class="bg-surface border border-outline-variant p-md rounded-xl hover:shadow-sm transition-shadow duration-fast group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-primary">Pengembangan Software</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Bidang IT</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-md">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-display-lg text-[32px] leading-none text-error font-bold">20</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant mb-1">/ 20 Peserta</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-xs">
+<div class="bg-error h-1.5 rounded-full progress-bar-fill" style="width: 100%;"></div>
+</div>
+<p class="font-label-caps text-[10px] text-error text-right font-bold">Penuh</p>
+</div>
+</div>
+<!-- Division Card 3 -->
+<div class="bg-surface border border-outline-variant p-md rounded-xl hover:shadow-sm transition-shadow duration-fast group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed-dim text-on-secondary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-primary">Humas &amp; Informasi</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Bidang Komunikasi Publik</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-md">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-display-lg text-[32px] leading-none text-primary font-bold">10</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant mb-1">/ 25 Peserta</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-xs">
+<div class="bg-secondary h-1.5 rounded-full progress-bar-fill" style="width: 40%;"></div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface-variant text-right">Tersisa 15 slot</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

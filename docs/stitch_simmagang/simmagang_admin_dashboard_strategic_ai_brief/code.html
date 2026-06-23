@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMMAGANG Admin Dashboard - AI Strategic Brief</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c6cd",
+                        "surface-bright": "#f8f9ff",
+                        "primary-fixed-dim": "#bcc7de",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#45474c",
+                        "on-primary-fixed": "#111c2d",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-tint": "#545f73",
+                        "surface-container-low": "#eff4ff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "secondary": "#855300",
+                        "outline": "#75777d",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#121515",
+                        "on-primary-container": "#8590a6",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#684000",
+                        "tertiary-container": "#272929",
+                        "secondary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#8f9090",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "primary-fixed": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fea619",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1e293b",
+                        "primary": "#091426",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "max-width": "1280px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Public Sans"],
+                        "label-sm": ["Atkinson Hyperlegible Next"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for an airy feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        
+        .bento-card {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.outline-variant');
+            padding: theme('spacing.gutter');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex text-body-md overflow-x-hidden">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="bg-surface text-primary font-label-md text-label-md h-screen w-64 fixed left-0 top-0 border-r border-outline-variant flex flex-col py-8 px-4 gap-4 hidden md:flex z-40 shadow-sm">
+<div class="flex items-center gap-3 mb-8 px-2">
+<img alt="Government Seal" class="w-10 h-10 rounded-full object-cover border border-outline-variant shadow-sm" data-alt="A minimalist, highly professional abstract emblem representing a government seal. The design is airy and clean, using precise geometric lines and subtle gradients in deep slate and crisp white, set against a completely clean background. The aesthetic is luminous and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQWNa1NgoY_ZrUbpnTstPVxN_y_ysPa9SRU01iCeOdj1AVLDV93iBD4g80mV6iyFxmZzQBqMNXNxGNOnZdBfema2h3Rb9qqsSWvIeuM2gNeyeL-pIv6ZQJyPPGtMFiE24B0_dUJ14z9NxV-Yd9TKG90xqy8J9azfxifKo6AT5jY_bmK-5wFX-CLBbTuIJpn_6bUtYE0vH0p88csCfsIA-yg0taSPrRswiKiPjMalAg6zLIiQNiM6o6EzaNyWD1yVfUoZWjhPtMsb4"/>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary leading-none">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Admin Console</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-primary font-bold bg-surface-container-high border-r-4 border-secondary transition-all duration-150 ease-in-out hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Interns
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Placements
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-low hover:text-primary transition-all duration-150 ease-in-out mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary font-body-md text-body-md w-full h-16 border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop sticky top-0 z-30 shadow-sm backdrop-blur-sm bg-white/80">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-primary hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AI Strategic Brief</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-9 pr-4 py-1.5 rounded-full border border-outline-variant bg-surface-container-lowest text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors w-64" placeholder="Search insights..." type="text"/>
+</div>
+<button class="text-primary hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full cursor-pointer relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="text-primary hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop bg-background pb-32">
+<!-- Page Header -->
+<div class="mb-10 max-w-max-width mx-auto">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">System Overview</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-3xl">AI-driven analysis of current internship placement metrics, predictive models, and strategic recommendations for optimal resource allocation.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main AI Summary Card (Spans 8 cols on desktop) -->
+<div class="bento-card md:col-span-8 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-surface-variant to-transparent rounded-bl-full opacity-30 -z-10 pointer-events-none"></div>
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md text-primary">Executive Summary</h3>
+</div>
+<div class="space-y-4">
+<p class="text-on-surface text-body-md leading-relaxed">
+                                The system is currently operating at <strong class="text-primary font-bold">92% placement efficiency</strong> across all active cohorts. Recent modeling indicates a positive trend in STEM placements, specifically within the Department of Energy and Environmental Protection.
+                            </p>
+<p class="text-on-surface-variant text-body-md leading-relaxed">
+                                However, predictive analysis highlights an emerging gap in public health placements for the upcoming Q3 cycle. We project a <span class="text-secondary font-semibold">15% shortfall</span> in qualified candidates for available clinical administration roles unless intervention strategies are deployed within the next 14 days.
+                            </p>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/50 flex justify-between items-center">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-primary text-label-sm font-label-sm rounded-full border border-outline-variant/30">Last updated: 10 mins ago</span>
+<span class="px-3 py-1 bg-surface-container-low text-primary text-label-sm font-label-sm rounded-full border border-outline-variant/30">Confidence: 94%</span>
+</div>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1 hover:text-primary transition-colors cursor-pointer group-hover:translate-x-1 duration-200">
+                            Full Analysis <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Alert Card (Spans 4 cols on desktop) -->
+<div class="bento-card md:col-span-4 border-error/20 bg-error-container/10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<h3 class="font-headline-md text-headline-md text-primary">Predicted Shortfalls</h3>
+</div>
+<ul class="space-y-4">
+<li class="p-4 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant/50 flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-primary">Public Health Administration</span>
+<span class="text-error font-bold text-label-md">-15%</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">Projected deficit for Q3. High impact on regional clinics.</p>
+</li>
+<li class="p-4 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant/50 flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-primary">Urban Planning (Entry)</span>
+<span class="text-secondary-container font-bold text-label-md">-8%</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">Moderate risk. Candidates withdrawing due to location constraints.</p>
+</li>
+</ul>
+</div>
+<!-- Recommended Actions (Full width) -->
+<div class="bento-card md:col-span-12">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="strategy">strategy</span>
+<h3 class="font-headline-md text-headline-md text-primary">Recommended Actions</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Action Item 1 -->
+<div class="border border-outline-variant rounded-lg p-5 bg-surface-container-lowest hover:border-secondary transition-colors group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="campaign">campaign</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Initiate Targeted Outreach</h4>
+<p class="text-label-sm text-on-surface-variant mb-4">Deploy automated campaign to public health alumni network focusing on Q3 administrative roles.</p>
+<button class="w-full py-2 bg-primary-container text-on-primary border border-transparent rounded-DEFAULT font-label-md hover:bg-primary transition-colors">Deploy Campaign</button>
+</div>
+<!-- Action Item 2 -->
+<div class="border border-outline-variant rounded-lg p-5 bg-surface-container-lowest hover:border-secondary transition-colors group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="tune">tune</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Adjust Matching Parameters</h4>
+<p class="text-label-sm text-on-surface-variant mb-4">Relax geographic constraints for Urban Planning roles by 15 miles to increase candidate pool.</p>
+<button class="w-full py-2 bg-surface-container-lowest text-primary border border-primary-container rounded-DEFAULT font-label-md hover:border-secondary transition-colors">Review Parameters</button>
+</div>
+<!-- Action Item 3 -->
+<div class="border border-outline-variant rounded-lg p-5 bg-surface-container-lowest hover:border-secondary transition-colors group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="insights">insights</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-2">Generate Deep Dive Report</h4>
+<p class="text-label-sm text-on-surface-variant mb-4">Compile detailed analysis on candidate withdrawal reasons in the Urban Planning sector.</p>
+<button class="w-full py-2 bg-surface-container-lowest text-primary border border-primary-container rounded-DEFAULT font-label-md hover:border-secondary transition-colors">Generate Report</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface text-on-surface-variant font-label-sm text-label-sm w-full py-6 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop mt-auto z-20">
+<div class="mb-4 md:mb-0">
+<span class="font-label-md text-label-md font-bold text-primary">SIMMAGANG</span>
+<span class="ml-2">© 2024 SIMMAGANG Government Internship Management System. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="hover:text-secondary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="hover:text-secondary transition-colors cursor-pointer" href="#">Support</a>
+</div>
+</footer>
+</main>
+</body></html>

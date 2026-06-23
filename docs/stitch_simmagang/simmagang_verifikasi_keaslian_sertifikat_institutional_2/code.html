@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verifikasi Sertifikat Magang - SIMMAGANG</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed": "#d7e2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#1a1b1f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#3e5e95",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9df",
+                        "outline-variant": "#c4c6d1",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary": "#11192c",
+                        "on-tertiary-container": "#8e95ae",
+                        "primary": "#00193c",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7796d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed-variant": "#24467c",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-container": "#262e42",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-on-surface": "#f1f0f5",
+                        "primary-container": "#002d62",
+                        "inverse-surface": "#2f3034",
+                        "surface": "#faf9fe",
+                        "surface-container-high": "#e8e7ed",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#faf9fe",
+                        "on-primary": "#ffffff",
+                        "secondary": "#505f76",
+                        "background": "#faf9fe",
+                        "outline": "#747781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-content-width": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans", "sans-serif"],
+                        "body-lg": ["Public Sans", "sans-serif"],
+                        "body-sm": ["Public Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Public Sans", "sans-serif"],
+                        "label-lg": ["Public Sans", "sans-serif"],
+                        "label-md": ["Public Sans", "sans-serif"],
+                        "body-md": ["Public Sans", "sans-serif"],
+                        "headline-sm": ["Public Sans", "sans-serif"],
+                        "headline-xl": ["Public Sans", "sans-serif"],
+                        "headline-md": ["Public Sans", "sans-serif"],
+                        "code": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-sans antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 border-b border-outline-variant bg-surface dark:bg-surface-dim shadow-sm">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined filled text-primary text-[28px]" data-icon="policy">policy</span>
+<span class="font-headline-md text-headline-md font-black text-secondary dark:text-secondary-fixed tracking-tight">SIMMAGANG</span>
+</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md hover:text-secondary transition-all" href="#">Explore Programs</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md hover:text-secondary transition-all" href="#">About Us</a>
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-md text-label-md hover:text-secondary transition-all" href="#">Verify Certificate</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-3">
+<button class="font-label-md text-label-md text-secondary border border-outline-variant rounded px-4 py-2 hover:bg-surface-container-low transition-colors scale-95 duration-100 active:scale-90">Register</button>
+<button class="font-label-md text-label-md bg-primary text-on-primary rounded px-4 py-2 hover:bg-primary/90 transition-colors scale-95 duration-100 active:scale-90">Login</button>
+</div>
+<!-- Mobile Menu Toggle (Decorative) -->
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center w-full max-w-max-content-width mx-auto px-margin-mobile md:px-margin-desktop py-xl md:py-2xl">
+<!-- Hero Section -->
+<div class="text-center max-w-3xl mb-xl">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-4">Verifikasi Keaslian Sertifikat</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Masukkan Tracking ID yang tertera pada dokumen sertifikat magang Anda atau pindai QR Code untuk memvalidasi keabsahan data penerbitan secara langsung dari basis data SIMMAGANG.</p>
+</div>
+<!-- Verification Container -->
+<div class="w-full max-w-4xl bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden mb-xl">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Left: ID Input Form -->
+<div class="p-xl border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary">pin</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Tracking ID</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Masukkan 16 digit ID pelacakan yang terdapat di bagian bawah sertifikat Anda.</p>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="trackingId">Nomor Tracking ID</label>
+<input class="h-12 px-4 rounded border border-outline-variant bg-surface font-code text-code text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all uppercase placeholder:normal-case placeholder:text-outline" id="trackingId" placeholder="Contoh: SMG-2024-XXXX-XXXX" type="text"/>
+</div>
+<button class="h-12 mt-2 w-full bg-primary text-on-primary font-label-lg text-label-lg rounded hover:bg-primary/90 transition-colors flex items-center justify-center gap-2" onclick="document.getElementById('verificationResult').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+                            Cari Dokumen
+                        </button>
+</form>
+</div>
+<!-- Right: QR Scan Area -->
+<div class="p-xl flex flex-col items-center justify-center bg-surface-container-low/50">
+<div class="flex items-center gap-2 mb-6 w-full justify-start md:justify-center">
+<span class="material-symbols-outlined text-secondary">qr_code_scanner</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Pindai QR Code</h2>
+</div>
+<div class="w-48 h-48 border-2 border-dashed border-outline-variant rounded-lg flex items-center justify-center bg-surface mb-6 relative group cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[48px] text-outline group-hover:text-primary transition-colors">qr_code_2</span>
+<div class="absolute inset-0 bg-primary/5 hidden group-hover:block rounded-lg"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center max-w-[250px]">Arahkan kamera perangkat Anda ke QR Code pada sertifikat fisik atau digital.</p>
+</div>
+</div>
+</div>
+<!-- Verification Result (Mockup State - Hidden by default, revealed via JS mock) -->
+<div class="hidden w-full max-w-4xl bg-surface border border-outline-variant rounded-xl shadow-sm p-xl animate-[fadeIn_0.3s_ease-out]" id="verificationResult">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4 border-b border-outline-variant pb-6">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Dokumen Valid</h3>
+<p class="font-code text-code text-on-surface-variant">ID: SMG-2024-8A9C-4B21</p>
+</div>
+<div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined filled text-[18px]">verified</span>
+                    Terkonfirmasi Asli
+                </div>
+</div>
+<!-- Bento Grid Details -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Main Info Card -->
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-surface-container-low p-6 rounded-lg border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Nama Pemilik Sertifikat</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Budi Santoso Nugroho</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Institusi Pendidikan</span>
+<span class="font-body-lg text-body-lg text-on-surface">Universitas Teknologi Nasional</span>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Program Magang</span>
+<span class="font-body-lg text-body-lg text-on-surface">Pengembangan Sistem Informasi Geografis (GIS) - Diskominfo Provinsi</span>
+</div>
+</div>
+<!-- Dates & Issuer Card -->
+<div class="flex flex-col gap-6 bg-surface-container-low p-6 rounded-lg border border-outline-variant">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Periode Pelaksanaan</span>
+<span class="font-body-md text-body-md text-on-surface">15 Jan 2024 - 15 Jul 2024</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Tanggal Penerbitan</span>
+<span class="font-body-md text-body-md text-on-surface">20 Juli 2024</span>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/50">
+<button class="w-full flex items-center justify-center gap-2 border border-outline-variant bg-surface text-secondary hover:bg-surface-container-highest/50 h-10 rounded font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Unduh Salinan PDF
+                        </button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<p class="font-body-sm text-body-sm">Data di atas ditarik secara langsung (real-time) dari basis data utama SIMMAGANG. Dokumen yang tidak sesuai dengan data di atas dinyatakan tidak sah.</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-margin-desktop border-t border-outline-variant bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-md">
+<!-- Copyright -->
+<p class="font-body-sm text-body-sm text-primary dark:text-primary-fixed opacity-80 hover:opacity-100 transition-opacity">
+            © 2024 SIMMAGANG Government Internship Management
+        </p>
+<!-- Links -->
+<div class="flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+</footer>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body></html>

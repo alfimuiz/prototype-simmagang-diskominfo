@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Detail Monitoring Magang</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#00193c",
+                      "on-tertiary-fixed": "#131b2e",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-background": "#1a1b1f",
+                      "tertiary-container": "#262e42",
+                      "background": "#faf9fe",
+                      "secondary": "#505f76",
+                      "surface-tint": "#3e5e95",
+                      "outline-variant": "#c4c6d1",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001b3f",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eeedf2",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#e3e2e7",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#abc7ff",
+                      "surface-variant": "#e3e2e7",
+                      "surface-dim": "#dad9df",
+                      "tertiary": "#11192c",
+                      "surface-container-low": "#f4f3f8",
+                      "surface-bright": "#faf9fe",
+                      "surface": "#faf9fe",
+                      "secondary-fixed": "#d3e4fe",
+                      "surface-container-high": "#e8e7ed",
+                      "primary-fixed-dim": "#abc7ff",
+                      "outline": "#747781",
+                      "primary-fixed": "#d7e2ff",
+                      "on-primary-fixed-variant": "#24467c",
+                      "inverse-surface": "#2f3034",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#8e95ae",
+                      "on-primary-container": "#7796d1",
+                      "on-surface": "#1a1b1f",
+                      "on-secondary-container": "#54647a",
+                      "secondary-container": "#d0e1fb",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f1f0f5",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "primary-container": "#002d62",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#dae2fd",
+                      "on-surface-variant": "#43474f",
+                      "on-secondary-fixed": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "max-content-width": "1440px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Public Sans"],
+                      "body-sm": ["Public Sans"],
+                      "body-lg": ["Public Sans"],
+                      "label-md": ["Public Sans"],
+                      "headline-sm": ["Public Sans"],
+                      "code": ["JetBrains Mono"],
+                      "body-md": ["Public Sans"],
+                      "label-lg": ["Public Sans"],
+                      "headline-lg-mobile": ["Public Sans"],
+                      "headline-xl": ["Public Sans"],
+                      "headline-md": ["Public Sans"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+    </style>
+<!-- Chart.js for data visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="flex min-h-screen bg-background font-body-md text-body-md text-on-surface">
+<!-- Suppressed SideNavBar & TopAppBar logic: 
+         This is a 'Detail' screen, representing a sub-page/focused journey (Task-Focused). 
+         Following the 'Shell Visibility & Relevance' rule, the global navigation shell is suppressed 
+         to prioritize the focused content canvas. -->
+<main class="flex-1 max-w-max-content-width mx-auto px-margin-mobile md:px-margin-desktop py-lg w-full">
+<!-- Header Actions / Breadcrumb -->
+<div class="mb-gutter flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<button aria-label="Go Back" class="flex items-center justify-center p-sm rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span>Intern Management</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+<span class="font-label-md text-label-md text-primary">Detail Monitoring Magang</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border border-outline-variant text-primary font-label-lg text-label-lg px-md py-sm rounded hover:bg-surface-container-low transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                    Export Report
+                </button>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-md py-sm rounded hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">mail</span>
+                    Contact Mentor
+                </button>
+</div>
+</div>
+<!-- Header Profile Section -->
+<header class="bg-surface border border-outline-variant rounded-lg p-lg mb-gutter flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div class="flex items-center gap-lg">
+<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-primary-fixed shrink-0">
+<img alt="Intern Profile Photo" class="w-full h-full object-cover" data-alt="A professional headshot of a young adult, specifically an intern, wearing a crisp light blue shirt against a neutral white background. The lighting is bright and even, typical of a professional ID photo, conveying a clean, efficient, and corporate modern aesthetic suitable for a government or institutional portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJLaKrg0ts6Jhjr50fPKwWdWHR8xhiLyDWLSntteWslDqC_B2RFpPRvyGjOO-Ns-lYnuvLwI0EHUYm9KW5nt9FG_N9ptlC1RTTt_1cLbUUdEx7CYsd6EPh1hlru4i-kPfTgjpn-WVQDgauWPYb_wl6ib97FfMQXFqyjRj8ZqhN7faSWGt-MVhQnL-SlaSHd5osocOnn5lfyF5vMWmXVp8sL065Sx5ae1CrVh2I8Cd-j1a1BjSwnyJc9csZfvQikqa7Xt6QTJSs2c0">
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Ahmad Ridhwan</h1>
+<div class="flex flex-wrap gap-sm items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">ID: INT-2023-0042</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Universitas Brawijaya</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Teknik Informatika</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end gap-sm">
+<div class="bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md px-sm py-xs rounded flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Active Status
+                </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-right">
+                    Placement: <span class="font-label-md text-label-md text-primary">Dinas Komunikasi dan Informatika</span><br>
+                    Duration: Sep 1 - Dec 31, 2023 (Week 8 of 16)
+                </div>
+</div>
+</header>
+<!-- Bento Grid Layout for Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-gutter">
+<!-- Quick Stats Row -->
+<div class="md:col-span-4 bg-surface border border-outline-variant rounded-lg p-lg flex flex-col justify-center">
+<div class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Attendance Rate</div>
+<div class="flex items-end gap-sm">
+<span class="font-headline-xl text-headline-xl text-primary">94%</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim mb-xs">38/40 Days</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-md overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface border border-outline-variant rounded-lg p-lg flex flex-col justify-center">
+<div class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Task Completion</div>
+<div class="flex items-end gap-sm">
+<span class="font-headline-xl text-headline-xl text-primary">82%</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim mb-xs">45/55 Tasks</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-md overflow-hidden">
+<div class="bg-surface-tint h-2 rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface border border-outline-variant rounded-lg p-lg flex flex-col justify-center">
+<div class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Current Mentor Eval</div>
+<div class="flex items-end gap-sm">
+<span class="font-headline-xl text-headline-xl text-primary">A-</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim mb-xs">Very Good</span>
+</div>
+<div class="flex gap-xs mt-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+<!-- Main Charts Section -->
+<div class="md:col-span-8 bg-surface border border-outline-variant rounded-lg p-lg h-96">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-sm text-headline-sm text-primary">Performance Trend</h2>
+<select class="bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm rounded px-sm py-xs focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Last 30 Days</option>
+<option>Entire Duration</option>
+</select>
+</div>
+<div class="relative h-[280px] w-full">
+<canvas id="performanceChart"></canvas>
+</div>
+</div>
+<!-- Recent Feedback Section -->
+<div class="md:col-span-4 bg-surface border border-outline-variant rounded-lg p-lg flex flex-col h-96 overflow-hidden">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-sm text-headline-sm text-primary">Mentor Feedback</h2>
+<button class="text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="overflow-y-auto pr-sm space-y-md flex-1">
+<div class="border-l-4 border-primary pl-sm py-xs">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface">Bpk. Budi Santoso</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" style="font-size: 10px;">Oct 24</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                            Ahmad shows great initiative in tackling the database migration tasks. His documentation is thorough, though he needs to improve his communication during daily standups.
+                        </p>
+</div>
+<div class="border-l-4 border-surface-tint pl-sm py-xs">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface">Ibu Kartika</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" style="font-size: 10px;">Oct 15</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                            Solid performance on the UI/UX mockups. Adhered strictly to the government design guidelines. Needs a bit more speed in execution.
+                        </p>
+</div>
+</div>
+<button class="mt-md w-full py-sm border border-outline-variant rounded font-label-md text-label-md text-primary hover:bg-surface-container-low transition-colors">
+                    View All Feedback
+                </button>
+</div>
+</div>
+<!-- Detailed Log Table -->
+<div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-sm text-headline-sm text-primary">Recent Activity Log</h2>
+<div class="flex items-center border border-outline-variant rounded bg-surface px-sm py-xs">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-none outline-none font-body-sm text-body-sm text-on-surface w-48 focus:ring-0 p-0" placeholder="Filter log..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Date</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Type</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Description</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-surface-container-high">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md whitespace-nowrap text-on-surface-variant">Oct 26, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center gap-xs px-xs py-[2px] rounded bg-secondary-fixed text-on-secondary-fixed font-label-md" style="font-size: 10px;">
+<span class="material-symbols-outlined" style="font-size: 12px;">assignment</span> Task
+                                </span>
+</td>
+<td class="p-md">Completed API Integration Module</td>
+<td class="p-md">
+<span class="text-primary font-label-md">Verified</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-container-lowest">
+<td class="p-md whitespace-nowrap text-on-surface-variant">Oct 25, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center gap-xs px-xs py-[2px] rounded bg-surface-variant text-on-surface-variant font-label-md" style="font-size: 10px;">
+<span class="material-symbols-outlined" style="font-size: 12px;">event_available</span> Attendance
+                                </span>
+</td>
+<td class="p-md">Check-in at 07:45 AM (On-Time)</td>
+<td class="p-md">
+<span class="text-surface-tint font-label-md">Present</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md whitespace-nowrap text-on-surface-variant">Oct 24, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center gap-xs px-xs py-[2px] rounded bg-error-container text-on-error-container font-label-md" style="font-size: 10px;">
+<span class="material-symbols-outlined" style="font-size: 12px;">warning</span> Issue
+                                </span>
+</td>
+<td class="p-md">Missed Daily Standup Meeting</td>
+<td class="p-md">
+<span class="text-error font-label-md">Recorded</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-container-lowest">
+<td class="p-md whitespace-nowrap text-on-surface-variant">Oct 23, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center gap-xs px-xs py-[2px] rounded bg-secondary-fixed text-on-secondary-fixed font-label-md" style="font-size: 10px;">
+<span class="material-symbols-outlined" style="font-size: 12px;">assignment</span> Task
+                                </span>
+</td>
+<td class="p-md">Submitted Weekly Progress Report #7</td>
+<td class="p-md">
+<span class="text-primary font-label-md">Under Review</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-sm border-t border-outline-variant bg-surface-container-lowest flex justify-center">
+<button class="font-label-md text-label-md text-primary hover:underline px-md py-xs rounded">Load More Logs</button>
+</div>
+</div>
+</main>
+<script>
+        // Chart.js implementation for Performance Trend
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Design system colors
+            const primaryColor = '#00193c';
+            const surfaceTintColor = '#3e5e95';
+            const gridColor = '#e3e2e7';
+            const textColor = '#54647a';
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+                    datasets: [
+                        {
+                            label: 'Tasks Completed',
+                            data: [5, 8, 7, 10, 12, 11, 15, 14],
+                            borderColor: primaryColor,
+                            backgroundColor: 'rgba(0, 25, 60, 0.1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: primaryColor,
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Attendance Quality',
+                            data: [10, 10, 9, 10, 8, 10, 10, 9], // Scale of 1-10 mapped approximately
+                            borderColor: surfaceTintColor,
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointBackgroundColor: surfaceTintColor,
+                            pointRadius: 0, // Hide points for secondary line to keep it clean
+                            fill: false,
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: textColor,
+                                font: {
+                                    family: "'Public Sans', sans-serif",
+                                    size: 12
+                                },
+                                usePointStyle: true,
+                                boxWidth: 8
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(26, 27, 31, 0.9)',
+                            titleFont: { family: "'Public Sans', sans-serif", size: 13 },
+                            bodyFont: { family: "'Public Sans', sans-serif", size: 12 },
+                            padding: 10,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: gridColor,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: textColor,
+                                font: { family: "'JetBrains Mono', monospace", size: 10 }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: textColor,
+                                font: { family: "'Public Sans', sans-serif", size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

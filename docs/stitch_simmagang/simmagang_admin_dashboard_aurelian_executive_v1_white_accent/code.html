@@ -1,0 +1,425 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin Dashboard - Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#b4b2b2",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-container": "#454544",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#c6c6c7",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary": "#2f3131",
+                        "outline": "#99907c",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#241a00",
+                        "primary-container": "#d4af37",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#d0cdcd",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["\"Source Serif 4\""],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .executive-border { border: 1px solid #333333; }
+        .executive-border-active { border: 1px solid #ffffff; }
+        .card-bg { background-color: #1A1A1A; }
+        .primary-glow { box-shadow: 0px 4px 20px rgba(242, 202, 80, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row antialiased">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant py-8 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SIMMAGANG</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Elite Oversight</p>
+</div>
+<div class="flex-1 px-2 space-y-2">
+<!-- Active Tab: Overview -->
+<a class="flex items-center text-on-surface border-l-2 border-primary pl-4 font-bold font-label-md text-label-md py-3 rounded-r bg-surface-container-high transition-colors scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-3" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center text-on-surface-variant pl-4 font-label-md text-label-md py-3 hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 rounded-r" href="#">
+<span class="material-symbols-outlined mr-3">monitoring</span>
+                Analytics
+            </a>
+<a class="flex items-center text-on-surface-variant pl-4 font-label-md text-label-md py-3 hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 rounded-r" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+                Logistics
+            </a>
+<a class="flex items-center text-on-surface-variant pl-4 font-label-md text-label-md py-3 hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 rounded-r" href="#">
+<span class="material-symbols-outlined mr-3">security</span>
+                Security
+            </a>
+<a class="flex items-center text-on-surface-variant pl-4 font-label-md text-label-md py-3 hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 rounded-r" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded primary-glow hover:bg-primary-fixed transition-colors mb-6">
+                Generate Report
+            </button>
+<div class="space-y-2">
+<a class="flex items-center text-on-surface-variant font-label-md text-label-md py-2 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">help</span>
+                    Help
+                </a>
+<a class="flex items-center text-on-surface-variant font-label-md text-label-md py-2 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">logout</span>
+                    Sign Out
+                </a>
+</div>
+<div class="mt-6 flex items-center pt-6 border-t border-outline-variant">
+<img alt="Executive Admin Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant mr-3" data-alt="A striking digital portrait of an elite executive administrator in a sleek, minimalist dark office setting. The lighting is moody with subtle gold accents highlighting strong features, embodying authority and prestige in a cinematic, modern midnight aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyyx485ljkM8NOPv5rdurAWHX0-FrGB8mag5y0rkVYXZOQj-UuFu3n2FTP0ykKzzEV2ZqfnsWCaL0TsNLh6GlBqN5UHLi0jhw009WJNkaZSPH-1UeFRw90g6mWMIDR4_yTK5wXu0CUXAXijbzqakYi6muZ7VM997RivkTCSJThQc9M6q4Ux-je6h0y6FiOJ8awX8oK6GoLiDmla3mlZK-PMNYoLwOLg4alOjUPn-1wSGDzeyT1fS22H_ZXUZkV8dCkcotL5q6n2kc">
+<div>
+<div class="font-label-md text-label-md text-on-surface">Chief Executive</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 relative min-h-screen bg-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 bg-surface border-b border-outline-variant z-40 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center">
+<!-- Mobile Menu Button -->
+<button class="md:hidden mr-4 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface hidden md:block">SIMMAGANG Admin</h2>
+</div>
+<div class="flex items-center space-x-6">
+<!-- Search on left of actions -->
+<div class="hidden md:flex relative items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-low text-on-surface text-sm rounded pl-10 pr-4 py-2 border border-outline-variant focus:border-on-surface focus:ring-0 w-64 transition-colors" placeholder="Search systems..." type="text">
+</div>
+<div class="flex space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="pt-24 pb-margin-mobile md:pb-margin-desktop px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-gutter">
+<!-- Page Header -->
+<div class="mb-12">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">Executive Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">High-level telemetry and intern placement metrics.</p>
+</div>
+<!-- Metric Cards (Top) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Metric 1 -->
+<div class="card-bg executive-border rounded-lg p-6 relative overflow-hidden group hover:executive-border-active transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">groups</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Active Placements</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">1,204</h3>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span class="font-label-md text-label-md">+12.4% vs last quarter</span>
+</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="card-bg executive-border rounded-lg p-6 relative overflow-hidden group hover:executive-border-active transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">domain_verification</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Partner Sites</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">87</h3>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] mr-1">check_circle</span>
+<span class="font-label-md text-label-md">All operational</span>
+</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="card-bg executive-border rounded-lg p-6 relative overflow-hidden group hover:executive-border-active transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">shield_person</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Security Clearance</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">98.2%</h3>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px] mr-1">verified_user</span>
+<span class="font-label-md text-label-md">Optimal status</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Section: Chart & Quick Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mt-12">
+<!-- Trajectory Chart Area -->
+<div class="lg:col-span-2 card-bg executive-border rounded-lg p-6 flex flex-col min-h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">National Placement Trajectory</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">YTD growth across key domestic sectors.</p>
+</div>
+<div class="flex space-x-2">
+<button class="px-3 py-1 text-sm bg-surface-container-high text-on-surface rounded border border-outline-variant hover:border-primary transition-colors">Q1</button>
+<button class="px-3 py-1 text-sm bg-primary text-on-primary rounded border border-primary">Q2</button>
+</div>
+</div>
+<!-- Chart Placeholder / Simulated Graphic -->
+<div class="flex-1 relative border-t border-l border-outline-variant mt-4 flex items-end justify-between px-4 pb-4">
+<!-- Y-Axis labels -->
+<div class="absolute left-[-30px] top-0 bottom-0 flex flex-col justify-between text-xs text-on-surface-variant">
+<span>1k</span>
+<span>500</span>
+<span>0</span>
+</div>
+<!-- Simulated Bar Chart in Gold Scale -->
+<div class="w-12 bg-primary/20 hover:bg-primary/40 h-[30%] rounded-t transition-all relative group cursor-pointer border border-primary/30">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Jan: 300</div>
+</div>
+<div class="w-12 bg-primary/30 hover:bg-primary/50 h-[45%] rounded-t transition-all relative group cursor-pointer border border-primary/40">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Feb: 450</div>
+</div>
+<div class="w-12 bg-primary/50 hover:bg-primary/70 h-[60%] rounded-t transition-all relative group cursor-pointer border border-primary/60">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Mar: 600</div>
+</div>
+<div class="w-12 bg-primary/70 hover:bg-primary/90 h-[50%] rounded-t transition-all relative group cursor-pointer border border-primary/80">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Apr: 500</div>
+</div>
+<div class="w-12 bg-primary hover:bg-primary-fixed h-[85%] rounded-t transition-all relative group cursor-pointer border border-primary">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">May: 850</div>
+</div>
+<div class="w-12 bg-primary h-[95%] rounded-t transition-all relative group cursor-pointer shadow-[0_0_15px_rgba(242,202,80,0.3)]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant text-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Jun: 950</div>
+</div>
+<!-- X-Axis labels -->
+<div class="absolute bottom-[-25px] left-0 right-0 flex justify-between px-4 text-xs text-on-surface-variant">
+<span class="w-12 text-center">Jan</span>
+<span class="w-12 text-center">Feb</span>
+<span class="w-12 text-center">Mar</span>
+<span class="w-12 text-center">Apr</span>
+<span class="w-12 text-center">May</span>
+<span class="w-12 text-center">Jun</span>
+</div>
+</div>
+</div>
+<!-- Executive Brief / Actions -->
+<div class="card-bg executive-border rounded-lg p-6 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Executive Brief</h3>
+<div class="space-y-4 flex-1">
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded border-l-2 border-l-primary hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wide">Priority Intel</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Sector Alpha expansion approved. Logistics pending.</p>
+</div>
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">System Notice</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Mainframe sync complete. 0 errors reported.</p>
+</div>
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wide">Anomaly</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Minor variance detected in Node 7 telemetry.</p>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border border-on-surface text-on-surface hover:bg-on-surface hover:text-background font-label-md text-label-md rounded transition-colors uppercase tracking-wider">
+                        Full Briefing
+                    </button>
+</div>
+</div>
+<!-- Bottom Section: System Log Table -->
+<div class="mt-12">
+<div class="card-bg executive-border rounded-lg overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-surface">System Logs</h3>
+<button class="text-primary hover:text-primary-fixed transition-colors font-label-md text-label-md flex items-center">
+                            View All <span class="material-symbols-outlined ml-1 text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface border-b border-outline-variant">
+<tr>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Event ID</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Source</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group relative">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        2023-10-27 14:02:45
+                                    </td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface font-mono text-sm">EVT-9091</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Intern Comm Link A</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-primary text-primary bg-primary/10">
+                                            Verified
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group relative">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        2023-10-27 13:45:12
+                                    </td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface font-mono text-sm">EVT-9090</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Sector B Node Array</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-outline-variant text-on-surface-variant bg-surface-variant/50">
+                                            Routine
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group relative bg-error/5">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        2023-10-27 12:10:05
+                                    </td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface font-mono text-sm">EVT-9089</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Placement DB Sync</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-error text-error bg-error/10">
+<span class="material-symbols-outlined text-[14px] mr-1">warning</span>
+                                            Review
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group relative">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        2023-10-27 10:00:00
+                                    </td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface font-mono text-sm">EVT-9088</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Mainframe Backup</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-primary text-primary bg-primary/10">
+                                            Verified
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

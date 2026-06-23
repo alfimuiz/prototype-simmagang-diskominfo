@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Evaluation Reports - SIMMAGANG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#d4e3ff",
+                      "on-surface-variant": "#434652",
+                      "on-surface": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "background": "#f7f9fb",
+                      "inverse-primary": "#b2c5ff",
+                      "primary-container": "#003d9b",
+                      "on-tertiary-fixed-variant": "#3e465c",
+                      "tertiary-fixed": "#dae2fc",
+                      "success-nominal": "#16a34a",
+                      "error-critical": "#ba1a1a",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary": "#252d41",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-secondary-fixed": "#0c1c30",
+                      "inverse-on-surface": "#eff1f3",
+                      "primary-fixed": "#dae2ff",
+                      "on-tertiary-container": "#a8b0c9",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#08409e",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#131b2e",
+                      "surface": "#f7f9fb",
+                      "secondary-fixed": "#d4e3ff",
+                      "outline-variant": "#c4c6d4",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "surface-variant": "#e0e3e5",
+                      "on-background": "#191c1e",
+                      "secondary": "#505f76",
+                      "on-secondary-fixed-variant": "#39485e",
+                      "outline": "#747783",
+                      "on-primary-fixed": "#001848",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#b8c7e2",
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#91afff",
+                      "error-container": "#ffdad6",
+                      "warning-pending": "#d97706",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#56657c",
+                      "primary": "#00296d",
+                      "tertiary-container": "#3b4358",
+                      "surface-tint": "#2f59b7",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed-dim": "#bec6e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "display-lg": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "label-xs-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-xs-mono": [
+                              "10px",
+                              {
+                                      "lineHeight": "12px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #f7f9fb; }
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #e6e8ea;
+            border-radius: 0.25rem;
+        }
+        .data-table-cell {
+            border-bottom: 1px solid #e6e8ea;
+        }
+        
+        /* Simple Bar Chart CSS for placeholder visuals */
+        .bar-container { display: flex; align-items: flex-end; gap: 8px; height: 100px; width: 100%; border-bottom: 1px solid #e6e8ea;}
+        .bar { background-color: #003d9b; width: 100%; border-top-left-radius: 2px; border-top-right-radius: 2px; transition: height 0.3s ease; }
+        .bar-label { text-align: center; margin-top: 4px; color: #434652; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+        .bar-wrapper { display: flex; flex-direction: column; flex: 1; align-items: center; justify-content: flex-end; height: 100%;}
+    </style>
+</head>
+<body class="flex bg-background font-body-md text-on-surface antialiased min-h-screen">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-64 flex flex-col z-50 bg-surface-container-low border-r border-outline-variant dark:border-on-surface-variant hidden md:flex">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant dark:border-on-surface-variant flex flex-col items-center justify-center gap-4">
+<img alt="Government Seal" class="w-16 h-16 rounded-full object-cover shadow-sm bg-surface-container-high" data-alt="A formal, high-resolution government administrative seal featuring an eagle and shield motif. The seal is rendered in crisp, vector-like quality with deep navy blues, metallic golds, and clean white accents, reflecting a highly secure and professional institutional technology aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPjsiRsSkwU7LXHbiADOZJ03DOzm0mriYrFJSRCCwrwUoqaDmX9Ea4kBM6-6mElU73GTGyvt65v05qDN9BccdskfdveakEP9HmQzaQuXFCVPlw9FAz6Ac7NcuaGWLIERUUEckcNLKR_304PHf2EjsJirfvFyBD8TUTL4j2r1y3fedzWvcE_By2Q6RRh1Di5W4Nu9OOU2agBhuRBp0ednCbkEp4ZNRaTrfC-c8NEcPQSDd2A8GpZhM9b4lLhtNTyXwDygrMx-aibxo"/>
+<div class="text-center">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">SIMMAGANG</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant mt-1">Administrative Portal</p>
+</div>
+</div>
+<!-- Scrollable Navigation -->
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Intern Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>Placements</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Institutions</span>
+</a>
+</li>
+<!-- ACTIVE TAB -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed bg-surface-container dark:bg-tertiary font-bold translate-x-1 transition-transform opacity-80 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Evaluation Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_lock">shield_lock</span>
+<span>Security Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span>System Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Actions -->
+<div class="p-4 border-t border-outline-variant dark:border-on-surface-variant">
+<button class="w-full py-2 px-4 mb-4 border border-outline text-secondary font-label-mono text-label-mono uppercase rounded flex justify-center items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                Export System Logs
+            </button>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-on-tertiary-container font-medium hover:bg-surface-container-high dark:hover:bg-tertiary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-sm text-body-sm">Sign Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Fallback + Utility) -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant dark:border-on-surface-variant md:hidden">
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">SIMMAGANG</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-primary hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A sharp, professional headshot of a system administrator in a crisp white shirt, set against a neutral grey background. The lighting is bright and even, reinforcing a corporate, high-trust institutional technology visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVviMiQtpwOKJzvqx1T38dlnpFUSsvfOsAapghLSsKL3z-YcLSB3h6Jiwf4zkgz816fAYVGIy_vkkP3fsx_E9JrMs7cu9YLywqTPBEQLREbuN50onqCyMGeCzqYTf-pA2jxHnVRbKZKYSe5g_U3zi5ojZBAXxjrDnh5Y4ECl9oYjbot1lPL_36jkhYxs_n3gj_IG4KHuWhvxnxmts0WA89g-4K31In_Ol2KIUSa1e3TrmZ0Xmf156jDyE5-wyDjj2oAfB25EW-ztY"/>
+</div>
+</header>
+<!-- Page Header -->
+<div class="px-8 pt-8 pb-6 bg-surface-container-lowest border-b border-outline-variant hidden md:flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Evaluation Reports</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Aggregate analysis of Q3 internship program feedback from student participants and institutional mentors. Data reflects skill acquisition vectors and satisfaction metrics.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container border border-outline text-on-surface font-label-mono text-label-mono uppercase rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter Cohort
+                    </button>
+<button class="px-4 py-2 bg-primary-container text-on-primary font-label-mono text-label-mono uppercase rounded flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]">sim_card_download</span>
+                        Export PDF
+                    </button>
+</div>
+</div>
+</div>
+<!-- Dashboard Canvas -->
+<div class="p-8 flex-1">
+<!-- Key Metrics Strip -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+<div class="bento-card p-6 flex flex-col justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider mb-2">Total Responses</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary">1,248</span>
+<span class="font-label-mono text-label-xs-mono text-success-nominal bg-success-nominal/10 px-2 py-1 rounded border border-success-nominal/20">+12% YoY</span>
+</div>
+</div>
+<div class="bento-card p-6 flex flex-col justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider mb-2">Avg. Satisfaction</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">4.6<span class="text-headline-sm text-outline">/5</span></span>
+</div>
+</div>
+<div class="bento-card p-6 flex flex-col justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider mb-2">Placement Success</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">89%</span>
+<span class="font-label-mono text-label-xs-mono text-warning-pending bg-warning-pending/10 px-2 py-1 rounded border border-warning-pending/20">-2% QoQ</span>
+</div>
+</div>
+<div class="bento-card p-6 flex flex-col justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider mb-2">Critical Incidents</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">3</span>
+<span class="font-label-mono text-label-xs-mono text-error-critical bg-error-container px-2 py-1 rounded border border-error-critical/20">Requires Review</span>
+</div>
+</div>
+</div>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Chart Area: Satisfaction Bar Chart (Span 8) -->
+<div class="bento-card p-6 col-span-1 md:col-span-8 flex flex-col">
+<div class="flex justify-between items-center mb-6 border-b border-surface-container-high pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Program Satisfaction Distribution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Self-reported scores across top 5 participating institutions.</p>
+</div>
+<span class="material-symbols-outlined text-outline">bar_chart</span>
+</div>
+<div class="flex-1 flex flex-col justify-end pt-4">
+<div class="bar-container">
+<div class="bar-wrapper"><div class="bar" style="height: 20%;"></div><span class="bar-label">Inst A</span></div>
+<div class="bar-wrapper"><div class="bar" style="height: 45%;"></div><span class="bar-label">Inst B</span></div>
+<div class="bar-wrapper"><div class="bar" style="height: 85%;"></div><span class="bar-label">Inst C</span></div>
+<div class="bar-wrapper"><div class="bar" style="height: 60%;"></div><span class="bar-label">Inst D</span></div>
+<div class="bar-wrapper"><div class="bar" style="height: 95%;"></div><span class="bar-label">Inst E</span></div>
+</div>
+<div class="flex justify-between mt-4 font-label-mono text-label-xs-mono text-on-surface-variant uppercase">
+<span>Lower Quartile</span>
+<span>Median Performance</span>
+<span>Upper Quartile</span>
+</div>
+</div>
+</div>
+<!-- Radar Chart / Skill Improvement Placeholder (Span 4) -->
+<div class="bento-card p-6 col-span-1 md:col-span-4 flex flex-col">
+<div class="flex justify-between items-center mb-4 border-b border-surface-container-high pb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Skill Acquisition Vector</h3>
+<span class="material-symbols-outlined text-outline">radar</span>
+</div>
+<div class="flex-1 relative bg-surface-container-low rounded border border-outline-variant flex items-center justify-center overflow-hidden min-h-[250px]">
+<!-- Abstract representation of a radar chart -->
+<div class="absolute inset-0 opacity-20" style="background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 20px, #003d9b 20px, #003d9b 21px);"></div>
+<svg class="w-48 h-48 z-10 opacity-80" fill="none" stroke="#003d9b" stroke-width="2" viewbox="0 0 100 100">
+<polygon fill="rgba(0, 61, 155, 0.2)" points="50,10 85,35 75,80 25,80 15,35"></polygon>
+</svg>
+<div class="absolute inset-0 flex flex-col justify-between p-4 z-20 pointer-events-none">
+<span class="font-label-mono text-label-xs-mono text-on-surface-variant self-center bg-white/80 px-1">Technical</span>
+<div class="flex justify-between w-full">
+<span class="font-label-mono text-label-xs-mono text-on-surface-variant bg-white/80 px-1">Comm.</span>
+<span class="font-label-mono text-label-xs-mono text-on-surface-variant bg-white/80 px-1">Mgmt.</span>
+</div>
+<div class="flex justify-between w-full mt-auto">
+<span class="font-label-mono text-label-xs-mono text-on-surface-variant bg-white/80 px-1">Analysis</span>
+<span class="font-label-mono text-label-xs-mono text-on-surface-variant bg-white/80 px-1">Ethics</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonials / Qualitative Feedback (Span 6) -->
+<div class="bento-card col-span-1 md:col-span-6 flex flex-col">
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Qualitative Signals (Positive)</h3>
+<span class="font-label-mono text-label-xs-mono text-success-nominal bg-success-nominal/10 px-2 py-1 rounded border border-success-nominal/20">SENTIMENT: POSITIVE</span>
+</div>
+<div class="p-6 space-y-6 flex-1 bg-background">
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant relative">
+<span class="material-symbols-outlined absolute top-4 right-4 text-outline-variant opacity-50">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface italic mb-3">"The structure provided by the SIMMAGANG portal made tracking my progress incredibly efficient. Mentor feedback was timely and actionable."</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-label-mono text-primary text-xs">IS</div>
+<div>
+<span class="block font-headline-sm text-[14px] text-on-surface">Intern ID: #8492</span>
+<span class="block font-label-mono text-label-xs-mono text-on-surface-variant">Dept. of Public Works</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant relative">
+<span class="material-symbols-outlined absolute top-4 right-4 text-outline-variant opacity-50">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface italic mb-3">"Excellent integration of theoretical knowledge with practical administrative tasks. The security protocols we learned are industry-standard."</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-label-mono text-primary text-xs">TR</div>
+<div>
+<span class="block font-headline-sm text-[14px] text-on-surface">Intern ID: #1104</span>
+<span class="block font-label-mono text-label-xs-mono text-on-surface-variant">Ministry of Defense</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Areas for Improvement (Span 6) -->
+<div class="bento-card col-span-1 md:col-span-6 flex flex-col">
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Process Frictions</h3>
+<span class="font-label-mono text-label-xs-mono text-warning-pending bg-warning-pending/10 px-2 py-1 rounded border border-warning-pending/20">REQUIRES ACTION</span>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-surface-container-high">
+<th class="p-4 font-label-mono text-label-mono text-on-surface-variant font-medium">Friction Point</th>
+<th class="p-4 font-label-mono text-label-mono text-on-surface-variant font-medium">Frequency</th>
+<th class="p-4 font-label-mono text-label-mono text-on-surface-variant font-medium">Impact</th>
+<th class="p-4 font-label-mono text-label-mono text-on-surface-variant font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr>
+<td class="p-4 data-table-cell text-on-surface font-medium">Onboarding Documentation Clarity</td>
+<td class="p-4 data-table-cell font-label-mono text-label-mono">High (42%)</td>
+<td class="p-4 data-table-cell">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-error-critical h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+</td>
+<td class="p-4 data-table-cell">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-label-mono bg-surface-container border border-outline-variant text-on-surface-variant uppercase">Open</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 data-table-cell text-on-surface font-medium">Mentor Response Latency</td>
+<td class="p-4 data-table-cell font-label-mono text-label-mono">Medium (28%)</td>
+<td class="p-4 data-table-cell">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-warning-pending h-1.5 rounded-full" style="width: 55%"></div>
+</div>
+</td>
+<td class="p-4 data-table-cell">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-label-mono bg-inverse-primary/20 border border-inverse-primary text-primary-container uppercase">Investigating</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 data-table-cell text-on-surface font-medium">Portal Mobile Responsiveness</td>
+<td class="p-4 data-table-cell font-label-mono text-label-mono">Low (15%)</td>
+<td class="p-4 data-table-cell">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+</td>
+<td class="p-4 data-table-cell">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-label-mono bg-success-nominal/10 border border-success-nominal/20 text-success-nominal uppercase">Resolved</span>
+</td>
+</tr>
+<tr>
+<td class="p-4 data-table-cell text-on-surface font-medium border-b-0">Final Report Submission UX</td>
+<td class="p-4 data-table-cell font-label-mono text-label-mono border-b-0">Low (10%)</td>
+<td class="p-4 data-table-cell border-b-0">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+</td>
+<td class="p-4 data-table-cell border-b-0">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-label-mono bg-surface-container border border-outline-variant text-on-surface-variant uppercase">Open</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

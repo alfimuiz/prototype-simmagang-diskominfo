@@ -1,0 +1,392 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG Admin - Operational Overview</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#b4b2b2",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-container": "#454544",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#c6c6c7",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary": "#2f3131",
+                        "outline": "#99907c",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#241a00",
+                        "primary-container": "#d4af37",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#d0cdcd",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Public Sans"],
+                        "label-md": ["Public Sans"],
+                        "headline-xl": ["\"Source Serif 4\""],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for a cleaner technical look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4d4635; }
+        
+        /* Grid background pattern for technical feel */
+        .tech-grid-bg {
+            background-size: 24px 24px;
+            background-image: linear-gradient(to right, rgba(77, 70, 53, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(77, 70, 53, 0.1) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex antialiased selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary h-screen w-64 fixed left-0 top-0 border-r border-outline-variant flex flex-col py-8 z-50">
+<!-- Brand Header -->
+<div class="px-6 mb-12 flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary tracking-tight">SIMMAGANG</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Elite Oversight</p>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 px-4 space-y-2">
+<!-- Active Tab: Overview -->
+<a class="flex items-center gap-4 py-3 rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface dark:text-on-surface border-l-2 border-primary pl-4 font-bold group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-4 py-3 rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-4 py-3 rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Logistics</span>
+</a>
+<a class="flex items-center gap-4 py-3 rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<a class="flex items-center gap-4 py-3 rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-colors scale-95 duration-150 text-on-surface-variant dark:text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="px-4 mt-auto flex flex-col gap-6">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded hover:bg-primary-container transition-colors shadow-[0_4px_20px_rgba(242,202,80,0.1)]">
+                Generate Report
+            </button>
+<div class="border-t border-outline-variant pt-6 space-y-2">
+<a class="flex items-center gap-4 py-2 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-4 py-2 rounded hover:bg-surface-container-high hover:text-on-surface transition-colors text-on-surface-variant pl-4" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+<!-- Avatar Placeholder per JSON -->
+<div class="flex items-center gap-3 pl-4 mt-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an executive administrator in a sleek, dark cinematic lighting environment. The subject is wearing a sharply tailored dark suit. High contrast, minimalist background, conveying authority and focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvF0C_7mnfZ9zlbpdd_Wl4I3WP7GVPkQmd1q08kQ2HH6KeL0sDOJZSnwtvb5uwpo87r0YOLHOMhjKkRb-Q1PyRXnGI0NCenqQN01Blhba3Kb08oyvaxSfIuwyhdpU-E5Jj_QZ41EkT1ZmxAnHJW94ZZeYwY2SCkJwQnBNWhRH_ejOcS28igyOWAEYpyClVAwNeqjx2yZIJXvdqjCOfpnWEndyNQ1NtlpieHkUJhQsttVNR5GqAdu1sNmX3c_ehAAfKDRn3yDUEt90">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Executive Admin</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col h-screen relative bg-background tech-grid-bg">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary fixed top-0 right-0 w-[calc(100%-16rem)] h-16 border-b border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<!-- Left: Brand / Product Name -->
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">SIMMAGANG Admin</span>
+<!-- Search Bar (on_left configuration) -->
+<div class="relative hidden lg:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-sm font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-on-surface-variant/50" placeholder="Search systems..." type="text">
+</div>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors opacity-80 active:opacity-100">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+</button>
+<div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden ml-2 cursor-pointer hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a Chief Executive Officer. Cinematic, moody studio lighting. Dark professional attire. The expression is serious and commanding. Minimalist dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByjXzWYkcJt2hFILGzVYyTjukrS3WgXjhQe1snyE8Fx-LrH3X-m1kCFizMK8jZGIc0Kd3WpnANfYa_8ezbvlbaHzH0VFPitRY_k6ZQHZinodycU8WEAXLhoguP3X13dRESAgbe42VzF5zsfFOHb3Zn91MzeG0f58vqqqJoCk4FO4uNHSuKv0KGyo4QRCbJsgfjns-NnxXOGhvRcAEMSC0VOLe5h8bsJarkwWAOo3qU3BGJP4-CThOEaq9GP9eVZGdFq6u_62t6l9Y">
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<main class="flex-1 mt-16 overflow-y-auto w-full">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 space-y-12">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">System Health Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time telemetry and operational status for global clusters.</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md bg-surface-container px-4 py-2 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-sm">sync</span>
+<span>Live Sync: Active</span>
+</div>
+</div>
+<!-- Primary Metrics Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Uptime (Hero Metric) - Using lighter surface container for requested "White panel contrast" feel while staying in theme -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-highest border border-outline-variant rounded-lg p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-on-surface">dns</span>
+</div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Global Uptime</span>
+</div>
+<div class="font-headline-xl text-[64px] leading-none text-on-surface font-bold tracking-tighter">99.998<span class="text-primary text-4xl">%</span></div>
+</div>
+<div class="mt-8 flex items-center justify-between border-t border-outline-variant pt-4">
+<span class="font-body-md text-body-md text-on-surface-variant">SLA Target: 99.995%</span>
+<span class="font-label-sm text-label-sm text-primary px-2 py-1 rounded bg-primary/10 border border-primary/20">Optimal</span>
+</div>
+</div>
+</div>
+<!-- API Latency -->
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-surface border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">API Latency</span>
+<span class="material-symbols-outlined text-on-surface-variant">speed</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-2">42<span class="text-on-surface-variant text-lg ml-1">ms</span></div>
+<!-- Minimalist CSS Sparkline representation -->
+<div class="w-full h-8 flex items-end gap-1 mt-4">
+<div class="w-1/6 bg-outline-variant h-3/6 rounded-t-sm"></div>
+<div class="w-1/6 bg-outline-variant h-4/6 rounded-t-sm"></div>
+<div class="w-1/6 bg-outline-variant h-2/6 rounded-t-sm"></div>
+<div class="w-1/6 bg-outline-variant h-5/6 rounded-t-sm"></div>
+<div class="w-1/6 bg-outline-variant h-3/6 rounded-t-sm"></div>
+<div class="w-1/6 bg-primary h-full rounded-t-sm shadow-[0_0_10px_rgba(242,202,80,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Database Health -->
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-surface border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">DB Load (Avg)</span>
+<span class="material-symbols-outlined text-on-surface-variant">storage</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-4">24<span class="text-on-surface-variant text-lg ml-1">%</span></div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden mb-2">
+<div class="h-full bg-primary w-[24%] rounded-full"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-right">Capacity: Healthy</p>
+</div>
+</div>
+</div>
+<!-- Secondary Section: Regional Nodes & Log Table -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Regional Node Status (List style with Gold accents) -->
+<div class="col-span-12 lg:col-span-4 bg-surface border border-outline-variant rounded-lg flex flex-col">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface">Core Infrastructure</h3>
+</div>
+<div class="flex-1 flex flex-col p-2">
+<!-- List Item: Active -->
+<div class="flex items-center justify-between p-4 rounded hover:bg-surface-container-low transition-colors relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-8 bg-primary rounded-r"></div>
+<div class="pl-4 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">US-East-1 (Primary)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Load: 38% | Latency: 12ms</span>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+<!-- List Item -->
+<div class="flex items-center justify-between p-4 rounded hover:bg-surface-container-low transition-colors border-t border-outline-variant/30">
+<div class="pl-4 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">EU-Central-1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Load: 45% | Latency: 28ms</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">check_circle</span>
+</div>
+<!-- List Item -->
+<div class="flex items-center justify-between p-4 rounded hover:bg-surface-container-low transition-colors border-t border-outline-variant/30">
+<div class="pl-4 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">AP-Northeast-2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Load: 22% | Latency: 85ms</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">check_circle</span>
+</div>
+<!-- List Item (Warning) -->
+<div class="flex items-center justify-between p-4 rounded hover:bg-surface-container-low transition-colors border-t border-outline-variant/30">
+<div class="pl-4 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">SA-East-1</span>
+<span class="font-label-sm text-label-sm text-primary">Load: 89% | Scaling required</span>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">warning</span>
+</div>
+</div>
+</div>
+<!-- Security Log Table (Technical Focus) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-md text-headline-md text-on-surface">Real-Time Security Matrix</h3>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-widest hover:text-primary-container transition-colors">View All Logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-4 px-6 font-medium">Timestamp (UTC)</th>
+<th class="py-4 px-6 font-medium">Event Descriptor</th>
+<th class="py-4 px-6 font-medium">Source IP</th>
+<th class="py-4 px-6 font-medium text-right">Status Indicator</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Log Row 1 -->
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">2023-10-27 14:32:01</td>
+<td class="py-4 px-6">Admin Authentication Success</td>
+<td class="py-4 px-6 font-mono text-sm">192.168.1.104</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-outline-variant text-xs text-on-surface">
+<div class="w-1.5 h-1.5 rounded-full bg-on-surface"></div>
+                                                VERIFIED
+                                            </span>
+</td>
+</tr>
+<!-- Log Row 2 (Warning Accent) -->
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors bg-primary/5">
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">2023-10-27 14:31:45</td>
+<td class="py-4 px-6 text-primary">Multiple Failed Login Attempts</td>
+<td class="py-4 px-6 font-mono text-sm">45.22.19.102</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary text-xs text-primary bg-primary/10">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+                                                INVESTIGATING
+                                            </span>
+</td>
+</tr>
+<!-- Log Row 3 -->
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">2023-10-27 14:28:12</td>
+<td class="py-4 px-6">Policy Update: Firewall Rule #442</td>
+<td class="py-4 px-6 font-mono text-sm">System Automated</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-outline-variant text-xs text-on-surface">
+<div class="w-1.5 h-1.5 rounded-full bg-on-surface"></div>
+                                                EXECUTED
+                                            </span>
+</td>
+</tr>
+<!-- Log Row 4 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">2023-10-27 14:15:00</td>
+<td class="py-4 px-6">Routine Database Snapshot</td>
+<td class="py-4 px-6 font-mono text-sm">Internal Cluster</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-outline-variant text-xs text-on-surface">
+<div class="w-1.5 h-1.5 rounded-full bg-on-surface"></div>
+                                                COMPLETED
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

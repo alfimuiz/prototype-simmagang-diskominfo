@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIMMAGANG - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "surface-tint": "#005cbe",
+                "on-primary-container": "#d6e3ff",
+                "error": "#ba1a1a",
+                "outline": "#74777f",
+                "tertiary-fixed": "#e3e1ff",
+                "background": "#fdfcff",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#2c2864",
+                "surface-bright": "#fdfcff",
+                "on-surface": "#1a1c1e",
+                "secondary-fixed": "#d6e3ff",
+                "on-error-container": "#93000a",
+                "inverse-primary": "#a8c8ff",
+                "surface-variant": "#dfe2eb",
+                "tertiary-fixed-dim": "#c5c0ff",
+                "on-primary-fixed": "#001a41",
+                "surface": "#fdfcff",
+                "on-secondary-fixed-variant": "#3c4758",
+                "primary": "#005cbe",
+                "tertiary": "#44407e",
+                "on-tertiary-container": "#e3e1ff",
+                "on-error": "#ffffff",
+                "on-primary-fixed-variant": "#004491",
+                "outline-variant": "#c4c6cf",
+                "on-surface-variant": "#43474e",
+                "error-container": "#ffdad6",
+                "surface-dim": "#dadce0",
+                "primary-fixed-dim": "#a8c8ff",
+                "on-tertiary-fixed-variant": "#2c2864",
+                "primary-container": "#004491",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#101c2b",
+                "inverse-on-surface": "#f1f0f4",
+                "secondary-container": "#3c4758",
+                "on-background": "#1a1c1e",
+                "surface-container-lowest": "#ffffff",
+                "secondary": "#545f70",
+                "surface-container-low": "#f3f3f7",
+                "surface-container-high": "#e8e8ec",
+                "on-secondary-container": "#d6e3ff",
+                "surface-container": "#ededf1",
+                "on-primary": "#ffffff",
+                "primary-fixed": "#d6e3ff",
+                "on-tertiary-fixed": "#000030",
+                "secondary-fixed-dim": "#bac7db",
+                "surface-container-highest": "#e2e2e6",
+                "inverse-surface": "#2f3033"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "1rem",
+                      "full": "1.5rem"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "margin-mobile": "24px",
+                      "gutter": "32px",
+                      "base": "8px",
+                      "margin-desktop": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Public Sans"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Public Sans"
+                      ],
+                      "label-sm": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "label-md": [
+                              "Public Sans"
+                      ],
+                      "headline-lg": [
+                              "Public Sans"
+                      ],
+                      "headline-sm": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              },
+              "keyframes": {
+                "fade-in-up": {
+                  "0%": { opacity: "0", transform: "translateY(20px)" },
+                  "100%": { opacity: "1", transform: "translateY(0)" }
+                },
+                "slide-in-right": {
+                  "0%": { opacity: "0", transform: "translateX(20px)" },
+                  "100%": { opacity: "1", transform: "translateX(0)" }
+                },
+                "shimmer": {
+                  "0%": { backgroundPosition: "-1000px 0" },
+                  "100%": { backgroundPosition: "1000px 0" }
+                }
+              },
+              "animation": {
+                "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+                "slide-in-right": "slide-in-right 0.5s ease-out forwards",
+                "shimmer": "shimmer 2s infinite linear"
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #fdfcff; color: #1a1c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined[data-weight="fill"] { font-variation-settings: 'FILL' 1; }
+        
+        /* Premium shadow for cards */
+        .ambient-shadow { box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04); }
+        .hover-shadow:hover { box-shadow: 0 12px 40px -6px rgba(0, 0, 0, 0.12), 0 6px 16px -4px rgba(0, 0, 0, 0.06); transform: translateY(-2px); }
+        
+        /* Custom Scrollbar for side nav */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #c4c6cf; border-radius: 4px; }
+        
+        .animation-delay-100 { animation-delay: 100ms; }
+        .animation-delay-200 { animation-delay: 200ms; }
+        .animation-delay-300 { animation-delay: 300ms; }
+        .animation-delay-400 { animation-delay: 400ms; }
+        
+        /* Smooth transitions */
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background flex h-screen overflow-hidden text-on-background" style="background-color: rgb(247, 249, 251);">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full overflow-y-auto custom-scrollbar bg-primary-container dark:bg-tertiary-container fixed left-0 top-0 w-[280px] border-r border-outline-variant z-50 animate-fade-in-up">
+<!-- Header -->
+<div class="px-6 py-8 mb-4"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-white text-[24px]">account_balance</span></div><div><h1 class="font-headline-sm text-[18px] font-bold text-white leading-tight">SIMMAGANG</h1><p class="text-[11px] text-on-primary-container opacity-80 uppercase tracking-wider font-semibold">Administrative Portal</p></div></div></div>
+<!-- Main Navigation Tabs -->
+<div class="flex-1 px-4 space-y-2"><a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md smooth-transition shadow-sm" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span>Dashboard</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">badge</span>Intern Management</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">location_on</span>Placements</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">domain</span>Institutions</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">assessment</span>Evaluation Reports</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">security</span>Security Logs</a><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-md text-label-md smooth-transition" href="#"><span class="material-symbols-outlined text-[20px]">settings</span>System Settings</a></div>
+<!-- CTA & Footer -->
+<div class="p-6 mt-auto border-t border-outline-variant/20"><button class="w-full bg-white/10 text-white font-label-md text-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-white/20 smooth-transition border border-white/10 mb-6"><span class="material-symbols-outlined text-[20px]">file_export</span>Export System Logs</button><div class="space-y-1"><a class="flex items-center gap-3 px-4 py-2 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-sm text-label-sm smooth-transition" href="#"><span class="material-symbols-outlined text-[18px]">contact_support</span>Support</a><a class="flex items-center gap-3 px-4 py-2 text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-white rounded-lg font-label-sm text-label-sm smooth-transition" href="#"><span class="material-symbols-outlined text-[18px]">logout</span>Sign Out</a></div></div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 md:ml-[280px] h-screen overflow-y-auto flex flex-col bg-background relative">
+<!-- Top App Bar / Global Header -->
+<header class="flex justify-between items-center w-full px-8 py-5 sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant/50 animate-fade-in-up"><div class="flex items-center flex-1 max-w-2xl gap-4"><div class="relative flex-1 group"><span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary smooth-transition">search</span><input class="w-full bg-surface-container-low pl-12 pr-4 py-2.5 border border-outline-variant/30 rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 smooth-transition" placeholder="Search interns, skills, or institutions..." type="text"></div></div><div class="flex items-center gap-2"><button class="p-2.5 text-on-surface-variant hover:bg-surface-container-low rounded-full smooth-transition relative"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span></button><button class="p-2.5 text-on-surface-variant hover:bg-surface-container-low rounded-full smooth-transition"><span class="material-symbols-outlined text-[22px]">settings</span></button><div class="h-8 w-px bg-outline-variant/30 mx-2"></div><div class="flex items-center gap-3 pl-2 cursor-pointer group"><img alt="User Profile" class="w-9 h-9 rounded-full border border-outline-variant/30 object-cover group-hover:border-primary smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCKezopoglxt06-oUURaKbi9wKtgYeIlAyPF-2Xssfx3QlXjExMiApQRoYUul9GqyjhUl7VjItjWwnE1D7uXhabwH0QJGRykUI7DWP-VySs89HmN0aSBAzNVaMMEyx34jEVR45GBfhk0y8EdVp1Hu-V0rqA4xeWKOOA57Tl2ieIpj2wTDrjlUNnNXS1fn2sMVCLJNJqRh_5DUoCjYZkR296VJ7Yw6WP-oyJFDMNoNoNgrnNq0xT6bT84PPuV12gtsG7CdjGXBoBFI"></div></div></header>
+<!-- Dashboard Content Canvas -->
+<div class="p-8 lg:p-12 flex-1 space-y-10 max-w-container-max mx-auto w-full">
+<!-- Quick Stats Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 ambient-shadow hover-shadow smooth-transition flex items-start justify-between animate-fade-in-up animation-delay-100">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 font-semibold">Total Active Interns</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">248</h3>
+<div class="flex items-center gap-1.5 mt-3 text-primary font-label-sm text-label-sm bg-primary/5 inline-flex px-2.5 py-1 rounded-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span>
+<span class="font-semibold">+12 this month</span>
+</div>
+</div>
+<div class="p-4 bg-primary-fixed rounded-xl text-on-primary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[28px]" data-icon="school">school</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 ambient-shadow hover-shadow smooth-transition flex items-start justify-between animate-fade-in-up animation-delay-200">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 font-semibold">Pending Applications</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">34</h3>
+<div class="flex items-center gap-1.5 mt-3 text-error font-label-sm text-label-sm bg-error/5 inline-flex px-2.5 py-1 rounded-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="priority_high">priority_high</span>
+<span class="font-semibold">Action required soon</span>
+</div>
+</div>
+<div class="p-4 bg-error-container rounded-xl text-on-error-container shadow-sm">
+<span class="material-symbols-outlined text-[28px]" data-icon="assignment_ind">assignment_ind</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 ambient-shadow hover-shadow smooth-transition flex items-start justify-between animate-fade-in-up animation-delay-300">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 font-semibold">New Logbooks Today</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">156</h3>
+<div class="flex items-center gap-1.5 mt-3 text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low inline-flex px-2.5 py-1 rounded-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="update">update</span>
+<span class="font-medium">Last updated 5m ago</span>
+</div>
+</div>
+<div class="p-4 bg-secondary-fixed-dim rounded-xl text-on-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[28px]" data-icon="menu_book">menu_book</span>
+</div>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Center Column: Approval Queue & Active Progress (Spans 8 cols on large screens) -->
+<div class="lg:col-span-8 space-y-8 animate-fade-in-up animation-delay-400">
+<!-- Approval Queue Module -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl ambient-shadow overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/40 flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="how_to_reg">how_to_reg</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Approval Queue</h3>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant smooth-transition font-semibold">View All (34)</button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Queue Item 1 -->
+<div class="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 hover:bg-surface-container-low smooth-transition animate-slide-in-right">
+<div class="flex items-start gap-5">
+<div class="w-12 h-12 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-lg shadow-sm border border-primary-fixed-dim">AR</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Ahmad Ridwan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Universitas Indonesia • Teknik Informatika</p>
+<p class="font-label-sm text-label-sm text-outline mt-1.5 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Applied: 2 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto mt-4 sm:mt-0">
+<button class="flex-1 sm:flex-none px-5 py-2.5 border border-outline-variant/60 text-on-surface font-label-md rounded-lg hover:bg-error-container hover:text-on-error-container hover:border-error-container smooth-transition shadow-sm">Reject</button>
+<button class="flex-1 sm:flex-none px-5 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:bg-on-primary-fixed-variant smooth-transition shadow-md">Approve</button>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 hover:bg-surface-container-low smooth-transition animate-slide-in-right animation-delay-100">
+<div class="flex items-start gap-5">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-label-md text-lg shadow-sm border border-tertiary-fixed-dim">SN</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Siti Nurhaliza</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">ITB • Sistem Informasi</p>
+<p class="font-label-sm text-label-sm text-outline mt-1.5 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Applied: 3 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto mt-4 sm:mt-0">
+<button class="flex-1 sm:flex-none px-5 py-2.5 border border-outline-variant/60 text-on-surface font-label-md rounded-lg hover:bg-error-container hover:text-on-error-container hover:border-error-container smooth-transition shadow-sm">Reject</button>
+<button class="flex-1 sm:flex-none px-5 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:bg-on-primary-fixed-variant smooth-transition shadow-md">Approve</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Internship Progress Table Module -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl ambient-shadow overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/40 flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px]" data-icon="monitoring">monitoring</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Active Internship Progress</h3>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-lg smooth-transition"><span class="material-symbols-outlined text-[22px]" data-icon="filter_list">filter_list</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-lg smooth-transition"><span class="material-symbols-outlined text-[22px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant/40">
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Intern Name</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Department</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Progress</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-low smooth-transition cursor-pointer group">
+<td class="px-6 py-5">
+<div class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary smooth-transition">Budi Santoso</div>
+<div class="font-body-sm text-body-sm text-outline mt-1 font-mono text-[13px]">UID: INT-2023-089</div>
+</td>
+<td class="px-6 py-5 font-body-sm text-body-sm text-on-surface font-medium">IT Infrastructure</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-full bg-surface-container-highest rounded-full h-2 max-w-[140px] overflow-hidden">
+<div class="bg-primary h-2 rounded-full relative" style="width: 75%">
+<div class="absolute inset-0 bg-white/20 animate-shimmer" style="background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); background-size: 200% 100%;"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">75%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1.5 rounded-md bg-[#e6f4ea] text-[#137333] font-label-sm text-[12px] uppercase tracking-wider font-bold border border-[#ceead6]">On Track</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low smooth-transition cursor-pointer group">
+<td class="px-6 py-5">
+<div class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary smooth-transition">Dian Pertiwi</div>
+<div class="font-body-sm text-body-sm text-outline mt-1 font-mono text-[13px]">UID: INT-2023-092</div>
+</td>
+<td class="px-6 py-5 font-body-sm text-body-sm text-on-surface font-medium">Data Analytics</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-full bg-surface-container-highest rounded-full h-2 max-w-[140px] overflow-hidden">
+<div class="bg-[#f29900] h-2 rounded-full relative" style="width: 40%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">40%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1.5 rounded-md bg-[#fef7e0] text-[#b06000] font-label-sm text-[12px] uppercase tracking-wider font-bold border border-[#fce8b2]">Behind Logs</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low smooth-transition cursor-pointer group">
+<td class="px-6 py-5">
+<div class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary smooth-transition">Reza Rahadian</div>
+<div class="font-body-sm text-body-sm text-outline mt-1 font-mono text-[13px]">UID: INT-2023-104</div>
+</td>
+<td class="px-6 py-5 font-body-sm text-body-sm text-on-surface font-medium">Public Relations</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-full bg-surface-container-highest rounded-full h-2 max-w-[140px] overflow-hidden">
+<div class="bg-primary h-2 rounded-full relative" style="width: 95%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">95%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1.5 rounded-md bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[12px] uppercase tracking-wider font-bold border border-primary-fixed-dim">Wrapping Up</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant/40 bg-surface-container-lowest text-center">
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant font-semibold tracking-wide hover:underline smooth-transition py-2 px-4 rounded-lg hover:bg-surface-container-low">View Full Directory</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Timeline & Notifications (Spans 4 cols on large screens) -->
+<div class="lg:col-span-4 space-y-8 animate-fade-in-up animation-delay-400">
+<!-- Important Notifications (Glassmorphism inspired light card) -->
+<div class="bg-gradient-to-br from-surface-container-lowest to-surface-container-low border border-outline-variant/40 rounded-xl p-6 ambient-shadow hover-shadow smooth-transition relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error/5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<div class="p-2 bg-error/10 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">System Alerts</h3>
+</div>
+<div class="space-y-4 relative z-10">
+<div class="bg-surface-container-lowest rounded-lg p-4 border-l-4 border-error flex items-start gap-4 shadow-sm hover:shadow-md smooth-transition">
+<span class="material-symbols-outlined text-error mt-0.5 text-[20px]" data-icon="error">error</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-bold">Missing Evaluations</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">12 interns are pending final mentor evaluations for this period.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-4 border-l-4 border-[#f29900] flex items-start gap-4 shadow-sm hover:shadow-md smooth-transition">
+<span class="material-symbols-outlined text-[#f29900] mt-0.5 text-[20px]" data-icon="warning">warning</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-bold">Quota Nearing Limit</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">IT Dept has reached 90% of its intern allocation for Q3.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl ambient-shadow hover-shadow smooth-transition overflow-hidden flex flex-col h-[460px]">
+<div class="px-6 py-5 border-b border-outline-variant/40 bg-surface-bright flex-shrink-0">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary-container rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Recent Activity</h3>
+</div>
+</div>
+<div class="p-6 flex-1 overflow-y-auto custom-scrollbar">
+<div class="relative border-l-2 border-outline-variant/50 ml-3.5 space-y-8">
+<!-- Timeline Item -->
+<div class="relative pl-7 group">
+<div class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-surface-container-lowest border-[3px] border-primary group-hover:scale-110 smooth-transition shadow-sm"></div>
+<p class="font-label-sm text-label-sm text-outline mb-1.5 font-medium tracking-wide">10:45 AM, Today</p>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed"><span class="font-bold text-primary">System</span> auto-generated weekly report for HR Dept.</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-7 group">
+<div class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-surface-container-lowest border-[3px] border-tertiary group-hover:scale-110 smooth-transition shadow-sm"></div>
+<p class="font-label-sm text-label-sm text-outline mb-1.5 font-medium tracking-wide">09:12 AM, Today</p>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed"><span class="font-bold text-on-surface">Admin Utama</span> approved 5 new applications.</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-7 group">
+<div class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-surface-container-lowest border-[3px] border-outline group-hover:scale-110 smooth-transition shadow-sm"></div>
+<p class="font-label-sm text-label-sm text-outline mb-1.5 font-medium tracking-wide">Yesterday</p>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed"><span class="font-bold text-on-surface">Mentor Dr. Setiawan</span> submitted final grades for IT batch A.</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-7 group">
+<div class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-surface-container-lowest border-[3px] border-outline group-hover:scale-110 smooth-transition shadow-sm"></div>
+<p class="font-label-sm text-label-sm text-outline mb-1.5 font-medium tracking-wide">Yesterday</p>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">45 new daily logbooks synced from intern portal.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>
